@@ -1,0 +1,2234 @@
+<!doctype html><html lang="ru"><head>
+<script async src="https://mc.yandex.ru/metrika/tag.js?id=109013741"></script><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741', 'ym');
+ym(109013741, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Купон не пришёл. А потом ещё раз. — Екатерина Кутняк</title><meta name="description" content="822 записи, 72 эмитента: что календарь неплатежей говорит о рисках облигаций. Разбор с графиками и интерактивным счётчиком."><meta property="og:title" content="Купон не пришёл. А потом ещё раз."><meta property="og:type" content="article"><meta property="og:locale" content="ru_RU">
+<meta name="keywords" content="дефолты облигаций 2026, статистика дефолтов, технический дефолт, ВДО риски, Rusbonds, календарь неплатежей, купон не выплачен, дефолты по годам">
+<link rel="canonical" href="https://investtools.pro/novosti/defolty-2026-kupon-ne-prishel.html">
+<meta property="og:url" content="https://investtools.pro/novosti/defolty-2026-kupon-ne-prishel.html">
+<meta property="og:description" content="822 записи о неплатежах и всего 72 эмитента. Почему счётчик дефолтов считает не то, что кажется, — разбор по собранной вручную базе за 2002–2026 годы.">
+<meta property="og:site_name" content="investtools.pro · Инструменты инвестора">
+<style>
+:root{--ink:#18322b;--muted:#596c63;--red:#b54b2e;--teal:#23786c;--paper:#fbfaf6;--line:#d9ded5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--red)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.topbar{max-width:1100px;margin:auto;padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;font-size:13px;letter-spacing:.03em}
+.topbar a{text-decoration:none}.topbar span{color:var(--muted)}
+article{max-width:852px;margin:auto;padding:56px 32px 30px}.hero h1{font-size:clamp(43px,6vw,76px);line-height:1.03;letter-spacing:-.055em;font-weight:750;margin:24px 0 26px}.hero em{font-style:normal;color:var(--red)}.eyebrow{font-size:11px;line-height:1.6;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.deck{font-size:23px;line-height:1.5;margin-bottom:28px}p{margin:0 0 20px}strong{font-weight:700}
+.scope{font-size:13px;line-height:1.6;color:var(--muted);border-left:2px solid var(--line);padding-left:17px;margin-top:26px}
+.chapter{padding-top:52px}.chapter h2,.closing h2{font-size:32px;line-height:1.22;letter-spacing:-.025em;margin:0 0 24px;max-width:720px}.pullquote{border-left:4px solid var(--red);padding:8px 0 8px 25px;font-size:22px;line-height:1.5;margin-top:27px}.pullquote p{margin:0}
+figure,.simulator{margin:28px 0 16px;padding:24px 24px 20px;background:#fff;border:1px solid var(--line);border-radius:16px}figcaption{font-size:17px;font-weight:700;line-height:1.4;margin-bottom:18px}.plot svg{width:100%;height:auto;display:block}.plot svg text{font-family:Arial,sans-serif!important}.mobile{display:none}
+.small{font-size:13px;line-height:1.6;color:var(--muted)}.small p{margin-bottom:12px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#edf0e9;border-radius:11px;margin-bottom:20px}.tabs button{border:0;background:transparent;color:var(--ink);font:600 14px/1.4 inherit;padding:9px 17px;border-radius:8px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--teal);color:#fff}
+[hidden]{display:none!important}.sliders{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:25px}.sliders label{font-size:14px;font-weight:600}.sliders output{float:right;font-size:20px;line-height:1.2;color:var(--red)}
+input[type=range]{width:100%;margin:20px 0 0;accent-color:var(--red);height:22px;cursor:pointer}.sim-result{display:flex;align-items:center;justify-content:center;gap:50px;text-align:center;margin:30px 0}.sim-result b{display:block;font-size:66px;line-height:1.1;letter-spacing:-.04em;color:var(--red)}.sim-result span{display:block;font-size:13px;color:var(--muted);margin-top:10px}.sim-result i{font-style:normal;font-size:32px;color:var(--muted)}
+.closing{border-top:3px solid var(--teal);padding-top:30px;margin-top:48px}.closing p:last-child{font-size:25px;line-height:1.45;margin-top:30px}
+.methods{border-top:1px solid var(--line);padding-top:24px;margin-top:46px;font-size:14px;color:var(--muted)}summary{cursor:pointer;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:20px}
+.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:36px;font-size:12px;color:var(--muted)}footer p{margin-bottom:10px}
+@media(max-width:600px){body{font-size:17px;line-height:1.7}.topbar{padding:17px 20px;font-size:11px}.topbar span{max-width:110px;text-align:right}article{padding:32px 20px 20px}.hero h1{font-size:44px}.deck{font-size:20px}.chapter{padding-top:36px}.chapter h2,.closing h2{font-size:27px}.pullquote{font-size:20px;padding-left:18px}figure,.simulator{padding:18px 14px 12px;margin-inline:-4px;border-radius:12px}.desktop{display:none}.mobile{display:block}figcaption{font-size:16px}.sliders{grid-template-columns:1fr;gap:22px}.sim-result{gap:25px}.sim-result b{font-size:54px}.sim-result span{font-size:12px}.closing p:last-child{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:12pt}article{max-width:none;padding:0}.topbar,.tabs,.sliders{display:none}.hero h1{font-size:35pt}figure{break-inside:avoid}.chapter h2{break-after:avoid}.methods>*{display:block}a{color:inherit}}
+</style></head><body>
+<div style="max-width:880px;margin:0 auto;padding:14px 18px 0"><a href="../novosti.html" style="color:#6B6A65;font:13px/1.5 system-ui,-apple-system,sans-serif;text-decoration:none">&larr; Все обзоры и подборки</a></div>
+<nav class="topbar"><a href="https://investtools.pro/">ЕКАТЕРИНА КУТНЯК / INVESTTOOLS</a><span>Облигации простым языком</span></nav><main><article><header class="hero"><div class="eyebrow"><p>ИНВЕСТИЦИИ БЕЗ СЛОЖНЫХ СЛОВ · ДАННЫЕ ПО 27 НОЯБРЯ 2026</p></div><h1>Купон не пришёл.<br><em>А потом ещё раз.</em></h1><div class="deck"><p><strong>822 записи о неплатежах. 72 эмитента.</strong> Что на самом деле происходит с неплатежами по облигациям и насколько корректно сравнивать нынешнюю ситуацию с 2009 годом?</p></div><div class=""><p>В последнее время я всё чаще читаю сообщения о дефолтах на облигационном рынке. Мне захотелось разобраться, насколько нынешняя ситуация отличается от того, что мы наблюдали в предыдущие кризисы.</p><p>Но прежде чем сравнивать цифры, неплохо бы определиться с тем, что именно мы считаем. Один эмитент может не платить по нескольким выпускам в течение многих месяцев. Каждый такой платёж может стать отдельной записью в календаре.</p><p>Я собрала 4 332 записи календаря Rusbonds за 2002–2026 годы. И вот что мне показалось интересным: <strong>проблемные имена прибавляются, а уже возникшие неплатежи повторяются снова и снова.</strong></p></div><div class="scope"><p>Здесь считаются записи в собранной выгрузке, а не банкротства. В ней есть российские и иностранные эмитенты и разные статусы событий. Это исследование календаря, не полная статистика дефолтов только российского рынка.</p></div></header><section class="chapter" id="serial"><h2>Один должник. Восемнадцать пропущенных купонов.</h2><p>Допустим, у компании три выпуска с ежемесячными купонами. Полгода она ничего не платит. Получаем <strong>3 × 6 = 18 неплатежей</strong>, хотя компания одна. На примере ниже можно посмотреть, как количество выпусков и период неплатежей влияют на статистику.</p><div class="simulator"><div class="eyebrow">ПОПРОБУЙТЕ САМИ · УСЛОВНЫЙ ПРИМЕР</div>
+<div class="sliders"><label>Выпусков у компании <output for="issues" id="issues-out">3</output><input id="issues" type="range" min="1" max="7" step="1" value="3"></label><label>Месяцев без купона <output for="months" id="months-out">6</output><input id="months" type="range" min="1" max="12" step="1" value="6"></label></div>
+<div class="sim-result" aria-live="polite"><div><b>1</b><span>компания</span></div><i aria-hidden="true">→</i><div><b id="events-out">18</b><span>пропущенных купонов</span></div></div><div class="small"><p>Условная модель. Реальные графики платежей могут отличаться; погашения и другие обязательства здесь не учитываются.</p></div></div><div class="pullquote"><p><strong>647 из 822 записей 2026 года — купоны. Почти четыре из пяти.</strong> Значительная часть статистики приходится именно на купонные обязательства.</p></div></section><section class="chapter" id="concentration-story"><h2>Восемь имён занимают половину календаря</h2><p>У Соби-Лизинга — <strong>86 событий по семи выпускам</strong> за 2026 год. Это один эмитент, а не 86 отдельных компаний.</p><p>Восемь эмитентов вместе дали <strong>428 записей — 52%</strong> всех записей за этот период. У остальных 64 — 394 записи. Поэтому итоговая цифра зависит не только от того, сколько компаний столкнулось с проблемами, но и от того, сколько обязательств они успели пропустить.</p><figure><figcaption>Кто чаще всего появляется в календаре</figcaption><div class="plot desktop"><svg role="img" aria-label="Кто чаще всего появляется в календаре" xmlns:xlink="http://www.w3.org/1999/xlink" width="550.861719pt" height="253.614125pt" viewBox="0 0 550.861719 253.614125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.273646</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253.614125 
+L 550.861719 253.614125 
+L 550.861719 0 
+L 0 0 
+L 0 253.614125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 128.581719 225.576 
+L 541.501719 225.576 
+L 541.501719 9.36 
+L 128.581719 9.36 
+L 128.581719 225.576 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 128.581719 225.576 
+L 128.581719 9.36 
+" clip-path="url(#p6b81b23e20)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="128.581719" y="242.174438" transform="rotate(-0 128.581719 242.174438)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 211.999901 225.576 
+L 211.999901 9.36 
+" clip-path="url(#p6b81b23e20)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="211.999901" y="242.174438" transform="rotate(-0 211.999901 242.174438)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 295.418082 225.576 
+L 295.418082 9.36 
+" clip-path="url(#p6b81b23e20)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="295.418082" y="242.174438" transform="rotate(-0 295.418082 242.174438)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 378.836264 225.576 
+L 378.836264 9.36 
+" clip-path="url(#p6b81b23e20)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="378.836264" y="242.174438" transform="rotate(-0 378.836264 242.174438)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 462.254446 225.576 
+L 462.254446 9.36 
+" clip-path="url(#p6b81b23e20)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="462.254446" y="242.174438" transform="rotate(-0 462.254446 242.174438)">80</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="30.526611" transform="rotate(-0 119.581719 30.526611)">Соби-Лизинг</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="56.561048" transform="rotate(-0 119.581719 56.561048)">Гарант-Инвест</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="82.595485" transform="rotate(-0 119.581719 82.595485)">ГФН Рус</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="108.629922" transform="rotate(-0 119.581719 108.629922)">Монополия</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="134.664359" transform="rotate(-0 119.581719 134.664359)">ЕвроТранс</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="160.792468" transform="rotate(-0 119.581719 160.792468)">СибАвтоТранс</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="186.733233" transform="rotate(-0 119.581719 186.733233)">Нафтатранс плюс</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18"/>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="212.76767" transform="rotate(-0 119.581719 212.76767)">Открытие Холдинг</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 128.581719 19.188 
+L 487.279901 19.188 
+L 487.279901 33.50694 
+L 128.581719 33.50694 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.581719 45.222437 
+L 370.494446 45.222437 
+L 370.494446 59.541377 
+L 128.581719 59.541377 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.581719 71.256874 
+L 362.152628 71.256874 
+L 362.152628 85.575815 
+L 128.581719 85.575815 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 128.581719 97.291311 
+L 362.152628 97.291311 
+L 362.152628 111.610252 
+L 128.581719 111.610252 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 128.581719 123.325748 
+L 345.468991 123.325748 
+L 345.468991 137.644689 
+L 128.581719 137.644689 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 128.581719 149.360185 
+L 320.443537 149.360185 
+L 320.443537 163.679126 
+L 128.581719 163.679126 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 128.581719 175.394623 
+L 287.076264 175.394623 
+L 287.076264 189.713563 
+L 128.581719 189.713563 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 128.581719 201.42906 
+L 278.734446 201.42906 
+L 278.734446 215.748 
+L 128.581719 215.748 
+z
+" clip-path="url(#p6b81b23e20)" style="fill: #b54b2e"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="494.370446" y="29.382783" transform="rotate(-0 494.370446 29.382783)">86</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="377.584991" y="55.41722" transform="rotate(-0 377.584991 55.41722)">58</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="369.243173" y="81.451657" transform="rotate(-0 369.243173 81.451657)">56</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="369.243173" y="107.486094" transform="rotate(-0 369.243173 107.486094)">56</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="352.559537" y="133.520531" transform="rotate(-0 352.559537 133.520531)">52</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="327.534082" y="159.554968" transform="rotate(-0 327.534082 159.554968)">46</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="294.16681" y="185.589405" transform="rotate(-0 294.16681 185.589405)">38</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="285.824991" y="211.623842" transform="rotate(-0 285.824991 211.623842)">36</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6b81b23e20">
+   <rect x="128.581719" y="9.36" width="412.92" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg></div><div class="plot mobile"><svg role="img" aria-label="Кто чаще всего появляется в календаре" xmlns:xlink="http://www.w3.org/1999/xlink" width="316.501719pt" height="253.614125pt" viewBox="0 0 316.501719 253.614125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.335899</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253.614125 
+L 316.501719 253.614125 
+L 316.501719 0 
+L 0 0 
+L 0 253.614125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 128.581719 225.576 
+L 307.141719 225.576 
+L 307.141719 9.36 
+L 128.581719 9.36 
+L 128.581719 225.576 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 128.581719 225.576 
+L 128.581719 9.36 
+" clip-path="url(#pd013dcf2fe)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="128.581719" y="242.174438" transform="rotate(-0 128.581719 242.174438)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 164.654446 225.576 
+L 164.654446 9.36 
+" clip-path="url(#pd013dcf2fe)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="164.654446" y="242.174438" transform="rotate(-0 164.654446 242.174438)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 200.727173 225.576 
+L 200.727173 9.36 
+" clip-path="url(#pd013dcf2fe)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="200.727173" y="242.174438" transform="rotate(-0 200.727173 242.174438)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 236.799901 225.576 
+L 236.799901 9.36 
+" clip-path="url(#pd013dcf2fe)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="236.799901" y="242.174438" transform="rotate(-0 236.799901 242.174438)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 272.872628 225.576 
+L 272.872628 9.36 
+" clip-path="url(#pd013dcf2fe)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="272.872628" y="242.174438" transform="rotate(-0 272.872628 242.174438)">80</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="30.526611" transform="rotate(-0 119.581719 30.526611)">Соби-Лизинг</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="56.561048" transform="rotate(-0 119.581719 56.561048)">Гарант-Инвест</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="82.595485" transform="rotate(-0 119.581719 82.595485)">ГФН Рус</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="108.629922" transform="rotate(-0 119.581719 108.629922)">Монополия</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="134.664359" transform="rotate(-0 119.581719 134.664359)">ЕвроТранс</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="160.792468" transform="rotate(-0 119.581719 160.792468)">СибАвтоТранс</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="186.733233" transform="rotate(-0 119.581719 186.733233)">Нафтатранс плюс</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18"/>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="119.581719" y="212.76767" transform="rotate(-0 119.581719 212.76767)">Открытие Холдинг</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 128.581719 19.188 
+L 283.694446 19.188 
+L 283.694446 33.50694 
+L 128.581719 33.50694 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.581719 45.222437 
+L 233.192628 45.222437 
+L 233.192628 59.541377 
+L 128.581719 59.541377 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.581719 71.256874 
+L 229.585355 71.256874 
+L 229.585355 85.575815 
+L 128.581719 85.575815 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 128.581719 97.291311 
+L 229.585355 97.291311 
+L 229.585355 111.610252 
+L 128.581719 111.610252 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 128.581719 123.325748 
+L 222.37081 123.325748 
+L 222.37081 137.644689 
+L 128.581719 137.644689 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 128.581719 149.360185 
+L 211.548991 149.360185 
+L 211.548991 163.679126 
+L 128.581719 163.679126 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 128.581719 175.394623 
+L 197.119901 175.394623 
+L 197.119901 189.713563 
+L 128.581719 189.713563 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 128.581719 201.42906 
+L 193.512628 201.42906 
+L 193.512628 215.748 
+L 128.581719 215.748 
+z
+" clip-path="url(#pd013dcf2fe)" style="fill: #b54b2e"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="286.760628" y="29.382783" transform="rotate(-0 286.760628 29.382783)">86</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="236.25881" y="55.41722" transform="rotate(-0 236.25881 55.41722)">58</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="232.651537" y="81.451657" transform="rotate(-0 232.651537 81.451657)">56</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="232.651537" y="107.486094" transform="rotate(-0 232.651537 107.486094)">56</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="225.436991" y="133.520531" transform="rotate(-0 225.436991 133.520531)">52</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="214.615173" y="159.554968" transform="rotate(-0 214.615173 159.554968)">46</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="200.186082" y="185.589405" transform="rotate(-0 200.186082 185.589405)">38</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="196.57881" y="211.623842" transform="rotate(-0 196.57881 211.623842)">36</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd013dcf2fe">
+   <rect x="128.581719" y="9.36" width="178.56" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg></div></figure><div class="small"><p>2026 год по 27 ноября. Здесь и далее компания считается по имени эмитента в выгрузке; разные юридические лица одной группы не объединены.</p></div></section><section class="chapter" id="history-story"><h2>Так всё-таки хуже, чем в 2009-м?</h2><p>Если смотреть на число записей — <strong>822 против 385</strong>. Если на число эмитентов — <strong>72 против 128</strong>. Посмотрите на оба графика.</p><p>Неплатежей в календаре больше. Эмитентов, за которыми они числятся, меньше. В среднем на одного эмитента приходится 3,0 записи в 2009 году, 7,7 в 2025-м и 11,4 в 2026-м. На этот показатель влияют количество выпусков, частота выплат и особенности ведения базы. А чтобы сравнить масштаб двух кризисов, нужны ещё размер рынка, количество заёмщиков, графики выплат и одинаковый охват данных. Без этих данных я бы не стала утверждать, что нынешний кризис масштабнее кризиса 2009 года.</p><figure><figcaption>Одна база. Два взгляда.</figcaption><div class="tabs" role="group" aria-label="Что сравнить"><button data-view="events" aria-pressed="true">События</button><button data-view="issuers" aria-pressed="false">Эмитенты</button></div><div id="view-events"><div class="plot desktop"><svg role="img" aria-label="Одна база. Два взгляда." xmlns:xlink="http://www.w3.org/1999/xlink" width="473.405625pt" height="209.262125pt" viewBox="0 0 473.405625 209.262125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.385725</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.262125 
+L 473.405625 209.262125 
+L 473.405625 0 
+L 0 0 
+L 0 209.262125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.125625 181.224 
+L 464.045625 181.224 
+L 464.045625 9.36 
+L 51.125625 9.36 
+L 51.125625 181.224 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="106.221989" y="197.822438" transform="rotate(-0 106.221989 197.822438)">2009</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="257.585625" y="197.822438" transform="rotate(-0 257.585625 197.822438)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="408.949261" y="197.822438" transform="rotate(-0 408.949261 197.822438)">2026*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 51.125625 181.224 
+L 464.045625 181.224 
+" clip-path="url(#p1dc15b3dcf)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="185.023219" transform="rotate(-0 42.125625 185.023219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 51.125625 146.084455 
+L 464.045625 146.084455 
+" clip-path="url(#p1dc15b3dcf)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="149.883674" transform="rotate(-0 42.125625 149.883674)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 51.125625 110.94491 
+L 464.045625 110.94491 
+" clip-path="url(#p1dc15b3dcf)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="114.744129" transform="rotate(-0 42.125625 114.744129)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 51.125625 75.805365 
+L 464.045625 75.805365 
+" clip-path="url(#p1dc15b3dcf)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="79.604584" transform="rotate(-0 42.125625 79.604584)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 51.125625 40.665821 
+L 464.045625 40.665821 
+" clip-path="url(#p1dc15b3dcf)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="44.465039" transform="rotate(-0 42.125625 44.465039)">800</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="16.958438" y="95.292" transform="rotate(-90 16.958438 95.292)">Записи</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.894716 181.224 
+L 142.549261 181.224 
+L 142.549261 113.580376 
+L 69.894716 113.580376 
+z
+" clip-path="url(#p1dc15b3dcf)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 221.258352 181.224 
+L 293.912898 181.224 
+L 293.912898 112.52619 
+L 221.258352 112.52619 
+z
+" clip-path="url(#p1dc15b3dcf)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 372.621989 181.224 
+L 445.276534 181.224 
+L 445.276534 36.800471 
+L 372.621989 36.800471 
+z
+" clip-path="url(#p1dc15b3dcf)" style="fill: #b54b2e"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="106.221989" y="109.24767" transform="rotate(-0 106.221989 109.24767)">385</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="257.585625" y="108.193484" transform="rotate(-0 257.585625 108.193484)">391</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="408.949261" y="32.467765" transform="rotate(-0 408.949261 32.467765)">822</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1dc15b3dcf">
+   <rect x="51.125625" y="9.36" width="412.92" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg></div><div class="plot mobile"><svg role="img" aria-label="Одна база. Два взгляда." xmlns:xlink="http://www.w3.org/1999/xlink" width="289.265625pt" height="209.262125pt" viewBox="0 0 289.265625 209.262125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.429278</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.262125 
+L 289.265625 209.262125 
+L 289.265625 0 
+L 0 0 
+L 0 209.262125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.125625 181.224 
+L 279.905625 181.224 
+L 279.905625 9.36 
+L 51.125625 9.36 
+L 51.125625 181.224 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="81.651989" y="197.822438" transform="rotate(-0 81.651989 197.822438)">2009</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="165.515625" y="197.822438" transform="rotate(-0 165.515625 197.822438)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="249.379261" y="197.822438" transform="rotate(-0 249.379261 197.822438)">2026*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 51.125625 181.224 
+L 279.905625 181.224 
+" clip-path="url(#p6325d5aa92)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="185.023219" transform="rotate(-0 42.125625 185.023219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 51.125625 146.084455 
+L 279.905625 146.084455 
+" clip-path="url(#p6325d5aa92)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="149.883674" transform="rotate(-0 42.125625 149.883674)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 51.125625 110.94491 
+L 279.905625 110.94491 
+" clip-path="url(#p6325d5aa92)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="114.744129" transform="rotate(-0 42.125625 114.744129)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 51.125625 75.805365 
+L 279.905625 75.805365 
+" clip-path="url(#p6325d5aa92)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="79.604584" transform="rotate(-0 42.125625 79.604584)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 51.125625 40.665821 
+L 279.905625 40.665821 
+" clip-path="url(#p6325d5aa92)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="44.465039" transform="rotate(-0 42.125625 44.465039)">800</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="16.958437" y="95.292" transform="rotate(-90 16.958437 95.292)">Записи</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 61.524716 181.224 
+L 101.779261 181.224 
+L 101.779261 113.580376 
+L 61.524716 113.580376 
+z
+" clip-path="url(#p6325d5aa92)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 145.388352 181.224 
+L 185.642898 181.224 
+L 185.642898 112.52619 
+L 145.388352 112.52619 
+z
+" clip-path="url(#p6325d5aa92)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 229.251989 181.224 
+L 269.506534 181.224 
+L 269.506534 36.800471 
+L 229.251989 36.800471 
+z
+" clip-path="url(#p6325d5aa92)" style="fill: #b54b2e"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="81.651989" y="109.24767" transform="rotate(-0 81.651989 109.24767)">385</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="165.515625" y="108.193484" transform="rotate(-0 165.515625 108.193484)">391</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="249.379261" y="32.467765" transform="rotate(-0 249.379261 32.467765)">822</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6325d5aa92">
+   <rect x="51.125625" y="9.36" width="228.78" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg></div></div><div id="view-issuers" hidden><div class="plot desktop"><svg role="img" aria-label="Одна база. Два взгляда." xmlns:xlink="http://www.w3.org/1999/xlink" width="473.405625pt" height="209.262125pt" viewBox="0 0 473.405625 209.262125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.473377</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.262125 
+L 473.405625 209.262125 
+L 473.405625 0 
+L 0 0 
+L 0 209.262125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.125625 181.224 
+L 464.045625 181.224 
+L 464.045625 9.36 
+L 51.125625 9.36 
+L 51.125625 181.224 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="106.221989" y="197.822438" transform="rotate(-0 106.221989 197.822438)">2009</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="257.585625" y="197.822438" transform="rotate(-0 257.585625 197.822438)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="408.949261" y="197.822438" transform="rotate(-0 408.949261 197.822438)">2026*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 51.125625 181.224 
+L 464.045625 181.224 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="185.023219" transform="rotate(-0 42.125625 185.023219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 51.125625 158.657824 
+L 464.045625 158.657824 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="162.457042" transform="rotate(-0 42.125625 162.457042)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 51.125625 136.091647 
+L 464.045625 136.091647 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="139.890866" transform="rotate(-0 42.125625 139.890866)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 51.125625 113.525471 
+L 464.045625 113.525471 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="117.324689" transform="rotate(-0 42.125625 117.324689)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 51.125625 90.959294 
+L 464.045625 90.959294 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="94.758513" transform="rotate(-0 42.125625 94.758513)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 51.125625 68.393118 
+L 464.045625 68.393118 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="72.192336" transform="rotate(-0 42.125625 72.192336)">100</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 51.125625 45.826941 
+L 464.045625 45.826941 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="49.62616" transform="rotate(-0 42.125625 49.62616)">120</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18">
+      <path d="M 51.125625 23.260765 
+L 464.045625 23.260765 
+" clip-path="url(#pa60d577bfb)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="27.059983" transform="rotate(-0 42.125625 27.059983)">140</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="16.958438" y="95.292" transform="rotate(-90 16.958438 95.292)">Эмитенты</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.894716 181.224 
+L 142.549261 181.224 
+L 142.549261 36.800471 
+L 69.894716 36.800471 
+z
+" clip-path="url(#pa60d577bfb)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 221.258352 181.224 
+L 293.912898 181.224 
+L 293.912898 123.68025 
+L 221.258352 123.68025 
+z
+" clip-path="url(#pa60d577bfb)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 372.621989 181.224 
+L 445.276534 181.224 
+L 445.276534 99.985765 
+L 372.621989 99.985765 
+z
+" clip-path="url(#pa60d577bfb)" style="fill: #23786c"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="106.221989" y="32.467765" transform="rotate(-0 106.221989 32.467765)">128</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="257.585625" y="119.347544" transform="rotate(-0 257.585625 119.347544)">51</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="408.949261" y="95.653059" transform="rotate(-0 408.949261 95.653059)">72</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa60d577bfb">
+   <rect x="51.125625" y="9.36" width="412.92" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg></div><div class="plot mobile"><svg role="img" aria-label="Одна база. Два взгляда." xmlns:xlink="http://www.w3.org/1999/xlink" width="289.265625pt" height="209.262125pt" viewBox="0 0 289.265625 209.262125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.518796</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.262125 
+L 289.265625 209.262125 
+L 289.265625 0 
+L 0 0 
+L 0 209.262125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.125625 181.224 
+L 279.905625 181.224 
+L 279.905625 9.36 
+L 51.125625 9.36 
+L 51.125625 181.224 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="81.651989" y="197.822438" transform="rotate(-0 81.651989 197.822438)">2009</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="165.515625" y="197.822438" transform="rotate(-0 165.515625 197.822438)">2025</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="249.379261" y="197.822438" transform="rotate(-0 249.379261 197.822438)">2026*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 51.125625 181.224 
+L 279.905625 181.224 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="185.023219" transform="rotate(-0 42.125625 185.023219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 51.125625 158.657824 
+L 279.905625 158.657824 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="162.457042" transform="rotate(-0 42.125625 162.457042)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 51.125625 136.091647 
+L 279.905625 136.091647 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="139.890866" transform="rotate(-0 42.125625 139.890866)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 51.125625 113.525471 
+L 279.905625 113.525471 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="117.324689" transform="rotate(-0 42.125625 117.324689)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 51.125625 90.959294 
+L 279.905625 90.959294 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="94.758513" transform="rotate(-0 42.125625 94.758513)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 51.125625 68.393118 
+L 279.905625 68.393118 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="72.192336" transform="rotate(-0 42.125625 72.192336)">100</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 51.125625 45.826941 
+L 279.905625 45.826941 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="49.62616" transform="rotate(-0 42.125625 49.62616)">120</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_18">
+      <path d="M 51.125625 23.260765 
+L 279.905625 23.260765 
+" clip-path="url(#p4faa3b2362)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="42.125625" y="27.059983" transform="rotate(-0 42.125625 27.059983)">140</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="16.958437" y="95.292" transform="rotate(-90 16.958437 95.292)">Эмитенты</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 61.524716 181.224 
+L 101.779261 181.224 
+L 101.779261 36.800471 
+L 61.524716 36.800471 
+z
+" clip-path="url(#p4faa3b2362)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 145.388352 181.224 
+L 185.642898 181.224 
+L 185.642898 123.68025 
+L 145.388352 123.68025 
+z
+" clip-path="url(#p4faa3b2362)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 229.251989 181.224 
+L 269.506534 181.224 
+L 269.506534 99.985765 
+L 229.251989 99.985765 
+z
+" clip-path="url(#p4faa3b2362)" style="fill: #23786c"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="81.651989" y="32.467765" transform="rotate(-0 81.651989 32.467765)">128</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="165.515625" y="119.347544" transform="rotate(-0 165.515625 119.347544)">51</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #152b27" x="249.379261" y="95.653059" transform="rotate(-0 249.379261 95.653059)">72</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4faa3b2362">
+   <rect x="51.125625" y="9.36" width="228.78" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg></div></div></figure><div class="small"><p>2009 и 2025 — полные годы; 2026 — по 27 ноября. Состав и покрытие календаря могли меняться. Число записей не равно вероятности дефолта отдельной облигации.</p></div></section><section class="chapter" id="newnames"><h2>Но списать всё на старые долги тоже не получится</h2><p><strong>49 из 72 эмитентов впервые появляются в этой базе именно в 2026 году.</strong> Это не доказательство, что раньше они никогда не задерживали платежи. Но это показывает: нынешний календарь пополняют не только давние должники.</p><p>За одинаковые даты — с 1 января по 27 ноября — в выгрузке <strong>326 событий в 2025 году и 822 в 2026-м</strong>. Имена эмитентов: <strong>48 и 72</strong> соответственно. Таким образом, число эмитентов выросло в полтора раза, а число записей — примерно в два с половиной. И первое обстоятельство меня беспокоит не меньше второго.</p><figure><figcaption>В каждом месяце 2026 года записей больше</figcaption><div class="plot desktop"><svg role="img" aria-label="В каждом месяце 2026 года записей больше" xmlns:xlink="http://www.w3.org/1999/xlink" width="459.7275pt" height="234.917325pt" viewBox="0 0 459.7275 234.917325" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.589787</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 234.917325 
+L 459.7275 234.917325 
+L 459.7275 0 
+L 0 0 
+L 0 234.917325 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.4475 207.8792 
+L 450.3675 207.8792 
+L 450.3675 30.4712 
+L 37.4475 30.4712 
+L 37.4475 207.8792 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="68.659219" y="223.477638" transform="rotate(-0 68.659219 223.477638)">Янв</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="103.708875" y="223.477638" transform="rotate(-0 103.708875 223.477638)">Фев</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="138.758531" y="223.477638" transform="rotate(-0 138.758531 223.477638)">Мар</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="173.808188" y="223.477638" transform="rotate(-0 173.808188 223.477638)">Апр</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="208.857844" y="223.477638" transform="rotate(-0 208.857844 223.477638)">Май</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="243.9075" y="223.477638" transform="rotate(-0 243.9075 223.477638)">Июн</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="278.957156" y="223.477638" transform="rotate(-0 278.957156 223.477638)">Июл</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="314.006812" y="223.477638" transform="rotate(-0 314.006812 223.477638)">Авг</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="349.056469" y="223.477638" transform="rotate(-0 349.056469 223.477638)">Сен</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="384.106125" y="223.477638" transform="rotate(-0 384.106125 223.477638)">Окт</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="419.155781" y="223.477638" transform="rotate(-0 419.155781 223.477638)">Ноя*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_12">
+      <path d="M 37.4475 207.8792 
+L 450.3675 207.8792 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="211.678419" transform="rotate(-0 28.4475 211.678419)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <path d="M 37.4475 178.3112 
+L 450.3675 178.3112 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="182.110419" transform="rotate(-0 28.4475 182.110419)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_16">
+      <path d="M 37.4475 148.7432 
+L 450.3675 148.7432 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="152.542419" transform="rotate(-0 28.4475 152.542419)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18">
+      <path d="M 37.4475 119.1752 
+L 450.3675 119.1752 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="122.974419" transform="rotate(-0 28.4475 122.974419)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_20">
+      <path d="M 37.4475 89.6072 
+L 450.3675 89.6072 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_21"/>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="93.406419" transform="rotate(-0 28.4475 93.406419)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_22">
+      <path d="M 37.4475 60.0392 
+L 450.3675 60.0392 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23"/>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="63.838419" transform="rotate(-0 28.4475 63.838419)">100</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_24">
+      <path d="M 37.4475 30.4712 
+L 450.3675 30.4712 
+" clip-path="url(#pb196c8d915)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25"/>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="34.270419" transform="rotate(-0 28.4475 34.270419)">120</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 56.216591 207.8792 
+L 68.483971 207.8792 
+L 68.483971 169.4408 
+L 56.216591 169.4408 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 91.266247 207.8792 
+L 103.533627 207.8792 
+L 103.533627 185.7032 
+L 91.266247 185.7032 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 126.315903 207.8792 
+L 138.583283 207.8792 
+L 138.583283 175.3544 
+L 126.315903 175.3544 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 161.36556 207.8792 
+L 173.632939 207.8792 
+L 173.632939 169.4408 
+L 161.36556 169.4408 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 196.415216 207.8792 
+L 208.682595 207.8792 
+L 208.682595 179.7896 
+L 196.415216 179.7896 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 231.464872 207.8792 
+L 243.732252 207.8792 
+L 243.732252 162.0488 
+L 231.464872 162.0488 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 266.514528 207.8792 
+L 278.781908 207.8792 
+L 278.781908 153.1784 
+L 266.514528 153.1784 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 301.564184 207.8792 
+L 313.831564 207.8792 
+L 313.831564 170.9192 
+L 301.564184 170.9192 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 336.613841 207.8792 
+L 348.88122 207.8792 
+L 348.88122 159.092 
+L 336.613841 159.092 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 371.663497 207.8792 
+L 383.930877 207.8792 
+L 383.930877 136.916 
+L 371.663497 136.916 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 406.713153 207.8792 
+L 418.980533 207.8792 
+L 418.980533 142.8296 
+L 406.713153 142.8296 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 68.834467 207.8792 
+L 81.101847 207.8792 
+L 81.101847 113.2616 
+L 68.834467 113.2616 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 103.884123 207.8792 
+L 116.151503 207.8792 
+L 116.151503 145.7864 
+L 103.884123 145.7864 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 138.93378 207.8792 
+L 151.201159 207.8792 
+L 151.201159 138.3944 
+L 138.93378 138.3944 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 173.983436 207.8792 
+L 186.250816 207.8792 
+L 186.250816 123.6104 
+L 173.983436 123.6104 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 209.033092 207.8792 
+L 221.300472 207.8792 
+L 221.300472 108.8264 
+L 209.033092 108.8264 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 244.082748 207.8792 
+L 256.350128 207.8792 
+L 256.350128 113.2616 
+L 244.082748 113.2616 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 279.132405 207.8792 
+L 291.399784 207.8792 
+L 291.399784 77.78 
+L 279.132405 77.78 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 314.182061 207.8792 
+L 326.44944 207.8792 
+L 326.44944 73.3448 
+L 314.182061 73.3448 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 349.231717 207.8792 
+L 361.499097 207.8792 
+L 361.499097 54.1256 
+L 349.231717 54.1256 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 384.281373 207.8792 
+L 396.548753 207.8792 
+L 396.548753 60.0392 
+L 384.281373 60.0392 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 419.331029 207.8792 
+L 431.598409 207.8792 
+L 431.598409 62.996 
+L 419.331029 62.996 
+z
+" clip-path="url(#pb196c8d915)" style="fill: #b54b2e"/>
+   </g>
+   <g id="legend_1">
+    <g id="patch_25">
+     <path d="M 47.3475 22.118281 
+L 69.3475 22.118281 
+L 69.3475 14.418281 
+L 47.3475 14.418281 
+z
+" style="fill: #afbdb8"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="78.1475" y="22.118281" transform="rotate(-0 78.1475 22.118281)">2025</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 128.1425 22.118281 
+L 150.1425 22.118281 
+L 150.1425 14.418281 
+L 128.1425 14.418281 
+z
+" style="fill: #b54b2e"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="158.9425" y="22.118281" transform="rotate(-0 158.9425 22.118281)">2026</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb196c8d915">
+   <rect x="37.4475" y="30.4712" width="412.92" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg></div><div class="plot mobile"><svg role="img" aria-label="В каждом месяце 2026 года записей больше" xmlns:xlink="http://www.w3.org/1999/xlink" width="281.1675pt" height="234.917325pt" viewBox="0 0 281.1675 234.917325" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.711933</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 234.917325 
+L 281.1675 234.917325 
+L 281.1675 0 
+L 0 0 
+L 0 234.917325 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.4475 207.8792 
+L 271.8075 207.8792 
+L 271.8075 30.4712 
+L 37.4475 30.4712 
+L 37.4475 207.8792 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="55.162259" y="223.477638" transform="rotate(-0 55.162259 223.477638)">Янв</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="94.948356" y="223.477638" transform="rotate(-0 94.948356 223.477638)">Мар</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="134.734452" y="223.477638" transform="rotate(-0 134.734452 223.477638)">Май</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="174.520548" y="223.477638" transform="rotate(-0 174.520548 223.477638)">Июл</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="214.306644" y="223.477638" transform="rotate(-0 214.306644 223.477638)">Сен</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52615e" x="254.092741" y="223.477638" transform="rotate(-0 254.092741 223.477638)">Ноя*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 37.4475 207.8792 
+L 271.8075 207.8792 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="211.678419" transform="rotate(-0 28.4475 211.678419)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 37.4475 178.3112 
+L 271.8075 178.3112 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="182.110419" transform="rotate(-0 28.4475 182.110419)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 37.4475 148.7432 
+L 271.8075 148.7432 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="152.542419" transform="rotate(-0 28.4475 152.542419)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 37.4475 119.1752 
+L 271.8075 119.1752 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="122.974419" transform="rotate(-0 28.4475 122.974419)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 37.4475 89.6072 
+L 271.8075 89.6072 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="93.406419" transform="rotate(-0 28.4475 93.406419)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <path d="M 37.4475 60.0392 
+L 271.8075 60.0392 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="63.838419" transform="rotate(-0 28.4475 63.838419)">100</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <path d="M 37.4475 30.4712 
+L 271.8075 30.4712 
+" clip-path="url(#p469724de15)" style="fill: none; stroke: #dedfd9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="28.4475" y="34.270419" transform="rotate(-0 28.4475 34.270419)">120</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 48.100227 207.8792 
+L 55.062794 207.8792 
+L 55.062794 169.4408 
+L 48.100227 169.4408 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.993275 207.8792 
+L 74.955842 207.8792 
+L 74.955842 185.7032 
+L 67.993275 185.7032 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 87.886324 207.8792 
+L 94.84889 207.8792 
+L 94.84889 175.3544 
+L 87.886324 175.3544 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 107.779372 207.8792 
+L 114.741939 207.8792 
+L 114.741939 169.4408 
+L 107.779372 169.4408 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 127.67242 207.8792 
+L 134.634987 207.8792 
+L 134.634987 179.7896 
+L 127.67242 179.7896 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 147.565468 207.8792 
+L 154.528035 207.8792 
+L 154.528035 162.0488 
+L 147.565468 162.0488 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 167.458516 207.8792 
+L 174.421083 207.8792 
+L 174.421083 153.1784 
+L 167.458516 153.1784 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 187.351564 207.8792 
+L 194.314131 207.8792 
+L 194.314131 170.9192 
+L 187.351564 170.9192 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 207.244612 207.8792 
+L 214.207179 207.8792 
+L 214.207179 159.092 
+L 207.244612 159.092 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 227.13766 207.8792 
+L 234.100227 207.8792 
+L 234.100227 136.916 
+L 227.13766 136.916 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 247.030709 207.8792 
+L 253.993275 207.8792 
+L 253.993275 142.8296 
+L 247.030709 142.8296 
+z
+" clip-path="url(#p469724de15)" style="fill: #afbdb8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 55.261725 207.8792 
+L 62.224291 207.8792 
+L 62.224291 113.2616 
+L 55.261725 113.2616 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 75.154773 207.8792 
+L 82.11734 207.8792 
+L 82.11734 145.7864 
+L 75.154773 145.7864 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 95.047821 207.8792 
+L 102.010388 207.8792 
+L 102.010388 138.3944 
+L 95.047821 138.3944 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 114.940869 207.8792 
+L 121.903436 207.8792 
+L 121.903436 123.6104 
+L 114.940869 123.6104 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 134.833917 207.8792 
+L 141.796484 207.8792 
+L 141.796484 108.8264 
+L 134.833917 108.8264 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 154.726965 207.8792 
+L 161.689532 207.8792 
+L 161.689532 113.2616 
+L 154.726965 113.2616 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 174.620013 207.8792 
+L 181.58258 207.8792 
+L 181.58258 77.78 
+L 174.620013 77.78 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 194.513061 207.8792 
+L 201.475628 207.8792 
+L 201.475628 73.3448 
+L 194.513061 73.3448 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 214.40611 207.8792 
+L 221.368676 207.8792 
+L 221.368676 54.1256 
+L 214.40611 54.1256 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 234.299158 207.8792 
+L 241.261725 207.8792 
+L 241.261725 60.0392 
+L 234.299158 60.0392 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 254.192206 207.8792 
+L 261.154773 207.8792 
+L 261.154773 62.996 
+L 254.192206 62.996 
+z
+" clip-path="url(#p469724de15)" style="fill: #b54b2e"/>
+   </g>
+   <g id="legend_1">
+    <g id="patch_25">
+     <path d="M 47.3475 22.118281 
+L 69.3475 22.118281 
+L 69.3475 14.418281 
+L 47.3475 14.418281 
+z
+" style="fill: #afbdb8"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="78.1475" y="22.118281" transform="rotate(-0 78.1475 22.118281)">2025</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 128.1425 22.118281 
+L 150.1425 22.118281 
+L 150.1425 14.418281 
+L 128.1425 14.418281 
+z
+" style="fill: #b54b2e"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="158.9425" y="22.118281" transform="rotate(-0 158.9425 22.118281)">2026</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p469724de15">
+   <rect x="37.4475" y="30.4712" width="234.36" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg></div></figure><div class="small"><p>* Ноябрь в обоих годах взят только по 27-е число. Декабрь не включён. Сравнение относится к собранному календарю, а не к доле дефолтных компаний на всём рынке.</p></div></section><section class="chapter" id="money-story"><h2>Сколько денег не получили инвесторы?</h2><p>Если сложить заполненные суммы, получатся следующие цифры: <strong>108 млрд ₽ в 2025 году и 16 млрд ₽ в 2026-м</strong>. Очень хочется сказать: событий больше, зато денег потеряли меньше.</p><p>Но я бы не торопилась с таким выводом. Во-первых, <strong>88 млрд из прошлогодних 108 млрд — две строки КЭР</strong>. Это делает итог зависимым от одной истории. Во-вторых, за 2026 год <strong>у 152 событий сумма вообще не указана</strong>. Мы просто не знаем величину этих платежей.</p><p>И главное: сумма пропущенных платежей — ещё не окончательный убыток. Часть обязательств могли исполнить позже. Для размера потерь нужны данные о том, сколько действительно вернули.</p><figure><figcaption>Всё больше строк — без указанной суммы</figcaption><div class="plot desktop"><svg role="img" aria-label="Всё больше строк — без указанной суммы" xmlns:xlink="http://www.w3.org/1999/xlink" width="466.09pt" height="160.732725pt" viewBox="0 0 466.09 160.732725" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.803855</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 160.732725 
+L 466.09 160.732725 
+L 466.09 -0 
+L 0 -0 
+L 0 160.732725 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 43.81 151.372725 
+L 456.73 151.372725 
+L 456.73 37.720725 
+L 43.81 37.720725 
+L 43.81 151.372725 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="34.81" y="63.440538" transform="rotate(-0 34.81 63.440538)">2025</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="34.81" y="133.251349" transform="rotate(-0 34.81 133.251349)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 43.81 42.886725 
+L 438.776957 42.886725 
+L 438.776957 76.395914 
+L 43.81 76.395914 
+z
+" clip-path="url(#p0d70033b1d)" style="fill: #23786c"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 43.81 112.697536 
+L 380.374964 112.697536 
+L 380.374964 146.206725 
+L 43.81 146.206725 
+z
+" clip-path="url(#p0d70033b1d)" style="fill: #23786c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 438.776957 42.886725 
+L 456.73 42.886725 
+L 456.73 76.395914 
+L 438.776957 76.395914 
+z
+" clip-path="url(#p0d70033b1d)" style="fill: #e5b56f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 380.374964 112.697536 
+L 456.73 112.697536 
+L 456.73 146.206725 
+L 380.374964 146.206725 
+z
+" clip-path="url(#p0d70033b1d)" style="fill: #e5b56f"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="241.293478" y="62.95257" transform="rotate(-0 241.293478 62.95257)">95,7%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #6c501e" x="456.73" y="35.905644" transform="rotate(-0 456.73 35.905644)">нет суммы: 4,3%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="212.092482" y="132.76338" transform="rotate(-0 212.092482 132.76338)">81,5%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #6c501e" x="456.73" y="105.716455" transform="rotate(-0 456.73 105.716455)">нет суммы: 18,5%</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_7">
+     <path d="M 52.81 20.958437 
+L 72.81 20.958437 
+L 72.81 13.958437 
+L 52.81 13.958437 
+z
+" style="fill: #23786c"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="80.81" y="20.958437" transform="rotate(-0 80.81 20.958437)">Сумма заполнена</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 193.955312 20.958437 
+L 213.955312 20.958437 
+L 213.955312 13.958437 
+L 193.955312 13.958437 
+z
+" style="fill: #e5b56f"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="221.955312" y="20.958437" transform="rotate(-0 221.955312 20.958437)">Неизвестна</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0d70033b1d">
+   <rect x="43.81" y="37.720725" width="412.92" height="113.652"/>
+  </clipPath>
+ </defs>
+</svg></div><div class="plot mobile"><svg role="img" aria-label="Всё больше строк — без указанной суммы" xmlns:xlink="http://www.w3.org/1999/xlink" width="287.53pt" height="158.464912pt" viewBox="0 0 287.53 158.464912" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T19:31:02.855294</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 158.464912 
+L 287.53 158.464912 
+L 287.53 0 
+L 0 0 
+L 0 158.464912 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 43.81 149.104912 
+L 278.17 149.104912 
+L 278.17 35.452912 
+L 43.81 35.452912 
+L 43.81 149.104912 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="34.81" y="61.172726" transform="rotate(-0 34.81 61.172726)">2025</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52615e" x="34.81" y="130.983537" transform="rotate(-0 34.81 130.983537)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 43.81 40.618912 
+L 267.980435 40.618912 
+L 267.980435 74.128102 
+L 43.81 74.128102 
+z
+" clip-path="url(#pbbd0989c9f)" style="fill: #23786c"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 43.81 110.429723 
+L 234.833358 110.429723 
+L 234.833358 143.938912 
+L 43.81 143.938912 
+z
+" clip-path="url(#pbbd0989c9f)" style="fill: #23786c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 267.980435 40.618912 
+L 278.17 40.618912 
+L 278.17 74.128102 
+L 267.980435 74.128102 
+z
+" clip-path="url(#pbbd0989c9f)" style="fill: #e5b56f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 234.833358 110.429723 
+L 278.17 110.429723 
+L 278.17 143.938912 
+L 234.833358 143.938912 
+z
+" clip-path="url(#pbbd0989c9f)" style="fill: #e5b56f"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="155.895217" y="60.684757" transform="rotate(-0 155.895217 60.684757)">95,7%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #6c501e" x="278.17" y="33.637831" transform="rotate(-0 278.17 33.637831)">нет суммы: 4,3%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="139.321679" y="130.495568" transform="rotate(-0 139.321679 130.495568)">81,5%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #6c501e" x="278.17" y="103.448642" transform="rotate(-0 278.17 103.448642)">нет суммы: 18,5%</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_7">
+     <path d="M 51.91 19.798594 
+L 69.91 19.798594 
+L 69.91 13.498594 
+L 51.91 13.498594 
+z
+" style="fill: #23786c"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="77.11" y="19.798594" transform="rotate(-0 77.11 19.798594)">Сумма заполнена</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 178.940781 19.798594 
+L 196.940781 19.798594 
+L 196.940781 13.498594 
+L 178.940781 13.498594 
+z
+" style="fill: #e5b56f"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b27" x="204.140781" y="19.798594" transform="rotate(-0 204.140781 19.798594)">Неизвестна</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbbd0989c9f">
+   <rect x="43.81" y="35.452912" width="234.36" height="113.652"/>
+  </clipPath>
+ </defs>
+</svg></div></figure><div class=""><p>Среди записей с известной суммой медианный платёж снизился с <strong>6,0 до 4,9 млн ₽</strong>. Это размер платежа, не размер компании. Вывод «компании стали вдвое мельче» отсюда получить нельзя.</p></div><div class="small"><p>Пустые суммы: 17 из 391 в 2025 году (4,3%) и 152 из 822 в 2026-м (18,5%). Денежные суммы приведены как записаны в базе; первичные суммы и валютный пересчёт всех строк независимо не проверены. Для оценки рыночных потерь эти итоги не используются.</p></div></section><section class="chapter" id="technical-story"><h2>Что меня беспокоит в технических дефолтах</h2><p>Я не склонна относиться к техническому дефолту как к несущественному событию. Компания не исполнила обязательство в установленный срок, и мне как кредитору важно понимать причину. «Технический» означает, что предусмотренный для устранения просрочки срок ещё не закончился. Как это устроено, объясняет <a href="https://www.sberbank.ru/retail/ru/person/investments/bonds/default" target="_blank" rel="noopener">Сбербанк</a>.</p><p>В выгрузке такой статус имеют <strong>155 из 822 событий 2026 года — 18,9%</strong>, против 9,5% годом раньше. Однако делать прогноз о количестве будущих окончательных дефолтов на этом основании я бы не стала: мы видим снимок статусов, а не дальнейшую судьбу каждого платежа. Более того, <strong>61 из этих 155 записей относится к ноябрю</strong> — это самые свежие события.</p><p>Меня в этой ситуации интересует другое: <strong>платёж уже задержали — когда его исполнили и чем компания собирается платить следующий?</strong> Именно это нужно проверять по раскрытию конкретного эмитента.</p></section><section class="closing"><div class=""><h2>Что из этого следует для инвестора?</h2><p>Облигация может обещать красивый доход и при этом месяцами не приносить денег. Доходность на экране от этого не становится суммой, которую вы получите.</p><p>Я не вижу оснований объявлять катастрофу на всём облигационном рынке. Но и объяснять происходящее исключительно особенностями подсчёта событий я бы не стала. <strong>Новые имена есть. Повторные неплатежи есть. А окончательные потери по одному счётчику не посчитать.</strong></p><p>Перед покупкой мне важнее три вещи: откуда у компании живые деньги на проценты, сколько долга ей скоро возвращать и зависит ли выплата старого долга от продажи новых облигаций. Высокий процент — повод разобраться в этих вопросах, а не ответ на них.</p><p><strong>В последнее время мне всё чаще кажется, что российскому облигационному инвестору полезно почитать инструкцию по выживанию в экстремальных условиях. О том, какие правила из неё я бы перенесла на облигационный рынок, поговорим в следующий раз.</strong></p></div></section><details class="methods"><summary>Откуда цифры и как мы их считали</summary><div class=""><p>Источник расчётов — авторская выгрузка календаря Rusbonds: 4 332 строки с 3 октября 2002 по 27 ноября 2026 года. История проверена по файлу rusbonds_defaults_2002_2026.csv; за 2024–2026 — также по листу «Данные» книги «Дефолты_РФ_2024-2026_анализ_2026-11-27.xlsx».</p><p>Единица счёта — строка календаря. Это не отдельная обанкротившаяся компания и не уникальный случай окончательного дефолта. В выборку входят метки «Дефолт», «Технический дефолт», «Соглашение» и исторические категории блокировок. За 2026 год: 653 / 155 / 14 записей соответственно. Между юридическими лицами одной группы имена не объединялись.</p><p>Сфера охвата смешанная. В 2026 году присутствуют пять записей по четырём иностранным эмитентам: Frigorifico Concepcion, Braskem America Finance, Braskem NethFinance и Hughes Satellite Systems. Они тоже включены в 822 и 72. Иностранные компании можно проверить по <a href="https://www.frigorificoconcepcion.com.py/nosotros/" target="_blank" rel="noopener">сайту Frigorífico Concepción</a>, <a href="https://www.sec.gov/Archives/edgar/data/1071438/000129281426004342/bak20260824_6k5.htm" target="_blank" rel="noopener">документу Braskem в SEC</a> и <a href="https://ir.echostar.com/news-releases/news-release-details/hughes-files-chapter-11-voluntary-reorganization-strengthen" target="_blank" rel="noopener">сообщению EchoStar</a>. Исключение только этих пяти записей даёт 817 событий и 68 имён; это частичная очистка, не подтверждение полного охвата российского рынка. Метка «Корп» не заменяет проверку страны.</p><p>Пустые суммы не заменялись нулями. Медиана считалась только по заполненным значениям. Показанные 108 и 16 млрд — арифметика полей выгрузки, а не независимо подтверждённые потери. Статусы рассматриваются на дату выгрузки; история их изменения и полный объём последующего возврата денег отсутствуют.</p><p>События не нормированы на размер рынка, число действующих выпусков и частоту купонов. Поэтому по этой базе мы не рассчитываем вероятность дефолта, риск сектора ВДО или число банкротств. В ранней истории есть повторения ключа «дата — выпуск — обязательство» с различающимися полями; без первичного документа они не удалялись автоматически.</p></div><h3>Числа за одинаковый период: 1 января — 27 ноября</h3><div class="table-scroll"><table><thead><tr><th>Месяц</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>Янв</td><td>26</td><td>64</td></tr><tr><td>Фев</td><td>15</td><td>42</td></tr><tr><td>Мар</td><td>22</td><td>47</td></tr><tr><td>Апр</td><td>26</td><td>57</td></tr><tr><td>Май</td><td>19</td><td>67</td></tr><tr><td>Июн</td><td>31</td><td>64</td></tr><tr><td>Июл</td><td>37</td><td>88</td></tr><tr><td>Авг</td><td>25</td><td>91</td></tr><tr><td>Сен</td><td>33</td><td>104</td></tr><tr><td>Окт</td><td>48</td><td>100</td></tr><tr><td>Ноя*</td><td>44</td><td>98</td></tr></tbody></table></div></details><footer><div class=""><p>Екатерина Кутняк · <a href="https://investtools.pro/" target="_blank" rel="noopener">investtools.pro</a> · <a href="https://t.me/kutnyak_invest" target="_blank" rel="noopener">@kutnyak_invest</a></p><p>Данные по 27.11.2026. Материал подготовлен с использованием ИИ и проверкой расчётов. Не является индивидуальной инвестиционной рекомендацией.</p></div></footer></article></main><script>
+const issues=document.getElementById('issues'),months=document.getElementById('months');
+function update(){document.getElementById('issues-out').textContent=issues.value;document.getElementById('months-out').textContent=months.value;document.getElementById('events-out').textContent=Number(issues.value)*Number(months.value);}
+issues.addEventListener('input',update);months.addEventListener('input',update);
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('view-events').hidden=b.dataset.view!=='events';document.getElementById('view-issuers').hidden=b.dataset.view!=='issuers';}));
+</script>
+<script src="/nav.js" defer></script>
+</body></html>
