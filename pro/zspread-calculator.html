@@ -277,7 +277,7 @@ function nsRate(t, _unused) {
 async function loadGcurve() {
   const st = document.getElementById('gcurveStatus');
   try {
-    const d = await moexFetch('https://iss.moex.com/iss/engines/stock/zcyc/securities.json?iss.meta=off');
+    const d = await moexFetch('/api/moex/iss/engines/stock/zcyc/securities.json?iss.meta=off');
 
     // Extract date from params
     const paramCols = d.params.columns;
@@ -314,7 +314,7 @@ async function loadGcurve() {
 
   // Fallback: build curve from OFZ-PD (SU26*) bonds on TQOB
   try {
-    const d = await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
+    const d = await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
     const cols = d.securities.columns;
     const secidIdx = cols.indexOf('SECID');
     const matIdx = cols.indexOf('MATDATE');
@@ -414,7 +414,7 @@ async function loadBond() {
 
   try {
     // 1. Security description
-    const d1 = await moexFetch('https://iss.moex.com/iss/securities/' + isin + '.json?iss.meta=off');
+    const d1 = await moexFetch('/api/moex/iss/securities/' + isin + '.json?iss.meta=off');
     const descCols = d1.description.columns;
     const descRows = d1.description.data;
     const desc = {};
@@ -440,7 +440,7 @@ async function loadBond() {
     }
 
     // 2. Market data (price, YTM, accrued)
-    const d2 = await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/' + primaryBoard + '/securities/' + secid + '.json?iss.meta=off');
+    const d2 = await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/' + primaryBoard + '/securities/' + secid + '.json?iss.meta=off');
     const secCols = d2.securities.columns;
     const secRow = d2.securities.data[0] || [];
     const sec = {};
@@ -452,7 +452,7 @@ async function loadBond() {
     mdCols.forEach((c, i) => md[c] = mdRow[i]);
 
     // 3. Bondization (coupons + amortizations)
-    const d3 = await moexFetch('https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/' + secid + '.json?iss.meta=off&limit=unlimited');
+    const d3 = await moexFetch('/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/' + secid + '.json?iss.meta=off&limit=unlimited');
 
     const cCols = d3.coupons.columns;
     bondCoupons = d3.coupons.data.map(row => {

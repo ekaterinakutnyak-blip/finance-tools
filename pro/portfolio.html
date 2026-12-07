@@ -132,7 +132,7 @@ function moexFetch(url){
 async function fetchCandles(ticker,from,till){
   let all=[];let start=0;
   while(true){
-    const url='https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/'+ticker+'/candles.json?interval=24&from='+from+'&till='+till+'&iss.meta=off&start='+start;
+    const url='/api/moex/iss/engines/stock/markets/shares/boards/TQBR/securities/'+ticker+'/candles.json?interval=24&from='+from+'&till='+till+'&iss.meta=off&start='+start;
     const d=await moexFetch(url);const cols=d.candles.columns;const rows=d.candles.data;
     if(!rows||rows.length===0)break;
     const ci=cols.indexOf('close'),bi=cols.indexOf('begin');

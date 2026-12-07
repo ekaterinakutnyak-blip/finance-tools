@@ -266,7 +266,7 @@ function nsRate(t){
 async function loadGcurve(){
   gcurvePoints=[];
   try{
-    const d=await moexFetch('https://iss.moex.com/iss/engines/stock/zcyc/securities.json?iss.meta=off');
+    const d=await moexFetch('/api/moex/iss/engines/stock/zcyc/securities.json?iss.meta=off');
     const dataCols=d.data.columns;
     const periodIdx=dataCols.indexOf('period');
     const valueIdx=dataCols.indexOf('value');
@@ -281,7 +281,7 @@ async function loadGcurve(){
 
   // Fallback: ОФЗ-ПД
   try{
-    const d=await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
+    const d=await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
     const cols=d.securities.columns;
     const secidIdx=cols.indexOf('SECID');
     const matIdx=cols.indexOf('MATDATE');
@@ -306,7 +306,7 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
   // 1. Подгружаем bondization (купоны + амортизации)
   let bondCoupons=[],bondAmorts=[];
   try{
-    const url='https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+b.secid+'.json?iss.meta=off&limit=unlimited';
+    const url='/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+b.secid+'.json?iss.meta=off&limit=unlimited';
     const d=await moexFetch(url);
     if(d.coupons){
       const cCols=d.coupons.columns;
@@ -410,7 +410,7 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
 
 async function loadBond(isin){
   // Search for bond
-  const searchUrl='https://iss.moex.com/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
+  const searchUrl='/api/moex/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
   const sd=await moexFetch(searchUrl);
   const cols=sd.securities.columns;const rows=sd.securities.data;
   const secidIdx=cols.indexOf('secid'),nameIdx=cols.indexOf('name'),isTraded=cols.indexOf('is_traded'),groupIdx=cols.indexOf('group');
@@ -432,7 +432,7 @@ async function loadBond(isin){
   let sec=null,md=null,board='';
   for(const b of boards){
     try{
-      const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
+      const url='/api/moex/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
       const d=await moexFetch(url);
       const sCols=d.securities.columns;const sRows=d.securities.data;
       const mCols=d.marketdata.columns;const mRows=d.marketdata.data;
@@ -481,7 +481,7 @@ async function loadBond(isin){
   let couponType='fix';
   let bondTypeStr='', issName='';
   try{
-    const dUrl='https://iss.moex.com/iss/securities/'+secid+'.json?iss.only=description&iss.meta=off';
+    const dUrl='/api/moex/iss/securities/'+secid+'.json?iss.only=description&iss.meta=off';
     const dd=await moexFetch(dUrl);
     const dCols=dd.description.columns, dRows=dd.description.data;
     const nI=dCols.indexOf('name'), vI2=dCols.indexOf('value');
@@ -494,7 +494,7 @@ async function loadBond(isin){
   let nCoup=0, nVal=0, nPrc=0;
   const ratedCoupons=[];
   try{
-    const bondUrl='https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons&iss.meta=off&limit=300';
+    const bondUrl='/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons&iss.meta=off&limit=300';
     const bd=await moexFetch(bondUrl);
     const cCols=bd.coupons.columns, cRows=bd.coupons.data;
     const vI=cCols.indexOf('value'), vpI=cCols.indexOf('valueprc'), cdI=cCols.indexOf('coupondate');

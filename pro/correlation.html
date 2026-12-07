@@ -143,7 +143,7 @@ async function fetchCandles(ticker, fromDate, tillDate) {
   let allCandles = [];
   let start = 0;
   while (true) {
-    const url = 'https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/' +
+    const url = '/api/moex/iss/engines/stock/markets/shares/boards/TQBR/securities/' +
       ticker + '/candles.json?interval=24&from=' + fromDate + '&till=' + tillDate +
       '&iss.meta=off&start=' + start;
     const d = await moexFetch(url);

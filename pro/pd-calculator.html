@@ -331,7 +331,7 @@ function ofzRate(t) {
 async function loadGcurve() {
   try {
     // Try ZCYC first
-    const d = await moexFetch('https://iss.moex.com/iss/engines/stock/zcyc/securities.json?iss.meta=off');
+    const d = await moexFetch('/api/moex/iss/engines/stock/zcyc/securities.json?iss.meta=off');
     if (d.data && d.data.data && d.data.data.length > 0) {
       const dataCols = d.data.columns;
       const periodIdx = dataCols.indexOf('period');
@@ -351,7 +351,7 @@ async function loadGcurve() {
 
   // Fallback: fetch YTM of key OFZ benchmark bonds
   try {
-    const ofzUrl = 'https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE';
+    const ofzUrl = '/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE';
     const d = await moexFetch(ofzUrl);
     const cols = d.securities.columns;
     const secidIdx = cols.indexOf('SECID');
@@ -391,7 +391,7 @@ async function loadBond() {
     if (!gcurvePoints.length) await loadGcurve();
 
     // 1. Security description
-    const d1 = await moexFetch('https://iss.moex.com/iss/securities/' + isin + '.json?iss.meta=off');
+    const d1 = await moexFetch('/api/moex/iss/securities/' + isin + '.json?iss.meta=off');
     const descCols = d1.description.columns;
     const desc = {};
     d1.description.data.forEach(row => { desc[row[descCols.indexOf('name')]] = row[descCols.indexOf('value')]; });
@@ -405,7 +405,7 @@ async function loadBond() {
     }
 
     // 2. Market data
-    const d2 = await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/' + primaryBoard + '/securities/' + secid + '.json?iss.meta=off');
+    const d2 = await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/' + primaryBoard + '/securities/' + secid + '.json?iss.meta=off');
     const secCols = d2.securities.columns;
     const secRow = d2.securities.data[0] || [];
     const sec = {}; secCols.forEach((c, i) => sec[c] = secRow[i]);
