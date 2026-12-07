@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741', 'ym');
+ym(109013741, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разбор Россети (ФСК) 🟢🟡 — ИИ-аналитик</title>
+<meta name="description" content="Разбор ПАО «ФСК – Россети» по МСФО 1П2026: госмонополия AAA с сильными результатами (прибыль +45%) и очень низким долгом (ND/EBITDA ~0,7×), капитал 2,16 трлн. Нюанс — инвестпрограмма ~600 млрд/год съедает поток, низкая маржа, обесценения. Светофор 🟢🟡. Не рекомендация.">
+<meta name="keywords" content="разбор Россети, ФСК Россети, электросетевой комплекс, естественная монополия, облигации AAA, инвестпрограмма, флоатер, МСФО 1П2026, светофор риска">
+<link rel="canonical" href="https://investtools.pro/novosti/razbor-rosseti-1p2026.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://investtools.pro/novosti/razbor-rosseti-1p2026.html">
+<meta property="og:title" content="Разбор Россети (ФСК) 🟢🟡 — ИИ-аналитик">
+<meta property="og:description" content="Электросетевая монополия (AAA), МСФО 1П2026: прибыль +45%, ND/EBITDA ~0,7×, капитал 2,16 трлн. Нюанс — инвестпрограмма ~600 млрд/год, тонкий свободный поток.">
+<meta property="og:site_name" content="investtools.pro · Инструменты инвестора">
+<style>
+
+  :root{--plane:#f9f9f7;--card:#fff;--ink:#0b0b0b;--ink2:#4c4b48;--muted:#8a8883;--grid:#e6e5df;--axis:#b9b8b1;--border:rgba(11,11,11,.10);--c25:#2f6fb0;--c26:#2f8f5b;--good:#0ca30c;--warn:#e0a01a;--crit:#d03b3b;--hair:#ecebe6;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plane:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#8a8883;--grid:#2c2c2a;--axis:#3d3d3a;--border:rgba(255,255,255,.12);--c25:#3f88cf;--c26:#3aa76a;--good:#12b312;--warn:#d0a028;--crit:#e35a5a;--hair:#242422;}}
+  :root[data-theme="dark"]{--plane:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#8a8883;--grid:#2c2c2a;--axis:#3d3d3a;--border:rgba(255,255,255,.12);--c25:#3f88cf;--c26:#3aa76a;--good:#12b312;--warn:#d0a028;--crit:#e35a5a;--hair:#242422;}
+  *{box-sizing:border-box} body{background:var(--plane);color:var(--ink);margin:0;font:15px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 18px 56px}
+  .top{color:var(--ink2);font-size:13.5px;margin:0 0 22px} .top b{color:var(--ink)}
+  h1{font-size:27px;line-height:1.15;margin:0 0 16px}
+  .sect{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:14px 0}
+  .badge{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:16px;border:1px solid var(--border);border-radius:999px;padding:.3em .85em;margin:0 0 12px}
+  .lead b{color:var(--ink)} .owner{color:var(--ink2);font-size:13px;margin:12px 0 0}
+  .voice{color:var(--muted);font-style:italic;font-size:12.5px;margin:16px 0 2px}
+  h2{font-size:15px;margin:26px 0 8px} p{margin:.55em 0}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .axlbl{font:12px system-ui;fill:var(--muted)} .vlbl{font:600 12px system-ui;fill:var(--ink)}
+  .legend{display:flex;gap:20px;justify-content:center;font-size:13px;color:var(--ink2);margin-top:6px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tile{border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .tile .l{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .tile .v{font-size:26px;font-weight:700;color:var(--c26);margin-top:6px;letter-spacing:-.5px}
+  .tile .v.w{color:var(--warn)} .tile .v.c{color:var(--crit)}
+  .tile .n{font-size:12px;color:var(--ink2);margin-top:3px}
+  .score{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 0;border-top:1px solid var(--hair)}
+  .score:first-of-type{border-top:0} .score .name{font-weight:700;font-size:15px} .score .meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .score .r{text-align:right;white-space:nowrap} .score .val{font:700 20px ui-monospace,"SF Mono",Menlo,monospace}
+  .score .rmeta{color:var(--ink2);font-size:12.5px;margin-top:1px}
+  .pill{display:inline-block;font-size:12px;margin-top:5px} .pill .d{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:5px}
+  .note{color:var(--ink2);font-size:12.5px;margin-top:14px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--hair)}
+  .row:first-child{border-top:0} .row .k{font-size:14px} .row .k .s{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .row .val{font:600 15px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  ul{margin:.4em 0;padding-left:1.2em} li{margin:.28em 0;color:var(--ink2);font-size:14px}
+  .foot{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--grid);padding-top:12px}
+  .gh{color:var(--good)} .wh{color:var(--warn)} .ch{color:var(--crit)}
+
+  .sitenav{color:var(--muted);font-size:12px;margin-top:14px;border-top:1px solid var(--grid);padding-top:12px}
+  .sitenav a{color:var(--c26);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="../razbory-ii-analitika.html" class="back-link">← Разборы ИИ-аналитика</a>
+<p class="top"><b>ИИ-аналитик отчётности.</b> Загрузите отчёт компании (МСФО или РСБУ, PDF) — ИИ прочитает его за вас, посчитает типовые кредитные коэффициенты, используемые рейтинговыми агентствами, и объяснит человеческим языком: насколько бизнес устойчив и где риск. Методология Екатерины Кутняк.</p>
+<h1>Россети (ФСК) — магистральный и распределительный электросетевой комплекс</h1>
+<div class="card lead"><div class="badge">🟢🟡 крепко (надёжно с нюансами) — госмонополия AAA с сильными результатами и очень низким долгом (ND/EBITDA ~0,7×); нюанс — гигантская инвестпрограмма съедает почти весь поток, низкая маржа и регулярные обесценения</div>
+<p>ПАО «ФСК – Россети» (ПАО «Федеральная сетевая компания – Россети») — головная компания российского электросетевого комплекса: магистральные сети (бывшая ФСК ЕЭС) плюс распределительные компании (МРСК). Это естественная монополия: передача и распределение электроэнергии по всей стране, выручка регулируется тарифами. Контролируется государством (Росимущество, около 75%; в 2026 году проведена допэмиссия). Рейтинг AAA(RU) АКРА / ruAAA Эксперт РА — высшая ступень шкалы. Результаты сильные: за 1П2026 выручка 981 млрд ₽ (+17%), операционная прибыль 244 млрд (+36%), чистая прибыль 176 млрд (+45%; собственникам 133 млрд); за 2025 год выручка 1 834 млрд (+22%) и прибыль 203 млрд — после убытка 2024 года (−117 млрд, тогда ударили обесценения сетевого имущества). Баланс очень крепкий: финансовый долг на 30.06.2026 около 776 млрд ₽ при деньгах 285 млрд (чистый долг ~491 млрд) и EBITDA за LTM около 690 млрд — чистый долг к EBITDA примерно 0,7×; собственный капитал 2,16 трлн. Нюансы, которые не надо обнулять: гигантская инвестпрограмма (капзатраты порядка 600 млрд ₽ в год) съедает почти весь операционный поток и держит свободный денежный поток тонким; бизнес низкомаржинальный и зависит от тарифных решений; регулярно проходят обесценения сетевого имущества; крупные судебные и оценочные обязательства — ключевой вопрос аудита.</p>
+<p class="owner"><b>Владелец:</b> ПАО «ФСК – Россети» (ПАО «Россети»). Контроль государства (Росимущество, около 75%). Рейтинг AAA(RU) АКРА / ruAAA Эксперт РА. Отчётность — консолидированная МСФО за 1П2026 (обзорная проверка) и за 2025 (аудит ООО «ФБК», мнение без оговорок). Суммы — млрд ₽. Естественная монополия с регулируемой выручкой: смотрим долговую нагрузку, покрытие процентов, денежный поток против инвестпрограммы и господдержку; маржа здесь по определению невысокая. Корректные формулировки — «вероятность неплатежа низкая», а не «дефолт невозможен».</p>
+<p class="voice">РАЗБОР ИИ · голос Екатерины</p></div>
+<p><b>Определил тип компании: ЭЛЕКТРОСЕТЕВАЯ ЕСТЕСТВЕННАЯ МОНОПОЛИЯ (квази-суверен; регулируемые тарифы, госконтроль).</b> Читаем как регулируемую сетевую монополию: выручка задаётся тарифами (ФАС/региональные регуляторы), маржа умеренная, но стабильная; главный расход капитала — многолетняя инвестпрограмма. Ключевые метрики — долговая нагрузка (ND/EBITDA), покрытие процентов, соотношение операционного потока и капзатрат, достаточность капитала. Кредитное качество определяется прежде всего госконтролем и статусом системообразующей инфраструктуры. У Россети долг очень низкий и результаты сильные; нюанс — инвестпрограмма съедает поток, маржа низкая, бывают обесценения. Светофор зелёно-жёлтый.</p>
+<h2>1. Что это за компания</h2><p>Головная компания электросетевого комплекса: магистральные сети (бывшая ФСК ЕЭС) плюс распределительные компании (МРСК). Естественная монополия, выручка регулируется тарифами. Контроль государства (Росимущество, около 75%). Рейтинг AAA(RU)/ruAAA — высшая ступень национальной шкалы, верхний эшелон кредитного качества.</p>
+<h2>2. Сильные результаты и восстановление</h2><p>За 1П2026 выручка 981 млрд ₽ (+17%), операционная прибыль 244 млрд (+36%), чистая прибыль 176 млрд (+45%; собственникам 133 млрд). За весь 2025 год выручка 1 834 млрд (+22%) и прибыль 203 млрд — при том что 2024 год группа закрыла с убытком (−117 млрд) из-за крупных обесценений сетевого имущества. Динамика сильная, но на длинном горизонте результат чувствителен к разовым обесценениям.</p>
+<h2>3. Долговая нагрузка — очень низкая</h2><p>Главная опора кредитного профиля. Финансовый долг на 30.06.2026 — около 776 млрд ₽ (долгосрочный 501 + краткосрочный 275), денежные средства 285 млрд, чистый долг около 491 млрд. EBITDA за LTM — порядка 690 млрд, то есть чистый долг к EBITDA примерно 0,7× — очень низко для такого масштаба. Собственный капитал 2,16 трлн ₽.</p>
+<h2>4. Инвестпрограмма — главный нюанс</h2><p>Обратная сторона — капитал тратится огромными темпами. Капзатраты порядка 600 млрд ₽ в год съедают почти весь операционный поток, поэтому свободный денежный поток тонкий, и часть программы финансируется долгом. Для сетевой монополии это норма (строительство и модернизация сетей), но это объясняет, почему при низком долге компания регулярно выходит на рынок заимствований.</p>
+<h2>5. Что ещё держать в голове</h2><p>Бизнес низкомаржинальный и зависит от тарифных решений регулятора. Регулярно проходят обесценения сетевого имущества (именно они дали убыток 2024 года). Крупные судебные и оценочные обязательства — ключевой вопрос аудита. Крупные неконтролирующие доли (миноритарии дочерних МРСК) — нормальная черта группы, а не слабость.</p>
+<h2>6. Устойчивость</h2><p>Государственная сетевая монополия высшего рейтинга (AAA(RU)/ruAAA) с сильными результатами, очень низким долгом (ND/EBITDA ~0,7×) и капиталом 2,16 трлн. Нюансы — гигантская инвестпрограмма (тонкий свободный поток), низкая маржа, зависимость от тарифов и регулярные обесценения. Вероятность неплатежа низкая; господдержка вероятна с высокой вероятностью, но это не юридическая гарантия конкретного выпуска. Светофор 🟢🟡 — надёжно, с нюансами.</p>
+<div class="card" style="margin-top:24px">
+<p><span class="gh">✅ Сильное:</span> высший рейтинг AAA(RU)/ruAAA, госконтроль (~75%); сильные результаты — выручка 1П2026 +17%, прибыль +45% (за 2025 прибыль 203 млрд после убытка 2024); очень низкая долговая нагрузка — ND/EBITDA ~0,7× (чистый долг ~491 млрд при EBITDA ~690); капитал 2,16 трлн; аудит 2025 без оговорок; статус системообразующей инфраструктуры.</p>
+<p><span class="wh">⚠️ Нюансы:</span> гигантская инвестпрограмма (капзатраты ~600 млрд ₽/год) съедает почти весь операционный поток — свободный денежный поток тонкий, программа частично на долге; бизнес низкомаржинальный и зависит от тарифных решений; регулярные обесценения сетевого имущества (дали убыток 2024 −117 млрд); крупные судебные и оценочные обязательства — ключевой вопрос аудита; выпуск — флоатер к ключевой ставке.</p>
+<p>🧭 <b>Общий вывод.</b> Россети (ФСК) — государственная сетевая монополия высшего рейтинга (AAA(RU)/ruAAA) с сильными результатами (прибыль 1П2026 +45%), очень низким долгом (ND/EBITDA ~0,7×) и капиталом 2,16 трлн. Нюансы не обнуляем: гигантская инвестпрограмма съедает почти весь поток (тонкий свободный денежный поток), маржа низкая, бизнес зависит от тарифов, а обесценения сетевого имущества регулярно бьют по прибыли. Вероятность неплатежа низкая; господдержка вероятна, но не юридическая гарантия по выпуску. Светофор 🟢🟡 — надёжно, с нюансами.</p></div>
+<div class="card"><p class="sect">Ключевые показатели</p>
+<svg viewBox="0 0 900 372" role="img" aria-label="Россети (ФСК) — магистральный и распределительный электросетевой комплекс"><line x1="64" y1="300.0" x2="884" y2="300.0" stroke="var(--grid)" stroke-width="1"/><text x="56" y="304.0" text-anchor="end" class="axlbl">0</text><line x1="64" y1="233.3" x2="884" y2="233.3" stroke="var(--grid)" stroke-width="1"/><text x="56" y="237.3" text-anchor="end" class="axlbl">250</text><line x1="64" y1="166.7" x2="884" y2="166.7" stroke="var(--grid)" stroke-width="1"/><text x="56" y="170.7" text-anchor="end" class="axlbl">500</text><line x1="64" y1="100.0" x2="884" y2="100.0" stroke="var(--grid)" stroke-width="1"/><text x="56" y="104.0" text-anchor="end" class="axlbl">750</text><line x1="64" y1="33.3" x2="884" y2="33.3" stroke="var(--grid)" stroke-width="1"/><text x="56" y="37.3" text-anchor="end" class="axlbl">1000</text><line x1="64" y1="300.0" x2="884" y2="300.0" stroke="var(--axis)" stroke-width="1.5"/><rect x="163.7" y="76.5" width="34" height="223.5" rx="3" fill="var(--c25)"/><text x="180.7" y="71.5" text-anchor="middle" class="vlbl">838</text><rect x="203.7" y="38.4" width="34" height="261.6" rx="3" fill="var(--c26)"/><text x="220.7" y="33.4" text-anchor="middle" class="vlbl">981</text><text x="200.7" y="320" text-anchor="middle" class="axlbl">Выручка</text><rect x="437.0" y="252.3" width="34" height="47.7" rx="3" fill="var(--c25)"/><text x="454.0" y="247.3" text-anchor="middle" class="vlbl">179</text><rect x="477.0" y="234.9" width="34" height="65.1" rx="3" fill="var(--c26)"/><text x="494.0" y="229.9" text-anchor="middle" class="vlbl">244</text><text x="474.0" y="320" text-anchor="middle" class="axlbl">Операц.</text><text x="474.0" y="334" text-anchor="middle" class="axlbl">прибыль</text><rect x="710.3" y="267.7" width="34" height="32.3" rx="3" fill="var(--c25)"/><text x="727.3" y="262.7" text-anchor="middle" class="vlbl">121</text><rect x="750.3" y="253.1" width="34" height="46.9" rx="3" fill="var(--c26)"/><text x="767.3" y="248.1" text-anchor="middle" class="vlbl">176</text><text x="747.3" y="320" text-anchor="middle" class="axlbl">Чистая</text><text x="747.3" y="334" text-anchor="middle" class="axlbl">прибыль</text></svg>
+<div class="legend"><span><span class="dot" style="background:var(--c25)"></span>1П2025</span><span><span class="dot" style="background:var(--c26)"></span>1П2026</span></div>
+<p class="note" style="text-align:center">Млрд ₽, МСФО, за 6 месяцев. Выручка +17%, операционная прибыль +36%, чистая прибыль +45% — сильное полугодие. За весь 2025 прибыль 203 млрд (после убытка 2024 −117 млрд от обесценений). Значения 1П2025 — расчётные от заявленных темпов роста.</p></div>
+<div class="card"><p class="sect">Коэффициенты из отчёта</p><div class="tiles">
+<div class="tile"><div class="l">Чистый долг / EBITDA</div><div class="v good">~0,7×</div><div class="n">чистый долг ~491 млрд при EBITDA LTM ~690; очень низко для масштаба</div></div>
+<div class="tile"><div class="l">Капитал</div><div class="v good">2,16 трлн</div><div class="n">госконтроль ~75%; аудит 2025 без оговорок</div></div>
+<div class="tile"><div class="l">Инвестпрограмма</div><div class="v w">~600 млрд/год</div><div class="n">съедает почти весь операционный поток — свободный поток тонкий</div></div>
+</div></div>
+<div class="card"><p class="sect">Скоринговые модели / индикаторы</p><p class="note" style="margin:0 0 6px">Скрининг — «посмотреть внимательнее», а не приговор и не индивидуальный PD.</p>
+<div class="score"><div><div class="name">Качество кредита (сетевая монополия, AAA)</div><div class="meta">факторный скрининг, квази-суверен</div></div><div class="r"><div class="val">—</div><div class="rmeta">госстатус, низкий долг и сильные результаты плюсуют; инвестпрограмма и маржа — нюанс</div><div class="pill"><span class="d" style="background:var(--good)"></span>надёжно</div></div></div>
+<div class="score"><div><div class="name">Долг и результаты</div><div class="meta">ND/EBITDA ~0,7×, прибыль +45%</div></div><div class="r"><div class="val">—</div><div class="rmeta">сильнейшая сторона — крепкий баланс</div><div class="pill"><span class="d" style="background:var(--good)"></span>надёжно</div></div></div>
+<div class="score"><div><div class="name">Поток и маржа</div><div class="meta">капзатраты ~600 млрд, тонкий свободный поток</div></div><div class="r"><div class="val">—</div><div class="rmeta">нюанс — инвестпрограмма и зависимость от тарифов</div><div class="pill"><span class="d" style="background:var(--warn)"></span>нюанс</div></div></div>
+<p class="note">Факторный скрининг (сетевая естественная монополия, AAA, госконтроль): за кредит — высший рейтинг, госстатус, очень низкий долг (ND/EBITDA ~0,7×), сильные результаты, капитал 2,16 трлн; против — гигантская инвестпрограмма (тонкий свободный поток), низкая маржа, зависимость от тарифов, регулярные обесценения. Вероятность неплатежа низкая. Ориентир — 🟢🟡.</p></div>
+<div class="card"><p class="sect">Что ИИ взял из отчёта — сверьте с первоисточником</p><div>
+<div class="row"><div class="k">Выручка 1П2026<span class="s">+17%</span></div><div class="val">981 млрд ₽</div></div>
+<div class="row"><div class="k">Операционная прибыль<span class="s">+36%</span></div><div class="val">244 млрд ₽</div></div>
+<div class="row"><div class="k">Чистая прибыль 1П2026<span class="s">+45%</span></div><div class="val">176 млрд ₽ (собственникам 133)</div></div>
+<div class="row"><div class="k">Прибыль 2025<span class="s">после убытка 2024</span></div><div class="val">203 млрд ₽ (2024: −117 от обесценений)</div></div>
+<div class="row"><div class="k">Финансовый долг (30.06.26)<span class="s">низкий</span></div><div class="val">~776 млрд ₽ (долгоср. 501 + кратк. 275)</div></div>
+<div class="row"><div class="k">Чистый долг / EBITDA (LTM)<span class="s">очень низкий</span></div><div class="val">~0,7× (чистый долг ~491; EBITDA ~690)</div></div>
+<div class="row"><div class="k">Собственный капитал<span class="s">крупный</span></div><div class="val">2,16 трлн ₽</div></div>
+<div class="row"><div class="k">Капзатраты<span class="s">съедают почти весь поток</span></div><div class="val">~600 млрд ₽/год</div></div>
+<div class="row"><div class="k">Контроль<span class="s">государство</span></div><div class="val">Росимущество ~75%</div></div>
+<div class="row"><div class="k">Рейтинг<span class="s">высший</span></div><div class="val">AAA(RU) АКРА / ruAAA Эксперт РА</div></div>
+</div></div>
+<h2 style="margin-top:26px">Ключевые коэффициенты</h2><div class="card" style="margin-top:6px">
+<div class="row"><div class="k">Светофор</div><div class="val">🟢🟡 надёжно с нюансами</div></div>
+<div class="row"><div class="k">Рейтинг</div><div class="val">AAA(RU) / ruAAA</div></div>
+<div class="row"><div class="k">Выручка 1П2026</div><div class="val">981 млрд (+17%)</div></div>
+<div class="row"><div class="k">Чистая прибыль</div><div class="val">176 млрд (+45%)</div></div>
+<div class="row"><div class="k">Чистый долг / EBITDA</div><div class="val">~0,7×</div></div>
+<div class="row"><div class="k">Капитал</div><div class="val">2,16 трлн</div></div>
+<div class="row"><div class="k">Капзатраты</div><div class="val">~600 млрд/год</div></div>
+<div class="row"><div class="k">Контроль</div><div class="val">государство ~75%</div></div>
+</div>
+<h2 style="margin-top:26px">Чего не хватило / на что смотреть</h2><ul>
+<li>Данные — консолидированная МСФО ПАО «ФСК – Россети» за 1П2026 (обзорная проверка) и за 2025 (аудит ООО «ФБК», без оговорок). Суммы — млрд ₽. Значения 1П2025 в графике — расчётные от заявленных темпов роста.</li>
+<li>Главная опора — очень низкий долг (ND/EBITDA ~0,7×) и госстатус (контроль ~75%). Результаты сильные (прибыль 1П2026 +45%; за 2025 203 млрд после убытка 2024 −117 млрд от обесценений).</li>
+<li>Нюансы не обнуляем: капзатраты ~600 млрд ₽/год съедают почти весь операционный поток (тонкий свободный поток), маржа низкая и зависит от тарифов, обесценения сетевого имущества регулярны, крупные судебные и оценочные обязательства — ключевой вопрос аудита.</li>
+<li>Выпуск — флоатер ΣКС+1,5%, объём не менее 10 млрд ₽, срок 3,3 года до 14.03.2030. Господдержка вероятна с высокой вероятностью, но это не юридическая гарантия по конкретному выпуску. Параметры сверять по сообщениям эмитента.</li>
+</ul>
+<p class="foot">Данные — консолидированная МСФО ПАО «ФСК – Россети» за 1П2026 и 2025. Рейтинг AAA(RU)/ruAAA. Суммы — млрд ₽; метрики к 30.06.2026. Электросетевая естественная монополия, госконтроль. Это разбор отчётности, а не индивидуальная инвестиционная рекомендация. @kutnyak_invest</p>
+<p class="sitenav">Автор: Екатерина Кутняк · <a href="../index.html">Все калькуляторы</a> · <a href="../novosti.html">Новости</a> · <a href="../razbory-ii-analitika.html">Разборы ИИ</a> · <a href="../portfeli-idei.html">Портфели и идеи</a> · <a href="https://t.me/kutnyak_invest" target="_blank" rel="noopener">Telegram</a></p>
+</div>
+
+<script src="/nav.js" defer></script>
+</body>
+</html>
