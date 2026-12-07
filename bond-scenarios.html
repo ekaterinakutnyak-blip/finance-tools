@@ -68,6 +68,12 @@ td.num{font-family:var(--mono)}
 .scen-grid .hd{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.03em;color:var(--text3);font-weight:600;text-align:center}
 .scen-grid .yr{color:var(--text2);font-family:var(--mono)}
 .scen-grid input{width:100%;text-align:right}
+@media (max-width:620px){
+  .scen-grid{grid-template-columns:0.75fr repeat(5,1fr);gap:0.25rem;font-size:0.72rem}
+  .scen-grid .hd{font-size:0.56rem;letter-spacing:0;line-height:1.1;hyphens:auto;overflow-wrap:anywhere}
+  .scen-grid input{padding:0.3rem 0.2rem;font-size:0.72rem}
+  .scen-grid .yr{font-size:0.7rem}
+}
 .note{font-size:0.77rem;color:var(--text3);line-height:1.6;margin-top:0.8rem}
 .warnbox{background:#FDF7ED;border:1px solid #EAD9B8;border-radius:9px;padding:0.85rem 1.05rem;font-size:0.8rem;color:#8A6A2E;margin-top:1rem;line-height:1.6}
 canvas{width:100%;max-width:100%;height:auto;margin-top:0.5rem}
@@ -104,7 +110,7 @@ canvas{width:100%;max-width:100%;height:auto;margin-top:0.5rem}
     Горизонт расчёта: <strong id="horizonLabel">2029</strong> год — граница официального прогноза Банка России. Дальше не заглядываем: трёхлетний прогноз уже на пределе достоверности, пятилетний — фантазия.
   </div>
   <div class="scen-grid" id="scenGrid"></div>
-  <div class="note">База — среднесрочный прогноз Банка России от 23.10.2026 (середина заявленных диапазонов: 2027 — 12,5–13,5%, 2028 — 9,0–10,0%, 2029 — 7,5–8,5%) + текущая ставка 14,0%. RUONIA ≈ КС − 0.3 п.п. Значения меняйте под свой взгляд. «Дезинфляция» привязана к базе — это база минус отступ, так что при правке базы она едет следом. Если вписать в неё своё число, связь для этой ячейки разорвётся; очистите ячейку — вернётся. Строка «Рынок (форвард)» заполняется из кривой ОФЗ. Ниже, в блоке сравнения с ЦБ, из этих форвардов вычитается премия за срок — так виден чистый рыночный взгляд на ставку.</div>
+  <div class="note">Четыре траектории — это четыре сценария Банка России из «Основных направлений денежно-кредитной политики», одобренных 28 октября 2026 года. В таблице стоят середины заявленных диапазонов средней ставки за год: на 2027 год дезинфляционный — 10,0–12,0%, базовый — 12,5–13,5%, проинфляционный — 14,0–16,0%, рисковый — 19,0–21,0%. На 2026 год везде 14,0%: столько ЦБ заложил с 26 октября до конца года. Вероятности расставлены в логике регулятора — базовый он называет наиболее вероятным, проинфляционный считает вероятнее дезинфляционного, рисковый — маловероятным, но числовых вероятностей не публикует. Всё это можно менять под свой взгляд. RUONIA ≈ КС − 0,3 п.п. Строка «Рынок (форвард)» заполняется из кривой ОФЗ. Ниже, в блоке сравнения с ЦБ, из этих форвардов вычитается премия за срок — так виден чистый рыночный взгляд на ставку.</div>
   <button id="fwdBtn" class="btn-ghost btn" style="margin-top:0.8rem" onclick="loadForwards(this)">Подтянуть форвардные ставки из кривой ОФЗ</button>
   <div id="marketVsCbr" style="display:none;margin-top:1rem;padding:0.9rem 1.1rem;background:var(--surface2);border-radius:9px;font-size:0.82rem;line-height:1.6"></div>
   <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
@@ -390,39 +396,26 @@ function buildForwardScenario(){
 
 // === Сценарии и состояние ===
 const HORIZON=2029;
-const scenNames=['Дезинфляция','База (ЦБ)','Плато','Рост ставки','Рынок (форвард)'];
+const scenNames=['Дезинфляционный','Базовый','Проинфляционный','Рисковый','Рынок (форвард)'];
 const scenColors=['#5fb89a','#5B7FA6','#C89B3C','#c25a4a','#b56fd6'];
 const scenData={
-  'Дезинфляция':{2026:null,2027:null,2028:null,2029:null},   // считается от базы, см. syncDisinfl
-  'База (ЦБ)':{2026:14.0,2027:13.0,2028:9.5,2029:8.0},
-  'Плато':{2026:14.0,2027:14.0,2028:14.0,2029:14.0},
-  'Рост ставки':{2026:14.5,2027:16.0,2028:18.0,2029:18.0},
+  // Четыре сценария Банка России, «Основные направления ДКП на 2027–2029», одобрены 28.10.2026.
+  // Взяты середины заявленных диапазонов средней ключевой ставки за год.
+  // 2026 — 14,0: ставка с 26 октября до конца года по сноске ЦБ (средняя за весь 2026 год — 14,6).
+  'Дезинфляционный':{2026:14.0,2027:11.0,2028:8.0,2029:8.0},   // ЦБ: 10,0-12,0 / 7,5-8,5 / 7,5-8,5
+  'Базовый':{2026:14.0,2027:13.0,2028:9.5,2029:8.0},           // ЦБ: 12,5-13,5 / 9,0-10,0 / 7,5-8,5
+  'Проинфляционный':{2026:14.0,2027:15.0,2028:12.0,2029:9.0},  // ЦБ: 14,0-16,0 / 11,5-12,5 / 8,5-9,5
+  'Рисковый':{2026:14.0,2027:20.0,2028:15.0,2029:10.0},        // ЦБ: 19,0-21,0 / 14,0-16,0 / 9,5-10,5
   'Рынок (форвард)':{2026:null,2027:null,2028:null,2029:null}
 };
-const scenProb={'Дезинфляция':15,'База (ЦБ)':35,'Плато':15,'Рост ставки':10,'Рынок (форвард)':25};
+// ЦБ: базовый - наиболее вероятный; проинфляционный вероятнее дезинфляционного; рисковый маловероятен.
+// Числовых вероятностей регулятор не публикует - это наша расстановка в его логике. Меняйте под себя.
+const scenProb={'Дезинфляционный':10,'Базовый':40,'Проинфляционный':20,'Рисковый':5,'Рынок (форвард)':25};
 const years=[2026,2027,2028,2029];
 
-// «Дезинфляция» — не отдельный прогноз, а база минус отступ: ЦБ снижает быстрее, чем обещал.
-// Отступ маленький в текущем году (ставка на него уже задана) и шире там, где у регулятора
-// есть свобода манёвра. Меняете базу — дезинфляция едет следом сама.
-const DISINFL_GAP={2026:0.5,2027:1.5,2028:1.0,2029:1.0};
-const disinflManual={};   // годы, где человек вписал своё значение: там связь разорвана
-function syncDisinfl(){
-  years.forEach(y=>{
-    if(disinflManual[y]) return;
-    const b=scenData['База (ЦБ)'][y];
-    scenData['Дезинфляция'][y]=(b==null)?null:Math.round((b-(DISINFL_GAP[y]||0))*10)/10;
-  });
-}
 // Ввод значения в таблицу сценариев
 function setScen(s,y,v){
-  const val=(String(v).trim()==='')?null:(parseFloat(String(v).replace(',','.'))||0);
-  scenData[s][y]=val;
-  if(s==='Дезинфляция'){
-    if(val==null){ delete disinflManual[y]; syncDisinfl(); renderScen(); }
-    else disinflManual[y]=true;
-  }
-  if(s==='База (ЦБ)'){ syncDisinfl(); renderScen(); }
+  scenData[s][y]=(String(v).trim()==='')?null:(parseFloat(String(v).replace(',','.'))||0);
 }
 const bondColors=['#5B8A72','#7a9e8c','#C89B3C','#B5763E','#5B7FA6','#8B6FA6','#a65b7f','#5b8ba6'];
 
@@ -766,7 +759,7 @@ async function loadForwards(btnArg){
   const fracToYearEnd=(y)=>((new Date(y+'-12-31'))-now)/(365.25*24*3600*1000);
   let rows='';
   years.forEach((y,i)=>{
-    const raw=fwd[y], mkt=fwdC[y], cbr=scenData['База (ЦБ)'][y];
+    const raw=fwd[y], mkt=fwdC[y], cbr=scenData['Базовый'][y];
     if(mkt==null){rows+='<tr><td>'+y+'</td><td>—</td><td>—</td><td>—</td><td>'+cbr+'%</td><td>—</td></tr>';return;}
     const prem=raw-mkt;
     const diff=mkt-cbr;
@@ -788,13 +781,13 @@ async function loadForwards(btnArg){
     const p=ncdf(NEUTRAL,mkt,s)*100;
     probRows+='<tr><td>'+y+'</td><td class="num">'+Math.max(0,Math.round(p))+'%</td></tr>';
   });
-  const d27=(fwdC[2027]!=null)?fwdC[2027]-scenData['База (ЦБ)'][2027]:0;
+  const d27=(fwdC[2027]!=null)?fwdC[2027]-scenData['Базовый'][2027]:0;
   let signal;
   if(d27>0.5) signal='<strong>Рынок закладывает ставку выше прогноза ЦБ.</strong> Даже после вычета премии за срок рыночное ожидание выше — участники не верят в заявленную скорость снижения. Флоатеры и короткие бумаги в этом свете привлекательнее, чем кажется по прогнозу ЦБ.';
   else if(d27<-0.5) signal='<strong>Рынок закладывает ставку ниже прогноза ЦБ.</strong> Участники ждут более быстрого смягчения, чем обещает регулятор. Длинные фиксы в этом свете привлекательнее — успеть зафиксировать доходность до снижения.';
   else signal='<strong>Рынок и ЦБ примерно согласны</strong> по траектории ставки — крупного расхождения ожиданий нет.';
   box.innerHTML='<div style="font-weight:600;margin-bottom:0.5rem;color:var(--text)">Согласен ли рынок с прогнозом ЦБ</div>'+
-    '<table style="margin-bottom:0.7rem;font-size:0.92em"><tr><th>Год</th><th>Форвард</th><th>Премия</th><th>Ожидание рынка</th><th>Прогноз ЦБ</th><th>Разница</th></tr>'+rows+'</table>'+
+    '<table style="margin-bottom:0.7rem;font-size:0.92em"><tr><th>Год</th><th>Форвард</th><th>Премия</th><th>Ожидание рынка</th><th>Базовый ЦБ</th><th>Разница</th></tr>'+rows+'</table>'+
     '<div style="color:var(--text2);margin-bottom:0.7rem">'+signal+'</div>'+
     '<div style="font-weight:600;margin-bottom:0.4rem;color:var(--text)">Шанс снижения ставки к нейтрали (≤9%) по мнению рынка</div>'+
     '<table style="margin-bottom:0.7rem;max-width:320px"><tr><th>Год</th><th>Вероятность снижения к ~9%</th></tr>'+probRows+'</table>'+
@@ -803,7 +796,7 @@ async function loadForwards(btnArg){
 }
 
 // init
-addBondRow(); syncDisinfl(); renderScen(); renderProb();
+addBondRow(); renderScen(); renderProb();
 // Форварды тянем сразу: иначе сценарий «Рынок» пуст, а 25% веса ему уже отданы —
 // ожидаемая доходность молча считалась бы по оставшимся 75%.
 loadForwards().catch(()=>{});
