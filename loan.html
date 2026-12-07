@@ -255,7 +255,7 @@ async function loadOfzList(){
   listEl.innerHTML='<div class="ofz-loading"><span class="loader"></span> Загружаем список ОФЗ…</div>';
   
   try{
-    const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&securities.columns=SECID,SHORTNAME,MATDATE,COUPONPERCENT';
+    const url='/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&securities.columns=SECID,SHORTNAME,MATDATE,COUPONPERCENT';
     const d=await moexFetch(url);
     const cols=d.securities.columns;
     const today=new Date();today.setHours(0,0,0,0);
@@ -308,12 +308,12 @@ function pickOfz(secid){
 
 // Загрузка данных конкретной ОФЗ
 async function loadBondData(isin){
-  const desc=await moexFetch('https://iss.moex.com/iss/securities/'+isin+'.json?iss.meta=off');
+  const desc=await moexFetch('/api/moex/iss/securities/'+isin+'.json?iss.meta=off');
   const boards=['TQOB','TQOD','TQCB','TQIR','TQIY','EQOB'];
   let bd=null;
   for(const board of boards){
     try{
-      const r=await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/'+board+'/securities/'+isin+'.json?iss.meta=off');
+      const r=await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/'+board+'/securities/'+isin+'.json?iss.meta=off');
       if(r.securities&&r.securities.data&&r.securities.data.length>0){
         const cols=r.securities.columns;const o={};cols.forEach((c,i)=>o[c]=r.securities.data[0][i]);
         if(o.PREVLEGALCLOSEPRICE||o.PREVWAPRICE||o.LAST){
@@ -327,7 +327,7 @@ async function loadBondData(isin){
     }catch(e){}
   }
   if(!bd)throw new Error('Бумага не найдена');
-  const bz=await moexFetch('https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+isin+'.json?iss.meta=off&limit=200');
+  const bz=await moexFetch('/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+isin+'.json?iss.meta=off&limit=200');
   const cc=bz.coupons.columns;
   const coupons=bz.coupons.data.map(row=>{const o={};cc.forEach((c,i)=>o[c]=row[i]);return o});
   const dc=desc.description.columns;const dobj={};

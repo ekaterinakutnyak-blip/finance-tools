@@ -293,7 +293,7 @@ addRow('RU000A10BTA6');
 
 async function loadBond(isin){
   // Поиск бумаги
-  const searchUrl='https://iss.moex.com/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
+  const searchUrl='/api/moex/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
   const sd=await moexFetch(searchUrl);
   const cols=sd.securities.columns;
   const rows=sd.securities.data;
@@ -310,7 +310,7 @@ async function loadBond(isin){
   let sec=null,md={};
   for(const b of ['TQCB','TQOB','TQIR','TQOD','EQOB','TQIY']){
     try{
-      const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
+      const url='/api/moex/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
       const d=await moexFetch(url);
       if(d.securities.data.length){
         const sCols=d.securities.columns;const sRows=d.securities.data;
@@ -335,7 +335,7 @@ async function loadBond(isin){
   // Подгружаем купоны и амортизации
   let coupons=[],amorts=[];
   try{
-    const bondUrl='https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.meta=off&limit=unlimited';
+    const bondUrl='/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.meta=off&limit=unlimited';
     const bd=await moexFetch(bondUrl);
     if(bd.coupons){
       const cCols=bd.coupons.columns;

@@ -214,7 +214,7 @@ function _validDate(d){const s=String(d||'').trim();return (s&&s!=='0000-00-00'&
 // Загрузка бумаги: возвращает параметры для расчёта сценариев
 async function loadBondData(isin){
   isin=isin.trim().toUpperCase();
-  const searchUrl='https://iss.moex.com/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
+  const searchUrl='/api/moex/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
   const sd=await moexFetch(searchUrl);
   const cols=sd.securities.columns, rows=sd.securities.data;
   const gi=cols.indexOf('group'), ti=cols.indexOf('is_traded'), si=cols.indexOf('secid'), ni=cols.indexOf('name');
@@ -226,7 +226,7 @@ async function loadBondData(isin){
   let sec=null, md=null;
   for(const b of boards){
     try{
-      const d=await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off');
+      const d=await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off');
       if(d.securities.data.length>0){
         sec={}; d.securities.columns.forEach((c,i)=>sec[c]=d.securities.data[0][i]);
         md={}; d.marketdata.columns.forEach((c,i)=>md[c]=d.marketdata.data[0][i]);
@@ -238,7 +238,7 @@ async function loadBondData(isin){
   if(!sec) throw new Error('не найдена на Мосбирже');
   // спецификация бумаги — оттуда BOND_TYPE, FACEUNIT, INITIALFACEVALUE (в boards их может не быть)
   try{
-    const sp=await moexFetch('https://iss.moex.com/iss/securities/'+secid+'.json?iss.meta=off&iss.only=description');
+    const sp=await moexFetch('/api/moex/iss/securities/'+secid+'.json?iss.meta=off&iss.only=description');
     const dc=sp.description; const ni=dc.columns.indexOf('name'), vi=dc.columns.indexOf('value');
     dc.data.forEach(row=>{ const k=row[ni], v=row[vi];
       // BOND_TYPE и валюту перезаписываем ВСЕГДА (в boards они пустые), как в bond-portfolio
@@ -247,7 +247,7 @@ async function loadBondData(isin){
     });
   }catch(e){}
   // купоны
-  const bd=await moexFetch('https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons,amortizations&iss.meta=off&limit=300');
+  const bd=await moexFetch('/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons,amortizations&iss.meta=off&limit=300');
   const cc=bd.coupons.columns, cr=bd.coupons.data;
   const coupons=cr.map(row=>{const o={};cc.forEach((c,i)=>o[c]=row[i]);return {coupondate:o.coupondate,value:parseFloat(o.value)||null,valueprc:parseFloat(o.valueprc)||null,facevalue:parseFloat(o.facevalue)||1000};});
   // График амортизации: номинал возвращается частями. Лежит в отдельном блоке —
@@ -298,7 +298,7 @@ let gcurvePoints=[];
 async function loadGcurve(){
   gcurvePoints=[];
   try{
-    const d=await moexFetch('https://iss.moex.com/iss/engines/stock/zcyc/securities.json?iss.meta=off');
+    const d=await moexFetch('/api/moex/iss/engines/stock/zcyc/securities.json?iss.meta=off');
     // Кривая лежит в блоке yearyields (колонки period, value)
     const blk=d.yearyields||d.data;
     const cols=blk.columns;
@@ -312,7 +312,7 @@ async function loadGcurve(){
   }catch(e){}
   // Fallback: кривая из ОФЗ-ПД (SU26*), YTM по сроку
   try{
-    const d=await moexFetch('https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
+    const d=await moexFetch('/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,MATDATE,YIELDATPREVWAPRICE');
     const cols=d.securities.columns;
     const secidIdx=cols.indexOf('SECID'), matIdx=cols.indexOf('MATDATE'), yieldIdx=cols.indexOf('YIELDATPREVWAPRICE');
     const today=new Date();today.setHours(0,0,0,0);

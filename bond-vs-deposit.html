@@ -511,7 +511,7 @@ async function loadOfzList(){
 }
 
 async function fetchOfzListFromMoex(){
-  const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off';
+  const url='/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off';
   const d=await moexFetch(url);
   const cols=d.securities.columns;
   const result=[];
@@ -556,7 +556,7 @@ async function loadBondsList(){
 async function fetchCorpMaturities(isins){
   if(isins.length===0)return [];
   // MOEX поддерживает фильтр по списку ISIN через securities=...
-  const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQCB/securities.json?iss.meta=off&securities='+isins.join(',');
+  const url='/api/moex/iss/engines/stock/markets/bonds/boards/TQCB/securities.json?iss.meta=off&securities='+isins.join(',');
   const d=await moexFetch(url);
   const cols=d.securities.columns;
   const result=[];
@@ -572,7 +572,7 @@ async function fetchCorpMaturities(isins){
 // Возвращает true если бумага "чистая" — последний known-купон не дальше 30 дней ОТ КОНЦА ДЕПОЗИТА
 async function checkBondClean(isin,depositEnd){
   try{
-    const url='https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+isin+'.json?iss.meta=off&limit=100';
+    const url='/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+isin+'.json?iss.meta=off&limit=100';
     const d=await moexFetch(url);
     const cols=d.coupons.columns;
     const idxDate=cols.indexOf('coupondate');
@@ -775,7 +775,7 @@ function computeDeposit(amount,rate,termMonths,capFreq,useTax){
 
 // === Облигация: загрузка с MOEX (берём из bond-compare) ===
 async function loadBond(isin){
-  const searchUrl='https://iss.moex.com/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
+  const searchUrl='/api/moex/iss/securities.json?q='+encodeURIComponent(isin)+'&iss.meta=off&limit=10';
   const sd=await moexFetch(searchUrl);
   const cols=sd.securities.columns;
   const rows=sd.securities.data;
@@ -791,7 +791,7 @@ async function loadBond(isin){
   let sec=null,md={};
   for(const b of ['TQCB','TQOB','TQIR','TQOD','EQOB','TQIY']){
     try{
-      const url='https://iss.moex.com/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
+      const url='/api/moex/iss/engines/stock/markets/bonds/boards/'+b+'/securities/'+secid+'.json?iss.meta=off';
       const d=await moexFetch(url);
       if(d.securities.data.length){
         const sCols=d.securities.columns;const sRows=d.securities.data;
@@ -815,7 +815,7 @@ async function loadBond(isin){
   // Купоны
   let coupons=[];
   try{
-    const bondUrl='https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.meta=off&limit=unlimited';
+    const bondUrl='/api/moex/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.meta=off&limit=unlimited';
     const bd=await moexFetch(bondUrl);
     if(bd.coupons){
       const cCols=bd.coupons.columns;
