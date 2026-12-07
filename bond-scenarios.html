@@ -104,8 +104,8 @@ canvas{width:100%;max-width:100%;height:auto;margin-top:0.5rem}
     Горизонт расчёта: <strong id="horizonLabel">2029</strong> год — граница официального прогноза Банка России. Дальше не заглядываем: трёхлетний прогноз уже на пределе достоверности, пятилетний — фантазия.
   </div>
   <div class="scen-grid" id="scenGrid"></div>
-  <div class="note">База — среднесрочный прогноз Банка России + текущая ставка. RUONIA ≈ КС − 0.3 п.п. Значения меняйте под свой взгляд. Строка «Рынок (форвард)» заполняется из кривой ОФЗ. Ниже, в блоке сравнения с ЦБ, из этих форвардов вычитается премия за срок — так виден чистый рыночный взгляд на ставку.</div>
-  <button class="btn-ghost btn" style="margin-top:0.8rem" onclick="loadForwards()">Подтянуть форвардные ставки из кривой ОФЗ</button>
+  <div class="note">База — среднесрочный прогноз Банка России от 23.10.2026 (середина заявленных диапазонов: 2027 — 12,5–13,5%, 2028 — 9,0–10,0%, 2029 — 7,5–8,5%) + текущая ставка 14,0%. RUONIA ≈ КС − 0.3 п.п. Значения меняйте под свой взгляд. «Дезинфляция» привязана к базе — это база минус отступ, так что при правке базы она едет следом. Если вписать в неё своё число, связь для этой ячейки разорвётся; очистите ячейку — вернётся. Строка «Рынок (форвард)» заполняется из кривой ОФЗ. Ниже, в блоке сравнения с ЦБ, из этих форвардов вычитается премия за срок — так виден чистый рыночный взгляд на ставку.</div>
+  <button id="fwdBtn" class="btn-ghost btn" style="margin-top:0.8rem" onclick="loadForwards(this)">Подтянуть форвардные ставки из кривой ОФЗ</button>
   <div id="marketVsCbr" style="display:none;margin-top:1rem;padding:0.9rem 1.1rem;background:var(--surface2);border-radius:9px;font-size:0.82rem;line-height:1.6"></div>
   <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
     <div style="font-size:0.82rem;color:var(--text2);line-height:1.55;margin-bottom:0.7rem">
@@ -241,9 +241,17 @@ async function loadBondData(isin){
     });
   }catch(e){}
   // купоны
-  const bd=await moexFetch('https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons&iss.meta=off&limit=300');
+  const bd=await moexFetch('https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/'+secid+'.json?iss.only=coupons,amortizations&iss.meta=off&limit=300');
   const cc=bd.coupons.columns, cr=bd.coupons.data;
   const coupons=cr.map(row=>{const o={};cc.forEach((c,i)=>o[c]=row[i]);return {coupondate:o.coupondate,value:parseFloat(o.value)||null,valueprc:parseFloat(o.valueprc)||null,facevalue:parseFloat(o.facevalue)||1000};});
+  // График амортизации: номинал возвращается частями. Лежит в отдельном блоке —
+  // в купонах facevalue у таких бумаг остаётся начальным, по нему амортизацию не увидеть.
+  let amorts=[];
+  try{
+    const ac=bd.amortizations.columns, ar=bd.amortizations.data;
+    const di=ac.indexOf('amortdate'), vi=ac.indexOf('value');
+    amorts=ar.map(r=>({d:String(r[di]||''), v:parseFloat(r[vi])||0})).filter(a=>a.d&&a.v>0).sort((x,y)=>x.d<y.d?-1:1);
+  }catch(e){}
   const offerDate=_validDate(sec.OFFERDATE)||_validDate(sec.BUYBACKDATE)||'';
   // Единый классификатор: валюта + тип по BOND_TYPE
   const cls=classifyBond(sec, coupons);
@@ -272,6 +280,7 @@ async function loadBondData(isin){
     couponValue: parseFloat(sec.COUPONVALUE||'0'),
     couponPercent: parseFloat(sec.COUPONPERCENT||'0'),
     couponFreq: parseInt(sec.COUPONFREQUENCY||'2'),
+    amorts,                                                 // график частичного погашения номинала
     accruedInt: parseFloat(sec.ACCRUEDINT||'0'),            // НКД в рублях: покупатель доплачивает его сверх цены
     moexYield: parseFloat(md.YIELD||sec.YIELDATPREVWAPRICE||md.YIELDATWAPRICE||'0'), // текущая доходность по расчёту Мосбиржи
     coupons
@@ -384,14 +393,37 @@ const HORIZON=2029;
 const scenNames=['Дезинфляция','База (ЦБ)','Плато','Рост ставки','Рынок (форвард)'];
 const scenColors=['#5fb89a','#5B7FA6','#C89B3C','#c25a4a','#b56fd6'];
 const scenData={
-  'Дезинфляция':{2026:13.5,2027:8.0,2028:7.5,2029:7.0},
-  'База (ЦБ)':{2026:14.25,2027:9.5,2028:8.5,2029:8.0},
-  'Плато':{2026:14.25,2027:14.0,2028:14.0,2029:14.0},
+  'Дезинфляция':{2026:null,2027:null,2028:null,2029:null},   // считается от базы, см. syncDisinfl
+  'База (ЦБ)':{2026:14.0,2027:13.0,2028:9.5,2029:8.0},
+  'Плато':{2026:14.0,2027:14.0,2028:14.0,2029:14.0},
   'Рост ставки':{2026:14.5,2027:16.0,2028:18.0,2029:18.0},
   'Рынок (форвард)':{2026:null,2027:null,2028:null,2029:null}
 };
 const scenProb={'Дезинфляция':15,'База (ЦБ)':35,'Плато':15,'Рост ставки':10,'Рынок (форвард)':25};
 const years=[2026,2027,2028,2029];
+
+// «Дезинфляция» — не отдельный прогноз, а база минус отступ: ЦБ снижает быстрее, чем обещал.
+// Отступ маленький в текущем году (ставка на него уже задана) и шире там, где у регулятора
+// есть свобода манёвра. Меняете базу — дезинфляция едет следом сама.
+const DISINFL_GAP={2026:0.5,2027:1.5,2028:1.0,2029:1.0};
+const disinflManual={};   // годы, где человек вписал своё значение: там связь разорвана
+function syncDisinfl(){
+  years.forEach(y=>{
+    if(disinflManual[y]) return;
+    const b=scenData['База (ЦБ)'][y];
+    scenData['Дезинфляция'][y]=(b==null)?null:Math.round((b-(DISINFL_GAP[y]||0))*10)/10;
+  });
+}
+// Ввод значения в таблицу сценариев
+function setScen(s,y,v){
+  const val=(String(v).trim()==='')?null:(parseFloat(String(v).replace(',','.'))||0);
+  scenData[s][y]=val;
+  if(s==='Дезинфляция'){
+    if(val==null){ delete disinflManual[y]; syncDisinfl(); renderScen(); }
+    else disinflManual[y]=true;
+  }
+  if(s==='База (ЦБ)'){ syncDisinfl(); renderScen(); }
+}
 const bondColors=['#5B8A72','#7a9e8c','#C89B3C','#B5763E','#5B7FA6','#8B6FA6','#a65b7f','#5b8ba6'];
 
 let loadedBonds=[]; // {data, margin, color, ...}
@@ -399,7 +431,14 @@ let rowCounter=0;
 
 const T0=new Date();
 function yrs(d){return (d-T0)/(365.25*24*3600*1000);}
-function rateAt(scn,d){const y=d.getFullYear(); const r=scn[y]!=null?scn[y]:scn[HORIZON]; return r!=null?r:8;}
+function rateAt(scn,d){
+  const y=d.getFullYear();
+  if(scn[y]!=null) return scn[y];
+  if(scn[HORIZON]!=null) return scn[HORIZON];
+  // ни одного значения в сценарии: берём последнее заданное, а не произвольную восьмёрку
+  for(let i=years.length-1;i>=0;i--) if(scn[years[i]]!=null) return scn[years[i]];
+  return 0;
+}
 function ruonia(ks){return ks-0.3;}
 function irr(flows){
   function npv(r){return flows.reduce((s,f)=>s+f.cf/Math.pow(1+r,f.t),0);}
@@ -409,14 +448,24 @@ function irr(flows){
   return (lo+hi)/2*100;
 }
 
+// Дата реального возврата денег: оферта, если она раньше погашения и ещё не прошла.
+function redeemDate(b){
+  const mat=new Date(b.data.matDate);
+  const o=b.data.offerDate?new Date(b.data.offerDate):null;
+  return (o && !isNaN(o.getTime()) && o>T0 && o<mat) ? o : mat;
+}
 // IRR одной бумаги в одном сценарии.
 // Горизонт HORIZON: гасится до него → до погашения (номинал); позже → продажа по цене под ставку HORIZON.
 function calcBondIRR(b, scn, margin){
   const price=b.data.price, face=b.data.faceValue;
   const mat=new Date(b.data.matDate);
   const horizonDate=new Date(HORIZON+'-12-31');
-  const sellsEarly = mat>horizonDate; // гасится после горизонта → продаём на горизонте
-  const endDate = sellsEarly ? horizonDate : mat;
+  // Деньги возвращаются на ОФЕРТЕ, если она раньше погашения: на put/call бумага гасится по номиналу.
+  // Без этого бумага с офертой считалась как длинная — ошибка до 9 п.п.
+  // (ВЭБ.РФ 21, оферта 2027-08-26: было 20,8% против 11,35% у биржи).
+  const redeem = redeemDate(b);
+  const sellsEarly = redeem>horizonDate; // возврат денег позже горизонта → продаём на горизонте
+  const endDate = sellsEarly ? horizonDate : redeem;
   // Реальный отток при покупке = чистая цена + НКД (накопленный купонный доход).
   // Без НКД купон первого периода учитывался бы целиком как доход, хотя часть его оплачена сверху цены — это завышало доходность.
   const flows=[{t:0,cf:-(price/100*face + (b.data.accruedInt||0))}];
@@ -468,10 +517,10 @@ function calcBondIRR(b, scn, margin){
     if(sellsEarly){
       // цена дисконтной в момент продажи = номинал, дисконтированный на остаток срока под ставку сценария
       const y=scn[HORIZON]/100;
-      const tRemain=(mat-endDate)/(365.25*24*3600*1000);
-      flows.push({t:yrs(endDate), cf:face/Math.pow(1+y, tRemain)});
+      const tRemain=(redeem-endDate)/(365.25*24*3600*1000);
+      flows.push({t:yrs(endDate), cf:face/Math.pow(1+y+premiumAt(tRemain)/100, tRemain)});
     } else {
-      flows.push({t:yrs(mat), cf:face});
+      flows.push({t:yrs(redeem), cf:face});
     }
     return irr(flows);
   }
@@ -496,6 +545,19 @@ function calcBondIRR(b, scn, margin){
     while(true){ const nx=new Date(last); nx.setMonth(nx.getMonth()+stepMonths); if(nx>endDate)break; couponSchedule.push(nx); last=nx; }
   }
 
+  // Реальные суммы купонов из графика MOEX (у амортизируемых бумаг они падают вместе с номиналом).
+  const cpnByDate={};
+  (b.data.coupons||[]).forEach(c=>{ if(c.value>0) cpnByDate[String(c.coupondate).slice(0,10)]=c.value; });
+  // График амортизации: сколько номинала возвращается и когда.
+  const amortAll=(b.data.amorts||[]).map(a=>({d:new Date(a.d), v:a.v})).filter(a=>a.d>T0).sort((x,y)=>x.d-y.d);
+  let outstanding=face;                       // непогашенный номинал
+  const amortDue=amortAll.slice();            // очередь выплат
+  function payAmortsUpTo(dt){                 // вернуть сумму амортизаций по дату dt включительно
+    let paid=0;
+    while(amortDue.length && amortDue[0].d<=dt){ const a=amortDue.shift(); paid+=a.v; outstanding-=a.v; }
+    return paid;
+  }
+
   couponSchedule.forEach((cd,idx)=>{
     // доля года между купонами (по реальным датам, а не по freq — freq из boards может быть неверной)
     const prev = idx===0 ? (couponSchedule.length>1 ? new Date(cd.getTime()-(couponSchedule[1]-couponSchedule[0])) : new Date(cd.getFullYear(),cd.getMonth()-Math.round(12/perYear),cd.getDate())) : couponSchedule[idx-1];
@@ -503,40 +565,49 @@ function calcBondIRR(b, scn, margin){
     let cpn;
     if(b.data.couponType==='float'){
       const ks=rateAt(scn,cd);
-      cpn = face*((ks+margin)/100)*yearFrac;
-    } else if(b.data.couponType==='linker'){
-      cpn = 0;
+      cpn = outstanding*((ks+margin)/100)*yearFrac;
     } else {
-      // фикс: известный купон (абсолют) или по ставке × долю года
-      cpn = b.data.couponValue>0 ? b.data.couponValue : face*(b.data.couponPercent/100)*yearFrac;
+      // фикс: берём реальную сумму купона на эту дату, если биржа её знает
+      const known=cpnByDate[cd.toISOString().slice(0,10)];
+      cpn = (known!=null) ? known : outstanding*(b.data.couponPercent/100)*yearFrac;
     }
     flows.push({t:yrs(cd), cf:cpn});
+    // амортизация, пришедшаяся на эту дату, — отдельным потоком
+    const amo=payAmortsUpTo(cd);
+    if(amo>0) flows.push({t:yrs(cd), cf:amo});
   });
 
-  // конец: погашение номиналом или продажа
+  // конец: погашение остатка номинала или продажа
   if(sellsEarly){
     if(b.data.couponType==='float'){
-      // ФЛОАТЕР при продаже ≈ номинал: купон плавает, на пересмотре цена возвращается к номиналу.
-      // Не дисконтируем потоки (это дало бы абсурд) — берём номинал.
-      flows.push({t:yrs(endDate), cf:face});
+      // ФЛОАТЕР при продаже ≈ непогашенный номинал: купон плавает, на пересмотре цена возвращается к номиналу.
+      flows.push({t:yrs(endDate), cf:outstanding});
     } else {
-      // фикс: цена продажи = дисконт оставшихся потоков (купоны после horizon + номинал) под ставку horizon
-      const y=scn[HORIZON]/100;
-      let sellPrice=0;
+      // фикс: цена продажи = дисконт оставшихся потоков под ставку горизонта ПЛЮС премия за срок.
+      // Длинная бумага не торгуется по ключевой: премия измерена по истории кривой ОФЗ (TERM_PREMIUM).
+      const yKey=scn[HORIZON]/100;
       const stepMonths=Math.round(12/freq);
+      let rest=outstanding;
+      const restAm=amortDue.slice();
+      let sellPrice=0;
       let cd=new Date(endDate); cd.setMonth(cd.getMonth()+stepMonths);
-      while(cd<=mat){
-        const cpn=b.data.couponValue>0?b.data.couponValue:face*(b.data.couponPercent/100)/perYear;
+      while(cd<=redeem){
         const tt=(cd-endDate)/(365.25*24*3600*1000);
-        sellPrice += cpn/Math.pow(1+y/perYear, perYear*tt);
+        const known=cpnByDate[cd.toISOString().slice(0,10)];
+        const cpn=(known!=null)?known:rest*(b.data.couponPercent/100)/perYear;
+        sellPrice += cpn/Math.pow(1+yKey+premiumAt(tt)/100, tt);
+        while(restAm.length && restAm[0].d<=cd){ const a=restAm.shift(); rest-=a.v;
+          sellPrice += a.v/Math.pow(1+yKey+premiumAt(tt)/100, tt); }
         cd=new Date(cd); cd.setMonth(cd.getMonth()+stepMonths);
       }
-      const tMat=(mat-endDate)/(365.25*24*3600*1000);
-      sellPrice += face/Math.pow(1+y/perYear, perYear*tMat);
+      const tMat=(redeem-endDate)/(365.25*24*3600*1000);
+      if(rest>0) sellPrice += rest/Math.pow(1+yKey+premiumAt(tMat)/100, tMat);
       flows.push({t:yrs(endDate), cf:sellPrice});
     }
   } else {
-    flows[flows.length-1].cf += face; // последний купон + номинал
+    // гасится до горизонта: остаток номинала в дату возврата
+    payAmortsUpTo(redeem);
+    if(outstanding>0) flows.push({t:yrs(redeem), cf:outstanding});
   }
   return irr(flows);
 }
@@ -584,7 +655,7 @@ function loadDemo(){
   document.getElementById('bondRows').innerHTML='';
   loadedBonds=[];
   const demo=['RU000A109LG9','RU000A10F8T1','RU000A10F6U3','RU000A10F504','SU26238RMFS4','SU26252RMFS5'];
-  demo.forEach(async(isin)=>{ const id=addBondRow(isin); await loadRow(id); });
+  (async()=>{ for(const isin of demo){ const id=addBondRow(isin); await loadRow(id); } })();
 }
 
 // === UI: сценарии и вероятности ===
@@ -593,7 +664,7 @@ function renderScen(){
   let h='<div class="hd" style="text-align:left">Год</div>'+scenNames.map((s,i)=>'<div class="hd" style="color:'+scenColors[i]+'">'+s+'</div>').join('');
   years.forEach(y=>{
     h+='<div class="yr">'+y+'</div>';
-    scenNames.forEach(s=>{const val=scenData[s][y]!=null?scenData[s][y]:'';h+='<div><input value="'+val+'" placeholder="'+(s==='Рынок (форвард)'?'из кривой':'')+'" onchange="scenData[\''+s+'\']['+y+']=this.value===\'\'?null:(parseFloat(this.value.replace(\',\',\'.\'))||0)"></div>';});
+    scenNames.forEach(s=>{const val=scenData[s][y]!=null?scenData[s][y]:'';h+='<div><input value="'+val+'" placeholder="'+(s==='Рынок (форвард)'?'из кривой':'')+'" onchange="setScen(\''+s+'\','+y+',this.value)"></div>';});
   });
   g.innerHTML=h;
 }
@@ -631,13 +702,14 @@ function recompute(){
   loadedBonds.forEach(b=>{let e=0,mn=1e9;activeScens.forEach(s=>{const v=results[b.rowId][s];if(v!=null){e+=v*(scenProb[s]||0)/100;mn=Math.min(mn,v);}});expected[b.rowId]=(probSum>0)?e*100/probSum:e;worst[b.rowId]=mn;});
   let bestExp=-1e9,bestExpId=null;loadedBonds.forEach(b=>{if(expected[b.rowId]>bestExp){bestExp=expected[b.rowId];bestExpId=b.rowId;}});
   loadedBonds.forEach(b=>{
-    const mat=new Date(b.data.matDate); const yearsToMat=((mat-T0)/(365.25*24*3600*1000)).toFixed(1);
-    const horizonDate=new Date(HORIZON+'-12-31'); const isLong=mat>horizonDate;
+    const mat=new Date(b.data.matDate); const redeem=redeemDate(b); const byOffer=redeem<mat;
+    const yearsToMat=((redeem-T0)/(365.25*24*3600*1000)).toFixed(1);
+    const horizonDate=new Date(HORIZON+'-12-31'); const isLong=redeem>horizonDate;
     const typeLabel={fix:'фикс',float:'флоатер',discount:'дисконт',linker:'линкер'}[b.data.couponType];
-    h+='<tr><td><span class="tag" style="background:'+b.color+'"></span>'+b.data.shortname+(isLong?'<span class="long-mark badge" title="Гасится после '+HORIZON+' — доход включает цену продажи на горизонте (допущение)">продажа '+HORIZON+'</span>':'')+'</td>';
+    h+='<tr><td><span class="tag" style="background:'+b.color+'"></span>'+b.data.shortname+(isLong?'<span class="long-mark badge" title="Гасится после '+HORIZON+' — доход включает цену продажи на горизонте (допущение)">продажа '+HORIZON+'</span>':'')+(byOffer?'<span class="long-mark badge" title="Считаем к оферте: на ней бумага гасится по номиналу">к оферте '+b.data.offerDate+'</span>':'')+'</td>';
     h+='<td style="color:var(--text3)">'+typeLabel+'</td>';
-    h+='<td class="num" style="color:var(--text3)">'+yearsToMat+'г</td>';
-    h+='<td class="num" style="color:var(--text2);font-weight:600">'+(b.data.moexYield>0?b.data.moexYield.toFixed(1)+'%':'—')+'</td>';
+    h+='<td class="num" style="color:var(--text3)" title="'+(byOffer?'Срок до оферты':'Срок до погашения')+'">'+yearsToMat+'г</td>';
+    h+='<td class="num" style="color:var(--text2);font-weight:600"'+(b.data.couponType==='linker'?' title="У линкера биржевая доходность — реальная, сверх индексации номинала. С номинальными колонками справа она несопоставима."':'')+'>'+((b.data.couponType!=='linker'&&b.data.moexYield>0)?b.data.moexYield.toFixed(1)+'%':'—')+'</td>';
     activeScens.forEach(s=>{const v=results[b.rowId][s];const cls=(bestByScen[s]===b.rowId)?'num best':'num';h+='<td class="'+cls+'">'+(v!=null?v.toFixed(1)+'%':'—')+'</td>';});
     const ec=(bestExpId===b.rowId)?'num best':'num';
     h+='<td class="'+ec+'" style="border-left:2px solid var(--accent)">'+expected[b.rowId].toFixed(1)+'%</td>';
@@ -679,8 +751,8 @@ function drawChart(results, activeScens){
 }
 
 // Подтянуть форварды из кривой и заполнить сценарий «Рынок»
-async function loadForwards(){
-  const btn=event.target; btn.disabled=true; btn.textContent='Загрузка кривой...';
+async function loadForwards(btnArg){
+  const btn=btnArg||document.getElementById('fwdBtn'); btn.disabled=true; btn.textContent='Загрузка кривой...';
   await loadGcurve();
   if(gcurvePoints.length===0){ btn.textContent='Не удалось загрузить кривую'; setTimeout(()=>{btn.disabled=false;btn.textContent='Подтянуть форвардные ставки из кривой ОФЗ';},2000); return; }
   const fwd=buildForwardScenario();          // сырой форвард (с премией)
@@ -731,7 +803,10 @@ async function loadForwards(){
 }
 
 // init
-addBondRow(); renderScen(); renderProb();
+addBondRow(); syncDisinfl(); renderScen(); renderProb();
+// Форварды тянем сразу: иначе сценарий «Рынок» пуст, а 25% веса ему уже отданы —
+// ожидаемая доходность молча считалась бы по оставшимся 75%.
+loadForwards().catch(()=>{});
 </script>
 </body>
 </html>
