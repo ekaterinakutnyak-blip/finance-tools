@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<script async src="https://mc.yandex.ru/metrika/tag.js?id=109013741"></script><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741', 'ym');
+ym(109013741, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прогнозы по ставке не сбываются: четыре сценария ЦБ и три облигации с одинаковой доходностью</title>
+<meta name="description" content="В январе Т-Банк ждал ключевую ставку 10% к концу 2026 года — сейчас она 14%. У самого ЦБ не один прогноз, а четыре сценария. Три облигации с одинаковой биржевой доходностью 16% ведут себя в них совершенно по-разному: считаем на калькуляторе.">
+<meta name="keywords" content="прогноз ключевой ставки 2027, сценарии Банка России, ОФЗ 26238, флоатер или фикс, калькулятор облигаций по сценариям ставки, дисконтная облигация, заседание ЦБ 18 декабря, доходность облигации при снижении ставки">
+<link rel="canonical" href="https://investtools.pro/novosti/stavka-chetyre-scenariya.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://investtools.pro/novosti/stavka-chetyre-scenariya.html">
+<meta property="og:title" content="В январе обещали 10%. Сегодня 14%">
+<meta property="og:description" content="Прогнозы по ставке не сбываются — даже у ЦБ их четыре. Три облигации с одинаковой доходностью 16% и совершенно разной судьбой.">
+<meta property="og:site_name" content="investtools.pro · Инструменты инвестора">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAFAF8;--surface:#FFF;--surface2:#F3F2EE;--text:#1A1A18;--text2:#6B6A65;--text3:#9C9B96;--accent:#2D5A3D;--accent-light:#E8F0EB;--accent2:#1B6B9A;--accent2-light:#E6F1FB;--border:#E5E4DF;--radius:10px;--radius-lg:14px;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--red:#C0392B;--yellow:#E6A100;--green:#2E9E5B;--grid:#E6E5DF;--axis:#B9B8B1}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7}
+.container{max-width:800px;margin:0 auto;padding:1.6rem 1.5rem 3rem}
+.back-link{font-size:0.8rem;color:var(--text2);text-decoration:none}
+.art-h1{font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;margin:1rem 0 0.4rem;line-height:1.25}
+.art-meta{font-size:0.8rem;color:var(--text3);margin-bottom:1.2rem}
+.art p{font-size:1.0rem;color:var(--text);margin-bottom:1rem}
+.art h2{font-size:1.25rem;font-weight:700;margin:2.4rem 0 0.7rem;letter-spacing:-0.01em;padding-top:1.4rem;border-top:2px solid var(--border)}
+.art h3{font-size:1.0rem;font-weight:700;margin:1.3rem 0 0.5rem;color:var(--accent)}
+.lead{font-size:1.0rem;color:var(--text2);background:var(--surface2);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.4rem}
+.tblwrap{overflow-x:auto;margin:0.4rem 0 0.8rem}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.kv td{padding:0.5rem 0.7rem;border-bottom:1px solid var(--border);vertical-align:top}
+.kv td.k{color:var(--text2);width:38%;font-weight:500}
+.mt th,.mt td{padding:0.5rem 0.6rem;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.mt th:first-child,.mt td.k{text-align:left;white-space:normal}
+.mt thead th{background:var(--accent-light);color:var(--accent);font-weight:600}
+.tag{font-size:0.72rem;font-weight:500;color:var(--text3);font-family:var(--mono)}
+.mt thead th .tag{color:var(--text2);font-weight:400}
+.mt td.win{font-weight:700;color:var(--accent)}
+.mt td.win2{font-weight:700;color:var(--accent2)}
+.notes{margin:0.3rem 0 0.3rem 1.1rem} .notes li{font-size:0.96rem;margin-bottom:0.35rem}
+.good,.warn{border-radius:var(--radius);padding:0.8rem 1rem;margin:0.8rem 0}
+.good{background:rgba(46,158,91,0.07);border:1px solid rgba(46,158,91,0.25)}
+.warn{background:rgba(230,161,0,0.08);border:1px solid rgba(230,161,0,0.3)}
+.good b,.warn b{font-size:0.9rem}
+.thresh{background:var(--surface2);border-left:4px solid var(--text3);border-radius:var(--radius);padding:0.9rem 1.1rem;margin:1rem 0;font-size:0.96rem;line-height:1.55}
+.key{background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:0.9rem 1.1rem;margin:1.1rem 0;font-size:1.0rem;line-height:1.6}
+.legend{font-size:0.8rem;color:var(--text2);background:var(--surface2);border-radius:var(--radius);padding:0.8rem 1rem;margin:2rem 0 0;line-height:1.7}
+.cta{background:var(--accent-light);border:1px solid var(--accent);border-radius:14px;padding:1.1rem 1.3rem;margin:1.4rem 0 0;font-size:0.96rem;color:var(--text2)}
+.cta a{color:var(--accent);font-weight:600;text-decoration:none}
+.disclaimer{font-size:0.8rem;color:var(--text3);font-style:italic;margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid var(--border)}
+.footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text3);line-height:1.7}
+.footer a{color:var(--text2)}
+.plashki{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
+.plashki a{display:inline-flex;align-items:center;font-size:0.86rem;font-weight:600;text-decoration:none;padding:0.5rem 0.9rem;border-radius:8px;line-height:1.2}
+.plashki .pl-free{background:#F1F6F2;color:#2D5A3D;border:1px solid #2D5A3D}
+.plashki .pl-pro{background:#2D5A3D;color:#fff;border:1px solid #2D5A3D}
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.2rem 0.9rem;margin:1.2rem 0}
+.chart .sect{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-weight:700;margin:0 0 0.8rem}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .cap{font-size:0.82rem;color:var(--text2);line-height:1.6;margin:0.7rem 0 0}
+.chart .lgd{display:flex;flex-wrap:wrap;gap:14px;margin:0.7rem 0 0;font-size:0.82rem;color:var(--text2)}
+.chart .lgd span.s{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart .lgd span.sq{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+text.axlbl{font:11px var(--sans);fill:var(--text3)}
+text.annot{font:12px var(--sans);font-weight:600}
+text.bval{font:12.5px var(--sans);font-weight:700}
+text.bpct{font:13px var(--sans);font-weight:700}
+text.glab{font:12px var(--sans);font-weight:600;fill:var(--text2)}
+@media(max-width:600px){.art-h1{font-size:1.35rem}.chart{padding:0.9rem 0.7rem 0.7rem}text.axlbl{font-size:13px}text.annot{font-size:14px}text.bval{font-size:14px}text.bpct{font-size:15px}text.glab{font-size:14px}}
+</style></head>
+<body>
+<div class="container art">
+<a href="../novosti.html" class="back-link">&larr; Все обзоры и подборки</a>
+<h1 class="art-h1">В январе обещали 10%. Сегодня 14%</h1>
+<div class="art-meta">7 декабря 2026 &middot; прогнозы по ставке и три живых выпуска &middot; расчёт по ценам Мосбиржи на 7 декабря 2026 года</div>
+<div class="plashki">
+<a class="pl-free" href="../bond-scenarios.html">Облигации по сценариям ставки</a>
+<a class="pl-free" href="../bond-compare.html">Сравнить две облигации</a>
+<a class="pl-free" href="../bond-vs-deposit.html">Облигация или вклад</a>
+<a class="pl-pro" href="../index.html#pricing">Что даёт PRO &rarr;</a>
+</div>
+
+<p class="lead">Прогнозы по ключевой ставке не сбываются, и это нормально: у самого Банка России не один прогноз, а четыре сценария, в которых средняя ставка 2027 года гуляет от 10 до 21%. А рынок с регулятором всё равно не согласен и закладывает на 2029 год почти вдвое больше, чем обещает ЦБ. Поэтому я не выбираю прогноз, а смотрю, на что ставит бумага. Взяла три облигации, которые на бирже выглядят почти одинаково &mdash; 16,7%, 16,2% и 15,8% годовых, &mdash; и прогнала через все сценарии. Результат разошёлся с 29,8% до 11%.</p>
+
+<h2>Чего стоит прогноз по ставке</h2>
+
+<p>В январе 2026 года аналитики Т-Банка смотрели на год вперёд и говорили: к декабрю ключевая ставка опустится до 10%. Декабрь наступил. Ставка 14%.</p>
+
+<p>Тот же январь, взгляд чуть дальше: к концу 2027 года &mdash; 8%. В ноябре цифру поправили на 12,75%. Это почти пять процентных пунктов разницы для одной и той же будущей даты.</p>
+
+<p>Это не камень в Т-Банк, скорее наоборот: они поставили старый и новый прогноз рядом, в одном тексте. Многие просто тихо меняют число и делают вид, что всегда так и говорили. Дело вообще не в конкретном банке. Я не верю в прогнозы ставки &mdash; ни в чьи. Она зависит от нефти, бюджета, геополитики и ещё десятка вещей, которых на три года вперёд не знает никто. Прогноз &mdash; это мнение, а не расписание поездов.</p>
+
+<h2>У самого ЦБ не один прогноз, а четыре</h2>
+
+<p>Лучше всех это понимает Банк России. Он ставку назначает &mdash; и всё равно не даёт одного числа. В &laquo;Основных направлениях денежно-кредитной политики&raquo;, одобренных 28 октября 2026 года, у него четыре сценария.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Сценарий</th><th>2027</th><th>2028</th><th>2029</th><th>Инфляция 2027</th></tr></thead>
+<tbody>
+<tr><td class="k">Дезинфляционный</td><td>10,0&ndash;12,0%</td><td>7,5&ndash;8,5%</td><td>7,5&ndash;8,5%</td><td>3,0&ndash;4,0%</td></tr>
+<tr><td class="k">Базовый</td><td class="win">12,5&ndash;13,5%</td><td class="win">9,0&ndash;10,0%</td><td class="win">7,5&ndash;8,5%</td><td>4,0%</td></tr>
+<tr><td class="k">Проинфляционный</td><td>14,0&ndash;16,0%</td><td>11,5&ndash;12,5%</td><td>8,5&ndash;9,5%</td><td>4,5&ndash;5,5%</td></tr>
+<tr><td class="k">Рисковый</td><td>19,0&ndash;21,0%</td><td>14,0&ndash;16,0%</td><td>9,5&ndash;10,5%</td><td>11,0&ndash;13,0%</td></tr>
+</tbody></table>
+</div>
+<p style="font-size:0.84rem;color:var(--text3);margin-top:-0.4rem">Средняя ключевая ставка за год. Источник &mdash; Банк России, &laquo;Основные направления ДКП на 2027 год и период 2028 и 2029 годов&raquo;, 28.10.2026.</p>
+
+<p>Разброс на 2027 год &mdash; от 10 до 21%. Вдвое. И это не доверительный интервал, а четыре разных варианта будущего, каждый со своей логикой: в дезинфляционном производительность растёт быстрее и ставку можно снижать смелее, в проинфляционном спрос обгоняет предложение, а рисковый прямо описан как мировой финансовый кризис масштаба 2008 года.</p>
+
+<p>Сам ЦБ пишет, что базовый сценарий считает наиболее вероятным, проинфляционный &mdash; более вероятным, чем дезинфляционный, а вероятность рискового называет низкой. Числовых вероятностей не даёт.</p>
+
+<div class="thresh">Тот, кто крутит ручку, закладывает вилку шириной вдвое. А частный инвестор почему-то должен выбрать одну бумагу под одно число.</div>
+
+<h2>А рынок с регулятором не согласен</h2>
+
+<p>У рынка есть свой прогноз, и его не надо ни у кого спрашивать: он зашит в цены самих ОФЗ. Из кривой доходности можно вытащить, какую ставку участники торгов закладывают на каждый будущий год. Эту ставку надо очистить от премии за срок &mdash; надбавки, которую инвесторы требуют просто за то, что деньги отданы надолго, &mdash; и получится чистое ожидание рынка.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Год</th><th>Форвард из кривой ОФЗ</th><th>Премия за срок</th><th>Ожидание рынка</th><th>Базовый сценарий ЦБ</th><th>Разница</th></tr></thead>
+<tbody>
+<tr><td class="k">2027</td><td>14,7%</td><td>&minus;0,1</td><td>14,6%</td><td>13,0%</td><td>+1,6</td></tr>
+<tr><td class="k">2028</td><td>16,2%</td><td>&minus;0,8</td><td>15,4%</td><td>9,5%</td><td>+5,9</td></tr>
+<tr><td class="k">2029</td><td>17,2%</td><td>&minus;1,6</td><td>15,6%</td><td>8,0%</td><td class="win2">+7,6</td></tr>
+</tbody></table>
+</div>
+
+<p>На 2029 год ЦБ обещает 8%, рынок закладывает 15,6%. Почти вдвое. И обе стороны смотрят на одну и ту же экономику, располагают примерно одними данными и не являются дураками.</p>
+
+<p>Кто прав, мы узнаем в 2029 году. А решение о покупке надо принимать сегодня.</p>
+
+<h2>Три облигации, которые на бирже выглядят одинаково</h2>
+
+<p>Поэтому я не выбираю прогноз. Я смотрю, на что ставит бумага.</p>
+
+<p>Вот три выпуска. На Мосбирже 7 декабря они почти неразличимы:</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Бумага</th><th>Тип</th><th>Погашение</th><th>Доходность на бирже</th></tr></thead>
+<tbody>
+<tr><td class="k">ОФЗ 26238</td><td>фиксированный купон</td><td>май 2041</td><td>16,7%</td></tr>
+<tr><td class="k">РусГидро 2Р13</td><td>флоатер</td><td>август 2029</td><td>16,2%</td></tr>
+<tr><td class="k">Сбер SbD2R</td><td>дисконтная, без купонов</td><td>сентябрь 2029</td><td>15,8%</td></tr>
+</tbody></table>
+</div>
+
+<p>Разброс меньше процента. По этой цифре их не отличить &mdash; и человек, который выбирает бумагу по доходности в приложении брокера, увидит три почти одинаковых числа.</p>
+
+<h2>Что с ними будет в каждом сценарии</h2>
+
+<p>Считала так: купить сегодня по рыночной цене и держать до конца 2029 года. Горизонт выбран не случайно &mdash; это граница официального прогноза Банка России, дальше он сам не заглядывает. Складываем все купоны и цену, по которой бумага уйдёт, и смотрим, сколько выходит в среднем за год за эти три года.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Бумага</th><th>Дезинфл.<span class="tag"><br>ставку снижают быстро</span></th><th>Базовый<span class="tag"><br>как обещает ЦБ</span></th><th>Проинфл.<span class="tag"><br>снижают медленно</span></th><th>Рисковый<span class="tag"><br>кризис</span></th><th>Рынок<span class="tag"><br>как в цене ОФЗ</span></th></tr></thead>
+<tbody>
+<tr><td class="k">ОФЗ 26238</td><td class="win">29,8%</td><td class="win">29,8%</td><td>27,5%</td><td>25,2%</td><td>12,3%</td></tr>
+<tr><td class="k">Флоатер РусГидро</td><td>11,0%</td><td>12,5%</td><td>14,8%</td><td class="win2">18,7%</td><td class="win2">18,4%</td></tr>
+<tr><td class="k">Сбер SbD2R</td><td>15,8%</td><td>15,8%</td><td>15,8%</td><td>15,8%</td><td>15,8%</td></tr>
+</tbody></table>
+</div>
+<p style="font-size:0.84rem;color:var(--text3);margin-top:-0.4rem">Годовая доходность при покупке 7 декабря 2026 года и выходе в конце 2029 года. Цветом отмечены сценарии, в которых бумага показывает свой лучший результат.</p>
+
+<p>Одна и та же доходность на витрине &mdash; и три совершенно разные ставки.</p>
+
+<h2>Почему так получается</h2>
+
+<h3>ОФЗ 26238: ставка на снижение</h3>
+
+<p>Она гасится в 2041 году &mdash; те самые 16,7% биржа считает именно до 2041-го. Но держать пятнадцать лет мало кто собирается, поэтому в конце 2029 бумагу придётся продавать. А цена продажи длинной бумаги зависит от того, какая будет ставка: чем она ниже, тем дороже стоит бумага со старым высоким купоном.</p>
+
+<p>Если ключевая к 2029 году опустится до 8%, как в базовом сценарии ЦБ, выйдет 29,8% годовых: купоны плюс подорожание самой бумаги. Если сбудется то, что сейчас закладывает рынок, &mdash; 12,3%. Разница больше чем вдвое, и зависит она целиком от чужого решения.</p>
+
+<p>Обратите внимание на любопытное: в дезинфляционном и базовом сценариях результат одинаковый, 29,8%. Так и должно быть. Для длинной бумаги, которую продают на горизонте, важен только тот год, когда её продают, а к 2029 году оба сценария ЦБ сходятся в одну точку &mdash; 7,5&ndash;8,5%. Путь, которым ставка туда шла, длинному фиксу безразличен.</p>
+
+<h3>Флоатер РусГидро: ставка на обратное</h3>
+
+<p>Он гасится в августе 2029 года, продавать его не придётся. Зато купон привязан к ключевой ставке и пересматривается вслед за ней. Поэтому доход зависит не от конечной точки, а от всего пути: сколько месяцев ставка простоит высоко, столько месяцев бумага будет платить много.</p>
+
+<p>По базовому сценарию ЦБ &mdash; 12,5% годовых, по рыночному &mdash; 18,4%. Это зеркало длинной ОФЗ: флоатеру выгодно ровно то, что для неё плохо.</p>
+
+<h3>Сбер SbD2R: не ставит ни на что</h3>
+
+<p>Дисконтная бумага гасится в сентябре 2029 года. Купонов у неё нет вовсе: она просто стоит дешевле номинала, а в конце погашается по номиналу. Цена покупки известна сегодня, сумма погашения известна заранее, продавать ничего не надо.</p>
+
+<p>Поэтому 15,8% годовых при любом сценарии. Ключевая ставка в этот расчёт вообще не входит &mdash; вы знаете свой результат в момент покупки.</p>
+
+<div class="key">Мы выбираем не из плохого и хорошего, потому что плохих и хороших активов не бывает. Опасна совершенно другая ситуация: набрать бумаг одного типа, совершенно не понимая, как они работают. У длинных ОФЗ при высокой ставке выйдет не 29,8%, а 12,3%. У флоатеров при быстром снижении поедет вниз купон &mdash; вместе со ставкой. Так что прежде чем покупать, стоит понять, какого будущего ваша бумага ждёт от ЦБ.</div>
+
+<h2>Чего этот расчёт не умеет</h2>
+
+<ul class="notes">
+<li>Он не предсказывает ставку. Он показывает, как бумага отработает в каждом из сценариев, &mdash; а какой сбудется, не знает никто, в этом вся мысль.</li>
+<li>Цена продажи длинной бумаги на горизонте выводится из ставки сценария математически. Это самое модельное место в расчёте: реальная цена будет зависеть ещё и от настроения рынка в тот день.</li>
+<li>Расчёт до налога и брокерских комиссий. Налог сильнее бьёт по бумагам с большим купонным доходом.</li>
+<li>Доходности меняются каждый торговый день. Числа выше &mdash; снимок на 7 декабря 2026 года, а не вечная истина.</li>
+</ul>
+
+<div class="cta">Этот расчёт можно повторить на своих бумагах: <a href="../bond-scenarios.html">откройте калькулятор облигаций по сценариям ставки &rarr;</a> Вводите код бумаги с Мосбиржи &mdash; он сам подтянет цену, купоны, срок, оферту и амортизацию, определит тип и посчитает доходность в каждом сценарии. Четыре траектории ЦБ уже подставлены, пятая подтягивается из кривой ОФЗ. Любую можно поменять под свой взгляд и задать собственные вероятности. Бесплатно, без регистрации.</div>
+
+<div class="legend">Как считано. Сценарии ставки &mdash; четыре сценария Банка России из &laquo;Основных направлений единой государственной денежно-кредитной политики на 2027 год и период 2028 и 2029 годов&raquo;, одобренных Советом директоров 28.10.2026; в расчёт подставлены середины заявленных диапазонов средней ставки за год. На 2026 год везде 14,0% &mdash; столько ЦБ заложил с 26 октября до конца года. Сценарий &laquo;Рынок&raquo; построен из кривой бескупонной доходности ОФЗ на 7 декабря 2026 года. Премия за срок измерена по профилю стабильного периода, когда ключевая ставка стояла на 4,25% (2020&ndash;2021). Цены бумаг, накопленный купонный доход, график выплат и даты погашения &mdash; данные Московской биржи на 7 декабря 2026 года. Прогнозы Т-Банка &mdash; по публикации от 05.11.2026, где банк приводит и прежнюю свою оценку.</div>
+
+<div class="disclaimer">Разбор носит образовательный характер и не является индивидуальной инвестиционной рекомендацией. Конкретные выпуски взяты как иллюстрация механики, а не как предложение их купить. Цены и доходности меняются каждый торговый день; перед решением сверяйте актуальные данные.</div>
+
+<div class="footer">
+Автор: Екатерина Кутняк &middot; <a href="../index.html">Все калькуляторы</a> &middot; <a href="../articles.html">Статьи</a> &middot; <a href="../novosti.html">Новости</a><br>
+<a href="https://t.me/kutnyak_invest" target="_blank" rel="noopener">Telegram-канал</a> &middot; &copy; 2025&ndash;2026
+</div>
+</div>
+<script src="/nav.js" defer></script>
+</body></html>
