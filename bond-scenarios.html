@@ -640,8 +640,27 @@ async function loadRow(id){
     loadedBonds=loadedBonds.filter(b=>b.rowId!==id);
     loadedBonds.push({rowId:id, data, color:bondColors[loadedBonds.length%bondColors.length]});
   }catch(e){
-    status.className='status err'; status.textContent='ошибка: '+e.message;
+    status.className='status err'; status.innerHTML=humanError(e);
   }
+}
+
+// «JSONP error» и «Timeout» означают, что до Мосбиржи не достучались ни обычным запросом,
+// ни запасным. С 18.11.2026 биржа перешла на сертификаты НУЦ Минцифры: браузер без них рвёт
+// TLS-соединение, поэтому падают оба способа сразу. Человеку надо сказать, что делать,
+// а не показывать название ошибки.
+function humanError(e){
+  const m=String(e && e.message || e);
+  if(/JSONP|Timeout|Failed to fetch|NetworkError|Load failed/i.test(m)){
+    return 'не удалось подключиться к Мосбирже. С 18 ноября 2026 года она перешла на российские '+
+           'сертификаты безопасности, и без них браузер обрывает соединение. Что делать: '+
+           'установить сертификаты с <a href="https://www.gosuslugi.ru/crt" target="_blank" rel="noopener" '+
+           'style="color:inherit;text-decoration:underline">gosuslugi.ru/crt</a> — это займёт пару минут '+
+           'и починит заодно банки и госсайты, — либо открыть эту страницу в Яндекс.Браузере, '+
+           'там они уже встроены. Реже мешает блокировщик рекламы: попробуйте отключить его для сайта.';
+  }
+  if(/HTTP 404/i.test(m)) return 'бумага с таким кодом не найдена. Проверьте ISIN на сайте Мосбиржи.';
+  if(/не найдена|не найден/i.test(m)) return m;
+  return 'не получилось загрузить: '+m;
 }
 
 function loadDemo(){
@@ -698,8 +717,11 @@ function recompute(){
     const mat=new Date(b.data.matDate); const redeem=redeemDate(b); const byOffer=redeem<mat;
     const yearsToMat=((redeem-T0)/(365.25*24*3600*1000)).toFixed(1);
     const horizonDate=new Date(HORIZON+'-12-31'); const isLong=redeem>horizonDate;
+    // Фикс или дисконт, который гасится до горизонта: все выплаты известны заранее,
+    // ставка в расчёт не входит вовсе — во всех сценариях выходит одно и то же число.
+    const rateBlind = !isLong && (b.data.couponType==='fix' || b.data.couponType==='discount');
     const typeLabel={fix:'фикс',float:'флоатер',discount:'дисконт',linker:'линкер'}[b.data.couponType];
-    h+='<tr><td><span class="tag" style="background:'+b.color+'"></span>'+b.data.shortname+(isLong?'<span class="long-mark badge" title="Гасится после '+HORIZON+' — доход включает цену продажи на горизонте (допущение)">продажа '+HORIZON+'</span>':'')+(byOffer?'<span class="long-mark badge" title="Считаем к оферте: на ней бумага гасится по номиналу">к оферте '+b.data.offerDate+'</span>':'')+'</td>';
+    h+='<tr><td><span class="tag" style="background:'+b.color+'"></span>'+b.data.shortname+(isLong?'<span class="long-mark badge" title="Гасится после '+HORIZON+' — доход включает цену продажи на горизонте (допущение)">продажа '+HORIZON+'</span>':'')+(byOffer?'<span class="long-mark badge" title="Считаем к оферте: на ней бумага гасится по номиналу">к оферте '+b.data.offerDate+'</span>':'')+(rateBlind?'<span class="long-mark badge" title="Купон фиксирован, бумага гасится до '+HORIZON+' года — продавать её не придётся. Все выплаты известны уже сегодня, ключевая ставка в расчёт не входит, поэтому во всех сценариях выходит одно и то же число.">ставка не влияет</span>':'')+'</td>';
     h+='<td style="color:var(--text3)">'+typeLabel+'</td>';
     h+='<td class="num" style="color:var(--text3)" title="'+(byOffer?'Срок до оферты':'Срок до погашения')+'">'+yearsToMat+'г</td>';
     h+='<td class="num" style="color:var(--text2);font-weight:600"'+(b.data.couponType==='linker'?' title="У линкера биржевая доходность — реальная, сверх индексации номинала. С номинальными колонками справа она несопоставима."':'')+'>'+((b.data.couponType!=='linker'&&b.data.moexYield>0)?b.data.moexYield.toFixed(1)+'%':'—')+'</td>';
@@ -714,7 +736,7 @@ function recompute(){
   document.getElementById('resultCard').style.display='block';
   document.getElementById('chartCard').style.display='block';
   document.getElementById('legend').innerHTML=loadedBonds.map(b=>'<span><span class="tag" style="background:'+b.color+'"></span>'+b.data.shortname+'</span>').join('');
-  document.getElementById('resultNote').innerHTML='<strong>Биржа</strong> — текущая доходность к погашению по расчёту Мосбиржи: эталон для сверки. Если наш «Базовый» сценарий по бумаге, которая гасится до горизонта, заметно расходится с ней — это повод присмотреться. <strong>Ожидаемая</strong> — средневзвешенная по вашим вероятностям: не прогноз одного исхода, а взвешивание всех сценариев (как это делают серьёзные риск-системы — считают не исход, а распределение). <strong>Худший</strong> — доходность в самом плохом сценарии: цена риска, спрятанного за средней. Высокая ожидаемая с низким «худшим» = доходность куплена риском. Метки «продажа '+HORIZON+'» — у бумаг, что гасятся позже горизонта: их доход включает цену продажи (математически выводится из ставки сценария, но это допущение).';
+  document.getElementById('resultNote').innerHTML='<strong>Биржа</strong> — текущая доходность к погашению по расчёту Мосбиржи: эталон для сверки. Если наш «Базовый» сценарий по бумаге, которая гасится до горизонта, заметно расходится с ней — это повод присмотреться. <strong>Ожидаемая</strong> — средневзвешенная по вашим вероятностям: не прогноз одного исхода, а взвешивание всех сценариев (как это делают серьёзные риск-системы — считают не исход, а распределение). <strong>Худший</strong> — доходность в самом плохом сценарии: цена риска, спрятанного за средней. Высокая ожидаемая с низким «худшим» = доходность куплена риском. Метки «продажа '+HORIZON+'» — у бумаг, что гасятся позже горизонта: их доход включает цену продажи (математически выводится из ставки сценария, но это допущение). Метка <strong>«ставка не влияет»</strong> — у бумаг с фиксированным купоном и у дисконтных, которые гасятся до горизонта: все их выплаты известны уже сегодня, продавать их не придётся, и ключевая ставка в расчёт не входит. Одинаковое число во всех сценариях у такой бумаги — не сбой, а её свойство: вы знаете результат заранее.';
   document.getElementById('finalWarn').style.display='block';
   document.getElementById('finalWarn').innerHTML='<strong>Это не прогноз, а сравнение поведения.</strong> Инструмент показывает, как бумага отработает в каждом сценарии ставки — а не какой сценарий сбудется. Годовая доходность (IRR) разных по сроку бумаг сравнима, но помните: одинаковый % на 2 года и на 10 лет — разный риск (в длинной больше неопределённости). Для бумаг, что гасятся после '+HORIZON+', доход включает расчётную цену продажи на горизонте — это самое модельно-зависимое место.';
   drawChart(results, activeScens);
