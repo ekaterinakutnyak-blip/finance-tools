@@ -123,20 +123,23 @@ canvas{width:100%!important;height:100%!important}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-let _jp = 0;
-function moexFetch(url) {
-  return fetch(url).then(r => { if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-  .catch(() => new Promise((resolve, reject) => {
-    const cb = '_mc' + (++_jp) + '_' + Date.now();
-    const sep = url.includes('?') ? '&' : '?';
-    const s = document.createElement('script');
-    const t = setTimeout(() => { cl(); reject(new Error('Timeout')); }, 15000);
-    function cl() { clearTimeout(t); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
-    window[cb] = d => { cl(); resolve(d); };
-    s.src = url + sep + 'callback=' + cb;
-    s.onerror = () => { cl(); reject(new Error('JSONP error')); };
-    document.body.appendChild(s);
-  }));
+/* Котировки идут через наш сервер (/api/moex): сертификаты Мосбиржи у читателя
+   больше ни при чём, их ставит сервер. Поэтому если запрос не прошёл — молчит
+   либо биржа, либо связь. Запасной путь через JSONP убран: он срабатывал уже
+   после отказа и подменял настоящую причину словами «JSONP error», которые
+   читателю не говорили ничего. */
+function moexError(e){
+  const m=String(e&&e.message||e);
+  if(/HTTP 404/.test(m)) return 'бумага с таким кодом не найдена. Проверьте ISIN на сайте Мосбиржи';
+  if(/HTTP 5\d\d/.test(m)) return 'Мосбиржа не ответила. Обычно это ненадолго — попробуйте через несколько минут';
+  if(/HTTP \d/.test(m)) return 'биржа ответила ошибкой. Попробуйте ещё раз через минуту';
+  return 'нет связи с сервером. Проверьте интернет и попробуйте ещё раз; реже мешает блокировщик рекламы — отключите его для investtools.pro';
+}
+function moexFetch(url){
+  return fetch(url).then(r=>{
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).catch(e=>{ throw new Error(moexError(e)) });
 }
 
 async function fetchCandles(ticker, fromDate, tillDate) {

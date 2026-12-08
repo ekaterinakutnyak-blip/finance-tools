@@ -291,25 +291,23 @@ tr:last-child td{border-bottom:none}
 <script>
 function parse(id){return parseFloat(document.getElementById(id).value.replace(',','.'))||0}
 
-// ======================== MOEX FETCH WITH JSONP FALLBACK ========================
-let _jsonpCounter = 0;
-function moexFetch(url) {
-  return fetch(url).then(r => {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+/* Котировки идут через наш сервер (/api/moex): сертификаты Мосбиржи у читателя
+   больше ни при чём, их ставит сервер. Поэтому если запрос не прошёл — молчит
+   либо биржа, либо связь. Запасной путь через JSONP убран: он срабатывал уже
+   после отказа и подменял настоящую причину словами «JSONP error», которые
+   читателю не говорили ничего. */
+function moexError(e){
+  const m=String(e&&e.message||e);
+  if(/HTTP 404/.test(m)) return 'бумага с таким кодом не найдена. Проверьте ISIN на сайте Мосбиржи';
+  if(/HTTP 5\d\d/.test(m)) return 'Мосбиржа не ответила. Обычно это ненадолго — попробуйте через несколько минут';
+  if(/HTTP \d/.test(m)) return 'биржа ответила ошибкой. Попробуйте ещё раз через минуту';
+  return 'нет связи с сервером. Проверьте интернет и попробуйте ещё раз; реже мешает блокировщик рекламы — отключите его для investtools.pro';
+}
+function moexFetch(url){
+  return fetch(url).then(r=>{
+    if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
-  }).catch(() => {
-    return new Promise((resolve, reject) => {
-      const cbName = '_moexCb' + (++_jsonpCounter) + '_' + Date.now();
-      const sep = url.includes('?') ? '&' : '?';
-      const script = document.createElement('script');
-      const timeout = setTimeout(() => { cleanup(); reject(new Error('JSONP timeout')); }, 15000);
-      function cleanup() { clearTimeout(timeout); delete window[cbName]; if (script.parentNode) script.parentNode.removeChild(script); }
-      window[cbName] = function(data) { cleanup(); resolve(data); };
-      script.src = url + sep + 'callback=' + cbName;
-      script.onerror = function() { cleanup(); reject(new Error('JSONP error')); };
-      document.body.appendChild(script);
-    });
-  });
+  }).catch(e=>{ throw new Error(moexError(e)) });
 }
 
 // ======================== G-CURVE (КБД ОФЗ из бенчмарков) ========================
