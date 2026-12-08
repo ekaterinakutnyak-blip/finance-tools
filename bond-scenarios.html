@@ -144,17 +144,23 @@ canvas{width:100%;max-width:100%;height:auto;margin-top:0.5rem}
 
 <script>
 // === Загрузка MOEX (переиспользовано из bond-portfolio) ===
-let _jp=0;
+/* Котировки идут через наш сервер (/api/moex): сертификаты Мосбиржи у читателя
+   больше ни при чём, их ставит сервер. Поэтому если запрос не прошёл — молчит
+   либо биржа, либо связь. Запасной путь через JSONP убран: он срабатывал уже
+   после отказа и подменял настоящую причину словами «JSONP error», которые
+   читателю не говорили ничего. */
+function moexError(e){
+  const m=String(e&&e.message||e);
+  if(/HTTP 404/.test(m)) return 'бумага с таким кодом не найдена. Проверьте ISIN на сайте Мосбиржи';
+  if(/HTTP 5\d\d/.test(m)) return 'Мосбиржа не ответила. Обычно это ненадолго — попробуйте через несколько минут';
+  if(/HTTP \d/.test(m)) return 'биржа ответила ошибкой. Попробуйте ещё раз через минуту';
+  return 'нет связи с сервером. Проверьте интернет и попробуйте ещё раз; реже мешает блокировщик рекламы — отключите его для investtools.pro';
+}
 function moexFetch(url){
-  return fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-  .catch(()=>new Promise((resolve,reject)=>{
-    const cb='_mc'+(++_jp)+'_'+Date.now();const sep=url.includes('?')?'&':'?';
-    const s=document.createElement('script');
-    const t=setTimeout(()=>{cl();reject(new Error('Timeout'))},15000);
-    function cl(){clearTimeout(t);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}
-    window[cb]=d=>{cl();resolve(d)};s.src=url+sep+'callback='+cb;s.onerror=()=>{cl();reject(new Error('JSONP error'))};
-    document.body.appendChild(s);
-  }));
+  return fetch(url).then(r=>{
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).catch(e=>{ throw new Error(moexError(e)) });
 }
 
 // Классификация типа купона по вариативности (принцип из bond-portfolio)
@@ -640,28 +646,10 @@ async function loadRow(id){
     loadedBonds=loadedBonds.filter(b=>b.rowId!==id);
     loadedBonds.push({rowId:id, data, color:bondColors[loadedBonds.length%bondColors.length]});
   }catch(e){
-    status.className='status err'; status.innerHTML=humanError(e);
+    status.className='status err'; status.textContent=moexError(e);
   }
 }
 
-// «JSONP error» и «Timeout» означают, что до Мосбиржи не достучались ни обычным запросом,
-// ни запасным. С 18.11.2026 биржа перешла на сертификаты НУЦ Минцифры: браузер без них рвёт
-// TLS-соединение, поэтому падают оба способа сразу. Человеку надо сказать, что делать,
-// а не показывать название ошибки.
-function humanError(e){
-  const m=String(e && e.message || e);
-  if(/JSONP|Timeout|Failed to fetch|NetworkError|Load failed/i.test(m)){
-    return 'не удалось подключиться к Мосбирже. С 18 ноября 2026 года она перешла на российские '+
-           'сертификаты безопасности, и без них браузер обрывает соединение. Что делать: '+
-           'установить сертификаты с <a href="https://www.gosuslugi.ru/crt" target="_blank" rel="noopener" '+
-           'style="color:inherit;text-decoration:underline">gosuslugi.ru/crt</a> — это займёт пару минут '+
-           'и починит заодно банки и госсайты, — либо открыть эту страницу в Яндекс.Браузере, '+
-           'там они уже встроены. Реже мешает блокировщик рекламы: попробуйте отключить его для сайта.';
-  }
-  if(/HTTP 404/i.test(m)) return 'бумага с таким кодом не найдена. Проверьте ISIN на сайте Мосбиржи.';
-  if(/не найдена|не найден/i.test(m)) return m;
-  return 'не получилось загрузить: '+m;
-}
 
 function loadDemo(){
   document.getElementById('bondRows').innerHTML='';
