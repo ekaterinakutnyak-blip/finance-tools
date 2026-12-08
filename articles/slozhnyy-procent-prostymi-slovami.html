@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<script async src="https://mc.yandex.ru/metrika/tag.js?id=109013741"></script><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741', 'ym');
+ym(109013741, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сложный процент простыми словами: правило 72 и реальный срок</title>
+<meta name="description" content="Откладывая 30 000 ₽ в месяц под 14%, через десять лет вы получите 7,77 млн ₽ — и больше половины внесёте сами. Правило 72 и его погрешность, в каком году проценты обгоняют взносы, что отнимают инфляция и налог.">
+<meta name="keywords" content="сложный процент простыми словами, правило 72, формула сложного процента, калькулятор накоплений, сколько откладывать в месяц, реальная доходность, инфляция и накопления, налог на вклады 2026">
+<link rel="canonical" href="https://investtools.pro/articles/slozhnyy-procent-prostymi-slovami.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://investtools.pro/articles/slozhnyy-procent-prostymi-slovami.html">
+<meta property="og:title" content="На десяти годах это в основном ваши деньги">
+<meta property="og:description" content="Сложный процент на реальном горизонте: в каком году проценты обгоняют ваши взносы, где врёт правило 72 и что остаётся после инфляции.">
+<meta property="og:site_name" content="investtools.pro · Инструменты инвестора">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAFAF8;--surface:#FFF;--surface2:#F3F2EE;--text:#1A1A18;--text2:#6B6A65;--text3:#9C9B96;--accent:#2D5A3D;--accent-light:#E8F0EB;--accent2:#1B6B9A;--accent2-light:#E6F1FB;--border:#E5E4DF;--radius:10px;--radius-lg:14px;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--red:#C0392B;--yellow:#E6A100;--green:#2E9E5B;--grid:#E6E5DF;--axis:#B9B8B1}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7}
+.container{max-width:800px;margin:0 auto;padding:1.6rem 1.5rem 3rem}
+.back-link{font-size:0.8rem;color:var(--text2);text-decoration:none}
+.art-h1{font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;margin:1rem 0 0.4rem;line-height:1.25}
+.art-meta{font-size:0.8rem;color:var(--text3);margin-bottom:1.2rem}
+.art p{font-size:1.0rem;color:var(--text);margin-bottom:1rem}
+.art h2{font-size:1.25rem;font-weight:700;margin:2.4rem 0 0.7rem;letter-spacing:-0.01em;padding-top:1.4rem;border-top:2px solid var(--border)}
+.art h3{font-size:1.0rem;font-weight:700;margin:1.3rem 0 0.5rem;color:var(--accent)}
+.lead{font-size:1.0rem;color:var(--text2);background:var(--surface2);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.4rem}
+.tblwrap{overflow-x:auto;margin:0.4rem 0 0.8rem}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.kv td{padding:0.5rem 0.7rem;border-bottom:1px solid var(--border);vertical-align:top}
+.kv td.k{color:var(--text2);width:38%;font-weight:500}
+.mt th,.mt td{padding:0.5rem 0.6rem;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.mt th:first-child,.mt td.k{text-align:left;white-space:normal}
+.mt thead th{background:var(--accent-light);color:var(--accent);font-weight:600}
+.tag{font-size:0.72rem;font-weight:500;color:var(--text3);font-family:var(--mono)}
+.mt thead th .tag{color:var(--text2);font-weight:400}
+.mt td.win{font-weight:700;color:var(--accent)}
+.mt td.win2{font-weight:700;color:var(--accent2)}
+.notes{margin:0.3rem 0 0.3rem 1.1rem} .notes li{font-size:0.96rem;margin-bottom:0.35rem}
+.good,.warn{border-radius:var(--radius);padding:0.8rem 1rem;margin:0.8rem 0}
+.good{background:rgba(46,158,91,0.07);border:1px solid rgba(46,158,91,0.25)}
+.warn{background:rgba(230,161,0,0.08);border:1px solid rgba(230,161,0,0.3)}
+.good b,.warn b{font-size:0.9rem}
+.thresh{background:var(--surface2);border-left:4px solid var(--text3);border-radius:var(--radius);padding:0.9rem 1.1rem;margin:1rem 0;font-size:0.96rem;line-height:1.55}
+.key{background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:0.9rem 1.1rem;margin:1.1rem 0;font-size:1.0rem;line-height:1.6}
+.legend{font-size:0.8rem;color:var(--text2);background:var(--surface2);border-radius:var(--radius);padding:0.8rem 1rem;margin:2rem 0 0;line-height:1.7}
+.cta{background:var(--accent-light);border:1px solid var(--accent);border-radius:14px;padding:1.1rem 1.3rem;margin:1.4rem 0 0;font-size:0.96rem;color:var(--text2)}
+.cta a{color:var(--accent);font-weight:600;text-decoration:none}
+.disclaimer{font-size:0.8rem;color:var(--text3);font-style:italic;margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid var(--border)}
+.footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text3);line-height:1.7}
+.footer a{color:var(--text2)}
+.plashki{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
+.plashki a{display:inline-flex;align-items:center;font-size:0.86rem;font-weight:600;text-decoration:none;padding:0.5rem 0.9rem;border-radius:8px;line-height:1.2}
+.plashki .pl-free{background:#F1F6F2;color:#2D5A3D;border:1px solid #2D5A3D}
+.plashki .pl-pro{background:#2D5A3D;color:#fff;border:1px solid #2D5A3D}
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.2rem 0.9rem;margin:1.2rem 0}
+.chart .sect{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-weight:700;margin:0 0 0.8rem}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .cap{font-size:0.82rem;color:var(--text2);line-height:1.6;margin:0.7rem 0 0}
+.chart .lgd{display:flex;flex-wrap:wrap;gap:14px;margin:0.7rem 0 0;font-size:0.82rem;color:var(--text2)}
+.chart .lgd span.s{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart .lgd span.sq{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+text.axlbl{font:11px var(--sans);fill:var(--text3)}
+text.annot{font:12px var(--sans);font-weight:600}
+text.bval{font:12.5px var(--sans);font-weight:700}
+text.bpct{font:13px var(--sans);font-weight:700}
+text.glab{font:12px var(--sans);font-weight:600;fill:var(--text2)}
+@media(max-width:600px){.art-h1{font-size:1.35rem}.chart{padding:0.9rem 0.7rem 0.7rem}text.axlbl{font-size:13px}text.annot{font-size:14px}text.bval{font-size:14px}text.bpct{font-size:15px}text.glab{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="container art">
+<a href="../articles.html" class="back-link">&larr; Все статьи</a>
+<h1 class="art-h1">Сложный процент: на десяти годах это в основном ваши деньги</h1>
+<div class="art-meta">Рубрика «Личные финансы» &middot; 8 декабря 2026</div>
+
+<div class="lead">Если откладывать 30 000 ₽ в месяц под 14% годовых, через десять лет на счёте будет 7,77 млн ₽. Из них 3,6 млн — это внесённые деньги, и 4,17 млн заработаны процентами. Доход впервые обгоняет взносы только на десятом году. До этого сложный процент — не машина обогащения, а довольно скромная надбавка к дисциплине.</div>
+
+<div class="plashki">
+<a class="pl-free" href="../savings.html">Калькулятор накоплений →</a>
+</div>
+
+<h2>Простой процент и сложный: разница в одной фразе</h2>
+
+<p>Простой процент считается от первоначальной суммы. Сложный — от накопленной: проценты сами начинают приносить проценты.</p>
+
+<p>Считаю под 14% годовых. Это не выдуманная цифра: ключевая ставка Банка России на 8 декабря 2026 года — ровно 14%.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Срок</th><th>Простой процент</th><th>Сложный процент</th><th>Разница</th></tr></thead>
+<tbody>
+<tr><td class="k">1 год</td><td>114 000 ₽</td><td>114 000 ₽</td><td>0 ₽</td></tr>
+<tr><td class="k">5 лет</td><td>170 000 ₽</td><td>192 541 ₽</td><td>22 541 ₽</td></tr>
+<tr><td class="k">10 лет</td><td>240 000 ₽</td><td>370 722 ₽</td><td>130 722 ₽</td></tr>
+<tr><td class="k">15 лет</td><td>310 000 ₽</td><td>713 794 ₽</td><td class="win">403 794 ₽</td></tr>
+<tr><td class="k">20 лет</td><td>380 000 ₽</td><td>1 374 349 ₽</td><td>994 349 ₽</td></tr>
+<tr><td class="k">30 лет <span class="tag">горизонт из учебника</span></td><td>520 000 ₽</td><td>5 095 016 ₽</td><td>4 575 016 ₽</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Последнюю строку я поставила ради честности. Сложный процент почти всегда показывают именно на тридцати годах, потому что там он выглядит чудом. Беда в том, что на тридцать лет вперёд почти никто не планирует: в двадцать пять лет у человека другие заботы, а в сорок пять тридцати лет уже нет. Реальный горизонт — десять, редко пятнадцать. Дальше считаю на них.</p>
+
+<div class="thresh">Расчёты с одной суммой, без пополнений, сделаны с начислением процентов <b>раз в год</b> — так видно формулу. Расчёты с ежемесячными взносами — как считает калькулятор по умолчанию: взнос в конце каждого месяца и начисление процентов тоже раз в месяц. Разница между этими двумя способами не косметическая: те же сто тысяч под 14% за десять лет дают 370 722 ₽ при годовом начислении и 402 247 ₽ при ежемесячном.</div>
+
+<h2>Правило 72: быстрый ответ, который немного врёт</h2>
+
+<p>Чтобы прикинуть, за сколько лет деньги удвоятся, делят 72 на ставку. Под 14% — примерно пять лет. Считать в голове удобно, но стоит знать, где правило ошибается.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Ставка</th><th>Правило 72</th><th>Точный ответ</th><th>Ошибка</th></tr></thead>
+<tbody>
+<tr><td class="k">2%</td><td>36,0 года</td><td>35,0 года</td><td>+1,0</td></tr>
+<tr><td class="k">5%</td><td>14,4</td><td>14,2</td><td>+0,2</td></tr>
+<tr><td class="k">8%</td><td>9,0</td><td>9,0</td><td class="win">0,0</td></tr>
+<tr><td class="k">10%</td><td>7,2</td><td>7,3</td><td>−0,1</td></tr>
+<tr><td class="k">14%</td><td>5,1</td><td>5,3</td><td>−0,2</td></tr>
+<tr><td class="k">20%</td><td>3,6</td><td>3,8</td><td>−0,2</td></tr>
+<tr><td class="k">30%</td><td>2,4</td><td>2,6</td><td>−0,2</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Правило точно совпадает с арифметикой около 8% годовых. Ниже этой отметки оно пугает лишним годом, выше — наоборот, обещает удвоение раньше, чем оно случится. На 30% ошибка уже десятая часть срока.</p>
+
+<p>На горизонте десять лет под 14% удвоений будет два, и ошибка правила накопится почти в четыре месяца. Для разговора это неважно, для плана — уже заметно.</p>
+
+<h2>Главный вопрос: сколько здесь ваших денег</h2>
+
+<p>Откладываем 30 000 ₽ в месяц. Смотрим, какая часть итога заработана процентами, а какая просто внесена из зарплаты.</p>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Срок и ставка</th><th>Итого</th><th>Внесено</th><th>Заработано</th><th>Доля процентов в итоге</th></tr></thead>
+<tbody>
+<tr><td class="k">5 лет, 10%</td><td>2 323 112 ₽</td><td>1 800 000 ₽</td><td>523 112 ₽</td><td>23%</td></tr>
+<tr><td class="k">5 лет, 14%</td><td>2 585 854 ₽</td><td>1 800 000 ₽</td><td>785 854 ₽</td><td>30%</td></tr>
+<tr><td class="k">10 лет, 10%</td><td>6 145 349 ₽</td><td>3 600 000 ₽</td><td>2 545 349 ₽</td><td>41%</td></tr>
+<tr><td class="k">10 лет, 14%</td><td>7 772 067 ₽</td><td>3 600 000 ₽</td><td>4 172 067 ₽</td><td>54%</td></tr>
+<tr><td class="k">15 лет, 10%</td><td>12 434 110 ₽</td><td>5 400 000 ₽</td><td>7 034 110 ₽</td><td>57%</td></tr>
+<tr><td class="k">15 лет, 14%</td><td>18 173 588 ₽</td><td>5 400 000 ₽</td><td>12 773 588 ₽</td><td class="win">70%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Пять лет — это три четверти ваших собственных денег и четверть процентов. Десять лет — примерно половина на половину. И только к пятнадцати годам проценты начинают давать основную часть.</p>
+
+<p>Отдельно стоит посмотреть, в каком году заработанное впервые обгоняет внесённое. При взносе 30 000 ₽ в месяц это происходит на десятом году при ставке 14%, на одиннадцатом при 12% и на тринадцатом при 10%.</p>
+
+<div class="key">То есть перелом, ради которого всё затевается, приходится ровно на конец реального горизонта планирования. Пока вы копите десять лет, сложный процент работает примерно наравне с вами. Он начинает делать погоду как раз тогда, когда большинство уже закрывает счёт.</div>
+
+<p>Из этого следует вещь, которую не любят повторять: на горизонте до десяти лет главный рычаг — не доходность, а сумма взноса. Разница между 10% и 14% на десяти годах даёт 1,63 млн ₽. Увеличение взноса с 30 000 до 40 000 ₽ при той же ставке 10% даёт 2,05 млн ₽. Второе зависит только от вас и не требует риска.</p>
+
+<h2>Срок важнее ставки — и это видно уже на реальных сроках</h2>
+
+<div class="tblwrap">
+<table class="mt">
+<thead><tr><th>Вариант</th><th>Итог со ста тысяч</th></tr></thead>
+<tbody>
+<tr><td class="k">14% годовых, 10 лет</td><td>370 722 ₽</td></tr>
+<tr><td class="k">10% годовых, 15 лет</td><td class="win">417 725 ₽</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Пять лишних лет под скромные 10% обгоняют десять лет под 14%. Четыре процентных пункта доходности — это то, за что люди меняют вклад на акции, акции на плечи, а плечи на структурные продукты. Пять лет срока не продаются вообще никак, но стоят дороже.</p>
+
+<h2>Два вычета, которые редко считают</h2>
+
+<h3>Инфляция</h3>
+
+<p>Годовая инфляция в России на 30 ноября 2026 года — 7,26%. При ставке 14% это значит, что реальная доходность, то есть прирост покупательной способности, равна не 14%, а 6,28%: 1,14 делим на 1,0726 и вычитаем единицу.</p>
+
+<p>Дальше арифметика становится неприятной. Номинальная сумма удваивается за 5,3 года. Покупательная способность — за 11,4 года. Больше чем вдвое дольше, и это при ставке, которая превышает инфляцию почти на семь пунктов.</p>
+
+<p>На десятилетнем горизонте это и есть главная поправка. Те 7,77 млн ₽ из первого абзаца в сегодняшней покупательной способности превращаются в 3,86 млн.</p>
+
+<p>Сравнивать их с внесёнными 3,6 млн нельзя: эти рубли вносились десять лет подряд и сами стоили по-разному. Если привести к сегодняшним деньгам и взносы, получится 2,58 млн. Значит, за десять лет покупательная способность отложенного выросла в полтора раза — на 49%. Это честный результат. Он гораздо скромнее, чем «7,77 миллиона», и гораздо осмысленнее.</p>
+
+<p>Именно поэтому в калькуляторе две строки итога: «Итого (номинал)» и «Итого (реальные)». Первая — будущие рубли, вторая — те же деньги в сегодняшней покупательной способности. Смотреть надо на вторую.</p>
+
+<h3>Налог</h3>
+
+<p>Процентный доход по вкладам за год не облагается налогом в пределах миллиона рублей, умноженного на максимальную ключевую ставку, действовавшую на первое число любого месяца этого года (статья 214.2 Налогового кодекса). В 2026 году максимум — 16%: такая ставка действовала и на 1 января, и на 1 февраля. Значит, не облагается 160 000 ₽ процентов.</p>
+
+<p>Вклад на 2 млн ₽ под 14% даёт 280 000 ₽ процентов за год. Из них 120 000 ₽ попадают под налог. С купонов и дивидендов налог берут с первого рубля, без всякого минимума.</p>
+
+<p>Для сложного процента важно не само изъятие, а то, что оно повторяется каждый год и берётся из уже полученного дохода. Налог не отнимает кусок в конце — он всё время понижает ставку, по которой работает формула.</p>
+
+<h2>Как после этого пользоваться калькулятором</h2>
+
+<ol class="notes">
+<li><b>Ставьте реальный срок.</b> Десять лет, пятнадцать, если есть основания. Тридцать поставить приятно, но это не план, а картинка.</li>
+<li><b>Сравнивайте не ставки, а взносы.</b> Прибавьте к пополнению десять тысяч и посмотрите, что будет с итогом. На коротком горизонте это сильнее любой доходности.</li>
+<li><b>Ставку берите скромную.</b> Какая цифра честная по российской истории — тема отдельной статьи, но 12% доходности при 6% инфляции описывают мир, которого у нас не было.</li>
+<li><b>Смотрите на «Итого (реальные)» и «Покупательную силу».</b> Второй показатель прямо говорит, сколько процентов от красивого номинала останется по покупательной способности.</li>
+</ol>
+
+<div class="cta">
+Посчитать свой вариант — срок, пополнение, инфляция, исторические доходности по российскому рынку с 2003 года: <a href="../savings.html">калькулятор накоплений и пассивного дохода</a>.
+</div>
+
+<div class="legend">
+<b>Откуда числа.</b> Ключевая ставка 14% — <a href="https://cbr.ru/hd_base/KeyRate/" target="_blank" rel="noopener">Банк России</a>, значение на 8 декабря 2026 года; там же ставка 16% на 1 января и 1 февраля 2026 года. Годовая инфляция 7,26% на 30 ноября 2026 года — данные Минэкономразвития. Все суммы с пополнениями посчитаны в <a href="../savings.html">калькуляторе investtools.pro</a> и сверены с ним. Расчёты с одной суммой считаются в одну строку: сумма, умноженная на единицу плюс ставка, в степени числа лет.
+</div>
+
+<div class="disclaimer">Материал образовательный и не является индивидуальной инвестиционной рекомендацией. Расчёты показывают, как работает формула, а не что произойдёт с вашими деньгами.</div>
+
+<div class="footer">
+Автор: Екатерина Кутняк &middot; <a href="../index.html">Все калькуляторы</a> &middot; <a href="../articles.html">Статьи</a> &middot; <a href="../novosti.html">Новости</a><br>
+<a href="https://t.me/kutnyak_invest" target="_blank" rel="noopener">Telegram-канал</a> &middot; &copy; 2025&ndash;2026
+</div>
+</div>
+<script src="/nav.js" defer></script>
+</body>
+</html>
