@@ -128,3 +128,83 @@
     build();
   }
 })();
+
+/* ===== Снег: сезонное украшение, 1 декабря — 15 января ===== */
+(function () {
+  try {
+    var now = new Date(), m = now.getMonth(), d = now.getDate();
+    var season = (m === 11) || (m === 0 && d <= 15);
+    if (!season) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try { if (localStorage.getItem('snow') === 'off') return; } catch (e) {}
+
+    function start() {
+      var cv = document.createElement('canvas');
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;' +
+        'pointer-events:none;z-index:9998';
+      document.body.appendChild(cv);
+
+      var ctx = cv.getContext('2d'), flakes = [], w = 0, h = 0, dpr = 1, raf = 0, last = 0;
+      // Сайт светлый, поэтому снежинки не белые, а холодного серо-голубого тона —
+      // иначе они сливаются с фоном #FAFAF8.
+      var SNOW = '#8FA8C0';
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = cv.clientWidth; h = cv.clientHeight;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var want = Math.round(Math.min(90, Math.max(25, w / 14)));
+        while (flakes.length < want) flakes.push(make(true));
+        flakes.length = want;
+      }
+
+      function make(anywhere) {
+        return {
+          x: Math.random() * w,
+          y: anywhere ? Math.random() * h : -10,
+          r: 1.2 + Math.random() * 2.6,        // радиус снежинки
+          vy: 14 + Math.random() * 34,         // падение, пикселей в секунду
+          drift: 10 + Math.random() * 22,      // размах покачивания
+          ph: Math.random() * Math.PI * 2,     // фаза покачивания
+          sp: 0.4 + Math.random() * 0.7        // скорость покачивания
+        };
+      }
+
+      function frame(t) {
+        var dt = last ? Math.min((t - last) / 1000, 0.05) : 0.016;
+        last = t;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = SNOW;
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.vy * dt;
+          f.ph += f.sp * dt;
+          var x = f.x + Math.sin(f.ph) * f.drift;
+          if (f.y - f.r > h) { flakes[i] = make(false); continue; }
+          ctx.globalAlpha = 0.22 + f.r / 12;
+          ctx.beginPath();
+          ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        raf = requestAnimationFrame(frame);
+      }
+
+      function play() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+      function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', function () {
+        document.hidden ? stop() : play();      // в фоновой вкладке не тратим батарею
+      });
+      play();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else { start(); }
+  } catch (e) {}
+})();
