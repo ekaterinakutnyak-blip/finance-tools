@@ -167,7 +167,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ===== Статьи (30) ===== -->
+  <!-- ===== Статьи (32) ===== -->
   <url>
     <loc>https://investtools.pro/articles/cena-obligacii-ne-glavnoe.html</loc>
     <lastmod>2026-07-24</lastmod>
@@ -325,6 +325,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://investtools.pro/articles/slozhnyy-procent-prostymi-slovami.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://investtools.pro/articles/tri-odinakovyh-etf.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -339,6 +345,12 @@
   <url>
     <loc>https://investtools.pro/articles/vklad-16-procentov-podvoh.html</loc>
     <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/articles/vy-uvereny-chto-videli-vsyo.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
