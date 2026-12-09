@@ -86,6 +86,8 @@ text.glab{font:12px var(--sans);font-weight:600;fill:var(--text2)}
 .luck .yr b{font-weight:600}
 .luck .big{font-family:var(--mono);font-size:1.5rem;font-weight:700;line-height:1.25}
 .luck .delta{font-size:0.9rem;margin-top:0.2rem}
+.luck .rank{font-size:0.9rem;color:var(--text2);margin-top:0.35rem}
+.luck .brand{font-size:0.76rem;color:var(--text3);margin-top:0.8rem;padding-top:0.6rem;border-top:1px solid var(--border);letter-spacing:0.02em}
 .luck .tally{font-size:0.82rem;color:var(--text2);margin-top:0.8rem;padding-top:0.7rem;border-top:1px solid var(--border)}
 .luck .note{font-size:0.78rem;color:var(--text3);line-height:1.6;margin-top:0.7rem}
 @media(max-width:600px){.luck .big{font-size:1.25rem}.luck input{width:130px}}
@@ -249,6 +251,8 @@ text.glab{font:12px var(--sans);font-weight:600;fill:var(--text2)}
 <div class="yrs" id="luckYrs"></div>
 <div class="big" id="luckBig"></div>
 <div class="delta" id="luckDelta"></div>
+<div class="rank" id="luckRank"></div>
+<div class="brand">investtools.pro · российские акции, три года, 2003–2025</div>
 </div>
 <div class="tally" id="luckTally">Нажмите кнопку несколько раз.</div>
 <p class="note">Случайный выбор исторического окна не моделирует вероятность будущих исходов: окна перекрываются, а прошлое не повторяется. Это иллюстрация разброса, а не прогноз.</p>
@@ -258,6 +262,7 @@ text.glab{font:12px var(--sans);font-weight:600;fill:var(--text2)}
 var LUCK=[[2003,[39.8,-3.9,66.7],2.239369],[2004,[-3.9,66.7,55.8],2.494957],[2005,[66.7,55.8,0.7],2.615835],[2006,[55.8,0.7,-70.5],0.462510],[2007,[0.7,-70.5,107.8],0.616996],[2008,[-70.5,107.8,15.2],0.705522],[2009,[107.8,15.2,-19.4],1.928611],[2010,[15.2,-19.4,2.1],0.947206],[2011,[-19.4,2.1,-0.2],0.820930],[2012,[2.1,-0.2,-11.8],0.898011],[2013,[-0.2,-11.8,17.2],1.031041],[2014,[-11.8,17.2,26.0],1.301516],[2015,[17.2,26.0,-2.6],1.437573],[2016,[26.0,-2.6,14.2],1.400850],[2017,[-2.6,14.2,34.5],1.495019],[2018,[14.2,34.5,9.4],1.680376],[2019,[34.5,9.4,12.4],1.653472],[2020,[9.4,12.4,-44.0],0.689004],[2021,[12.4,-44.0,43.2],0.901587],[2022,[-44.0,43.2,-7.2],0.744508],[2023,[43.2,-7.2,-3.0],1.288640]];
 var RED='#C0392B', BLUE='#1B6B9A';
 var n=0, bad=0;
+var SORTED=LUCK.map(function(w){return w[2]}).sort(function(a,b){return b-a});
 function fm(v){return Math.round(v).toLocaleString('ru-RU')}
 function val(){var s=document.getElementById('luckSum').value.replace(/[^0-9]/g,'');var v=parseInt(s,10);return (isFinite(v)&&v>0)?v:1000000}
 document.getElementById('luckSum').addEventListener('blur',function(){this.value=fm(val())});
@@ -277,6 +282,12 @@ document.getElementById('luckGo').addEventListener('click',function(){
   document.getElementById('luckBig').innerHTML='<span style="color:'+col+'">'+fm(res)+' ₽</span>';
   var pct=(w[2]-1)*100;
   document.getElementById('luckDelta').innerHTML='<span style="color:'+col+'">'+(d<0?'−':'+')+fm(Math.abs(d))+' ₽ · '+(pct>0?'+':'−')+Math.abs(pct).toFixed(1).replace('.',',')+'%</span> покупательной способности';
+  var rank=SORTED.indexOf(w[2])+1, better=LUCK.filter(function(z){return z[2]<w[2]}).length;
+  var N=LUCK.length, rtxt;
+  if(rank===1) rtxt='Лучший результат из '+N+'.';
+  else if(rank===N) rtxt='Худший результат из '+N+'.';
+  else rtxt=rank+'-й результат из '+N+' · лучше, чем в '+better+' случа'+((better%10===1&&better%100!==11)?'е':'ях')+'.';
+  document.getElementById('luckRank').textContent=rtxt;
   document.getElementById('luckOut').style.display='block';
   document.getElementById('luckTally').textContent='Попыток: '+n+'. Из них ниже исходной суммы: '+bad+'. В самой истории таких окон девять из двадцати одного.';
   /* Метрика: luck_play — каждое нажатие, luck_play5 — пятое за визит. */
