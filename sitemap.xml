@@ -167,7 +167,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ===== Статьи (33) ===== -->
+  <!-- ===== Статьи (34) ===== -->
   <url>
     <loc>https://investtools.pro/articles/cena-obligacii-ne-glavnoe.html</loc>
     <lastmod>2026-07-24</lastmod>
@@ -315,6 +315,12 @@
   <url>
     <loc>https://investtools.pro/articles/pochemu-rynok-padaet-bez-novostej.html</loc>
     <lastmod>2026-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/articles/portfel-dlya-nevezuchego.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
