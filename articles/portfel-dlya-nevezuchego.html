@@ -279,6 +279,8 @@ document.getElementById('luckGo').addEventListener('click',function(){
   document.getElementById('luckDelta').innerHTML='<span style="color:'+col+'">'+(d<0?'−':'+')+fm(Math.abs(d))+' ₽ · '+(pct>0?'+':'−')+Math.abs(pct).toFixed(1).replace('.',',')+'%</span> покупательной способности';
   document.getElementById('luckOut').style.display='block';
   document.getElementById('luckTally').textContent='Попыток: '+n+'. Из них ниже исходной суммы: '+bad+'. В самой истории таких окон девять из двадцати одного.';
+  /* Метрика: luck_play — каждое нажатие, luck_play5 — пятое за визит. */
+  try{ if(typeof ym==='function'){ ym(109013741,'reachGoal','luck_play'); if(n===5) ym(109013741,'reachGoal','luck_play5'); } }catch(e){}
 });
 })();
 </script>
