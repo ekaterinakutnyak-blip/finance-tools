@@ -854,7 +854,7 @@ async function resolveRegs(raw){
     const reg=raw.held[k].reg||k.slice(4);
     let isin='';
     try{
-      const r=await fetch('https://iss.moex.com/iss/securities.json?iss.meta=off&limit=10&q='+
+      const r=await fetch('/api/moex/iss/securities.json?iss.meta=off&limit=10&q='+
                           encodeURIComponent(reg));
       if(r.ok){
         const j=await r.json(), s=j.securities;
@@ -1099,7 +1099,7 @@ async function resolveSecid(isin){
   if(SECID[isin]!==undefined) return SECID[isin];
   let res={secid:'', traded:null, name:''};
   try{
-    const r=await fetch('https://iss.moex.com/iss/securities.json?iss.meta=off&limit=10&q='+encodeURIComponent(isin));
+    const r=await fetch('/api/moex/iss/securities.json?iss.meta=off&limit=10&q='+encodeURIComponent(isin));
     if(r.ok){
       const j=await r.json();
       const rows=toObj(j.securities).filter(x=>/shares|etf|ppif|pif/i.test(String(x.group||'')));
@@ -1113,7 +1113,7 @@ async function resolveSecid(isin){
 }
 
 async function issQuote(code){
-  const url='https://iss.moex.com/iss/engines/stock/markets/shares/securities/'+encodeURIComponent(code)+
+  const url='/api/moex/iss/engines/stock/markets/shares/securities/'+encodeURIComponent(code)+
             '.json?iss.meta=off&iss.only=securities,marketdata';
   const r=await fetch(url);
   if(!r.ok) throw new Error('биржа недоступна');
@@ -1185,7 +1185,7 @@ async function loadFxRates(){
   const map={RUB:1,SUR:1};
   for(const cur of Object.keys(FX_TICKERS)){
     try{
-      const r=await fetch('https://iss.moex.com/iss/engines/futures/markets/forts/boards/RFUD/securities/'+
+      const r=await fetch('/api/moex/iss/engines/futures/markets/forts/boards/RFUD/securities/'+
                           FX_TICKERS[cur]+'.json?iss.meta=off');
       if(!r.ok) continue;
       const j=await r.json();
@@ -1213,7 +1213,7 @@ async function payouts(isin, fromISO, qty){
   const empty={cpn:0, amt:0, items:[]};
   if(!fromISO) return empty;
   try{
-    const r=await fetch('https://iss.moex.com/iss/securities/'+encodeURIComponent(isin)+
+    const r=await fetch('/api/moex/iss/securities/'+encodeURIComponent(isin)+
                         '/bondization.json?iss.meta=off&limit=unlimited');
     if(!r.ok) return empty;
     const j=await r.json();
@@ -1504,7 +1504,7 @@ async function lastTradeDate(code, board, market){
   let res=null;
   try{
     const from=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
-    const r=await fetch('https://iss.moex.com/iss/history/engines/stock/markets/'+market+
+    const r=await fetch('/api/moex/iss/history/engines/stock/markets/'+market+
       '/boards/'+encodeURIComponent(board)+'/securities/'+encodeURIComponent(code)+
       '.json?iss.meta=off&iss.only=history&from='+from);
     if(r.ok){
