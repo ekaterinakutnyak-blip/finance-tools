@@ -1339,9 +1339,26 @@ const RAZBORY=[
 ];
 /* Все подходящие разборы, а не первый попавшийся: у эмитента может быть
    и свой разбор, и сравнение с конкурентом. */
+const RZ_CHAR=/[0-9a-zа-яё]/i;
+/* Ключ должен начинаться с начала слова и не тянуть за собой длинный хвост:
+   «татнефт» находит «Татнефть», «вымпелк» находит «ВымпелКом»,
+   а «магнит» на «Магнитогорск.мет.комб» уже не срабатывает. */
+function rzMatch(name,key){
+  const n=String(name||'').toLowerCase(), k=String(key||'').toLowerCase();
+  if(!k) return false;
+  let i=-1;
+  while((i=n.indexOf(k,i+1))>=0){
+    const before = i>0 ? n.charAt(i-1) : '';
+    if(before && RZ_CHAR.test(before)) continue;           // не начало слова
+    if(!RZ_CHAR.test(k.charAt(k.length-1))) return true;   // ключ кончается знаком или пробелом
+    let j=i+k.length, tail=0;
+    while(j<n.length && RZ_CHAR.test(n.charAt(j))){ tail++; j++; }
+    if(tail<=2) return true;
+  }
+  return false;
+}
 function razborsFor(name){
-  const n=String(name||'').toLowerCase();
-  return RAZBORY.filter(r=>r.k.some(k=>n.indexOf(k)>=0));
+  return RAZBORY.filter(r=>r.k.some(k=>rzMatch(name,k)));
 }
 
 /* Эмитент из названия бумаги: отрезаем на первом слове с цифрой.
