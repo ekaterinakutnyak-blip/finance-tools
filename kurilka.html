@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<script async src="https://mc.yandex.ru/metrika/tag.js?id=109013741"></script><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741', 'ym');
+ym(109013741, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Курилка · investtools.pro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAFAF8;--surface:#FFF;--surface2:#F3F2EE;--text:#1A1A18;--text2:#6B6A65;--text3:#9C9B96;--accent:#2D5A3D;--accent-light:#E8F0EB;--accent2:#1B6B9A;--accent2-light:#E6F1FB;--red:#B44040;--red-bg:#FDF0F0;--border:#E5E4DF;--radius:10px;--radius-lg:14px;--mono:'JetBrains Mono',monospace;--sans:'DM Sans',system-ui,sans-serif}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:760px;margin:0 auto;padding:1.6rem 1.5rem 3rem}
+.back-link{font-size:.8rem;color:var(--text2);text-decoration:none}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin:1rem 0 .3rem}
+.subtitle{font-size:.9rem;color:var(--text2);margin-bottom:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.2rem;margin:1rem 0}
+.card h2{font-size:1rem;font-weight:700;margin:0 0 .6rem}
+.muted{color:var(--text2);font-size:.9rem}
+.small{font-size:.82rem;color:var(--text3);line-height:1.6}
+button{font-family:var(--sans);font-size:.92rem;font-weight:600;border:0;border-radius:9px;padding:.6rem 1.1rem;cursor:pointer;background:var(--accent2);color:#fff}
+button:hover{filter:brightness(1.07)}
+button[disabled]{opacity:.5;cursor:default;filter:none}
+button.ghost{background:var(--surface2);color:var(--text2)}
+input[type=text]{width:100%;padding:.6rem .7rem;font-family:var(--sans);font-size:.95rem;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)}
+.err{color:var(--red);font-size:.86rem;margin-top:.5rem;min-height:1.2em}
+.hide{display:none}
+/* правила */
+details.rules{background:var(--surface2);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0;font-size:.88rem;color:var(--text2)}
+details.rules summary{cursor:pointer;font-weight:600;color:var(--text)}
+details.rules ol{margin:.7rem 0 0 1.1rem}
+details.rules li{margin-bottom:.4rem;line-height:1.55}
+/* лента */
+#feed{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.6rem .9rem;max-height:60vh;overflow-y:auto}
+.msg{padding:.55rem 0;border-top:1px solid var(--border)}
+.msg:first-child{border-top:0}
+.msg .head{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.msg .nick{font-weight:600;font-size:.92rem}
+.msg .nick.author{color:var(--accent)}
+.msg .badge{font-size:.68rem;font-weight:600;background:var(--accent-light);color:var(--accent);border-radius:999px;padding:.1rem .45rem}
+.msg .time{font-size:.74rem;color:var(--text3);font-family:var(--mono)}
+.msg .del{margin-left:auto;background:none;color:var(--text3);font-size:.74rem;font-weight:400;padding:0;border-radius:0}
+.msg .del:hover{color:var(--red);filter:none}
+.msg .body{font-size:.95rem;white-space:pre-wrap;word-wrap:break-word;margin-top:.15rem}
+.msg.mine .body{color:var(--text)}
+.daysep{text-align:center;font-size:.74rem;color:var(--text3);margin:.7rem 0 .3rem}
+.empty{color:var(--text3);font-size:.9rem;text-align:center;padding:1.6rem 0}
+/* ввод */
+#composer{margin-top:.8rem}
+#text{width:100%;min-height:72px;resize:vertical;padding:.7rem .8rem;font-family:var(--sans);font-size:.95rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text)}
+.crow{display:flex;align-items:center;gap:.8rem;margin-top:.5rem}
+.counter{margin-left:auto;font-size:.76rem;color:var(--text3);font-family:var(--mono)}
+.counter.over{color:var(--red)}
+.code{font-family:var(--mono);font-size:1.3rem;font-weight:700;letter-spacing:.06em;background:var(--accent2-light);color:var(--accent2);border-radius:var(--radius);padding:.7rem 1rem;text-align:center;margin:.8rem 0}
+.footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--text3);line-height:1.7}
+.footer a{color:var(--text2)}
+@media(max-width:600px){h1{font-size:1.35rem}#feed{max-height:52vh}}
+</style>
+</head>
+<body>
+<script src="../gate.js"></script>
+<div class="container">
+<a href="../portfeli-idei.html" class="back-link">&larr; Портфели-идеи</a>
+<h1>Курилка</h1>
+<p class="subtitle">Закрытая комната для подписчиков. Общая лента, личных сообщений здесь нет.</p>
+
+<details class="rules">
+<summary>Правила — коротко</summary>
+<ol>
+<li>Здесь обмениваются мнениями, а не раздают указания. «Покупай срочно» — не к нам.</li>
+<li>Всё написанное участниками — их частные мнения, а не инвестиционные рекомендации. Автор сайта за чужие слова не отвечает.</li>
+<li>Нельзя: реклама своих каналов и услуг, спам, оскорбления, травля, мат, обсуждение способов обойти закон.</li>
+<li>Не публикуйте персональные данные — ни свои, ни чужие.</li>
+<li>Имя выбирается один раз и не меняется. За нарушение правил доступ в курилку закрывается; подписка на остальные материалы сайта при этом сохраняется.</li>
+<li>Курилка может быть закрыта в любой момент.</li>
+</ol>
+</details>
+
+<div id="screen"></div>
+
+<div class="footer">
+Автор: Екатерина Кутняк &middot; <a href="../index.html">Все калькуляторы</a> &middot; <a href="../articles.html">Статьи</a> &middot; <a href="../portfeli-idei.html">Портфели-идеи</a>
+</div>
+</div>
+
+<script>
+(function(){
+var API = (location.hostname === 'investtools.pro' || location.hostname === 'www.investtools.pro')
+          ? 'https://investtools.pro' : '';
+var POLL_MS = 5000, MAX_LEN = 1000;
+var token = null, me = null, lastId = 0, timer = null, sending = false;
+
+var screen = document.getElementById('screen');
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function api(path, body){
+  body = body || {};
+  body.token = token || '';
+  return fetch(API + '/api/chat/' + path, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok) throw new Error((j && j.detail) || ('Ошибка ' + r.status));
+      return j;
+    });
+  });
+}
+
+function show(html){ screen.innerHTML = html; }
+
+function note(title, text){
+  show('<div class="card"><h2>' + esc(title) + '</h2><p class="muted">' + text + '</p></div>');
+}
+
+/* ---------- вход ---------- */
+
+function start(){
+  var type = null;
+  try{ token = localStorage.getItem('pro_access_token'); type = localStorage.getItem('pro_access_type'); }catch(e){}
+  if(!token){
+    note('Только для подписчиков',
+      'Курилка открыта тем, у кого есть действующая подписка. ' +
+      '<a href="../oplata.html">Оформить или ввести токен</a>.');
+    return;
+  }
+  if(type === 'password'){
+    note('Нужен токен подписки',
+      'Вы вошли по паролю. Курилка узнаёт человека по токену, поэтому войдите токеном — иначе имя не за кем закрепить.');
+    return;
+  }
+  show('<div class="card"><p class="muted">Загружаю…</p></div>');
+  api('whoami').then(function(r){
+    if(r.enabled === false){ note('Курилка закрыта', 'Сейчас она не работает. Загляните позже.'); return; }
+    if(!r.persona){ askName(r.can_write); return; }
+    me = r.persona; me.can_write = r.can_write;
+    room();
+  }).catch(function(e){
+    note('Не получилось войти', esc(e.message));
+  });
+}
+
+/* ---------- выбор имени ---------- */
+
+function askName(canWrite){
+  if(!canWrite){
+    note('Подписка закончилась',
+      'Читать курилку можно ещё месяц, а выбрать имя — только с действующей подпиской. ' +
+      '<a href="../oplata.html">Продлить</a>.');
+    return;
+  }
+  show(
+   '<div class="card"><h2>Как вас называть</h2>' +
+   '<p class="muted">Имя выбирается один раз и остаётся за вами, даже когда подписка кончится и токен сменится.</p>' +
+   '<div style="margin-top:.9rem"><input type="text" id="nick" maxlength="20" placeholder="Например, Михаил"></div>' +
+   '<div class="err" id="e1"></div>' +
+   '<button id="go">Выбрать имя</button>' +
+   '<p class="small" style="margin-top:.9rem">Выбирая имя, вы соглашаетесь с правилами выше.</p>' +
+   '</div>' +
+   '<div class="card"><h2>Я здесь уже был</h2>' +
+   '<p class="muted">Если имя у вас уже есть, а токен с тех пор сменился — введите код восстановления, который вы сохранили.</p>' +
+   '<div style="margin-top:.9rem"><input type="text" id="code" placeholder="NIK-XXXX-XXXX"></div>' +
+   '<div class="err" id="e2"></div>' +
+   '<button class="ghost" id="rec">Вернуть имя</button></div>');
+
+  var nick = document.getElementById('nick'), e1 = document.getElementById('e1');
+  var go = document.getElementById('go');
+  go.onclick = function(){
+    e1.textContent = ''; go.disabled = true;
+    api('register', {nick: nick.value}).then(function(r){
+      showCode(r.persona, r.recovery_code);
+    }).catch(function(err){ e1.textContent = err.message; go.disabled = false; });
+  };
+  nick.onkeydown = function(ev){ if(ev.key === 'Enter') go.click(); };
+
+  var code = document.getElementById('code'), e2 = document.getElementById('e2');
+  var rec = document.getElementById('rec');
+  rec.onclick = function(){
+    e2.textContent = ''; rec.disabled = true;
+    api('recover', {code: code.value}).then(function(r){
+      me = r.persona; me.can_write = true; room();
+    }).catch(function(err){ e2.textContent = err.message; rec.disabled = false; });
+  };
+  code.onkeydown = function(ev){ if(ev.key === 'Enter') rec.click(); };
+}
+
+function showCode(persona, code){
+  show('<div class="card"><h2>Имя за вами: ' + esc(persona.nick) + '</h2>' +
+   '<p class="muted">Вот код восстановления. Он понадобится, если вы зайдёте с другого устройства или продлите подписку там, где браузер вас не помнит.</p>' +
+   '<div class="code">' + esc(code) + '</div>' +
+   '<p class="small">Сохраните его там, где храните токен. Второй раз мы его не покажем — восстановить можно будет только через автора.</p>' +
+   '<button id="ok" style="margin-top:.9rem">Записал, продолжить</button></div>');
+  document.getElementById('ok').onclick = function(){
+    me = persona; me.can_write = true; room();
+  };
+}
+
+/* ---------- комната ---------- */
+
+function room(){
+  show('<div id="feed"><div class="empty">Загружаю…</div></div>' +
+   '<div id="composer" class="' + (me.can_write ? '' : 'hide') + '">' +
+   '<textarea id="text" maxlength="' + (MAX_LEN + 50) + '" placeholder="Что скажете?"></textarea>' +
+   '<div class="crow"><button id="send">Отправить</button>' +
+   '<span class="small">Enter — отправить, Shift+Enter — новая строка</span>' +
+   '<span class="counter" id="cnt">0</span></div>' +
+   '<div class="err" id="e3"></div></div>' +
+   (me.can_write ? '' :
+     '<div class="card"><p class="muted">Подписка закончилась — читать можно, писать нет. ' +
+     '<a href="../oplata.html">Продлить</a>.</p></div>') +
+   '<p class="small" style="margin-top:.9rem">Вы здесь как <b>' + esc(me.nick) + '</b>' +
+   (me.since ? ', с ' + esc(sinceLabel(me.since)) : '') + '.</p>');
+
+  if(me.can_write){
+    var ta = document.getElementById('text'), cnt = document.getElementById('cnt');
+    var send = document.getElementById('send'), e3 = document.getElementById('e3');
+    function upd(){
+      var n = ta.value.length;
+      cnt.textContent = n;
+      cnt.className = 'counter' + (n > MAX_LEN ? ' over' : '');
+      send.disabled = (n === 0 || n > MAX_LEN || sending);
+    }
+    ta.oninput = upd; upd();
+    ta.onkeydown = function(ev){
+      if(ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); send.click(); }
+    };
+    send.onclick = function(){
+      if(sending) return;
+      var t = ta.value.trim();
+      if(!t) return;
+      sending = true; upd(); e3.textContent = '';
+      api('send', {text: t}).then(function(){
+        ta.value = ''; sending = false; upd(); poll();
+      }).catch(function(err){
+        e3.textContent = err.message; sending = false; upd();
+      });
+    };
+  }
+  lastId = 0;
+  poll();
+}
+
+var MONTHS_R = ['января','февраля','марта','апреля','мая','июня','июля',
+               'августа','сентября','октября','ноября','декабря'];
+function sinceLabel(ymd){
+  var p = String(ymd).split('-');
+  if(p.length !== 3) return ymd;
+  var m = MONTHS_R[parseInt(p[1],10) - 1];
+  if(!m) return ymd;
+  return parseInt(p[2],10) + ' ' + m + ' ' + p[0];
+}
+function dayLabel(iso){
+  var d = new Date(iso + 'Z');
+  if(isNaN(d)) return '';
+  return d.getDate() + ' ' + MONTHS_R[d.getMonth()];
+}
+function timeLabel(iso){
+  var d = new Date(iso + 'Z');
+  if(isNaN(d)) return '';
+  return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+}
+
+var lastDay = '';
+
+function render(list, canDeleteAny){
+  var feed = document.getElementById('feed');
+  if(!feed) return;
+  if(lastId === 0){ feed.innerHTML = ''; lastDay = ''; }
+  var stick = (feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 30);
+  list.forEach(function(m){
+    var day = dayLabel(m.at);
+    if(day && day !== lastDay){
+      var sep = document.createElement('div');
+      sep.className = 'daysep'; sep.textContent = day;
+      feed.appendChild(sep); lastDay = day;
+    }
+    var div = document.createElement('div');
+    div.className = 'msg' + (m.mine ? ' mine' : '');
+    div.setAttribute('data-id', m.id);
+    var del = (m.mine || canDeleteAny)
+      ? '<button class="del" data-del="' + m.id + '">убрать</button>' : '';
+    div.innerHTML = '<div class="head"><span class="nick' + (m.is_author ? ' author' : '') + '">' +
+      esc(m.nick) + '</span>' + (m.is_author ? '<span class="badge">автор</span>' : '') +
+      '<span class="time">' + timeLabel(m.at) + '</span>' + del + '</div>' +
+      '<div class="body">' + esc(m.text) + '</div>';
+    feed.appendChild(div);
+    if(m.id > lastId) lastId = m.id;
+  });
+  if(!feed.children.length){
+    feed.innerHTML = '<div class="empty">Пока тихо. Напишите первым.</div>';
+  }
+  if(stick) feed.scrollTop = feed.scrollHeight;
+}
+
+function poll(){
+  if(timer){ clearTimeout(timer); timer = null; }
+  api('feed', {after: lastId}).then(function(r){
+    if(r.enabled === false){
+      note('Курилка закрыта', 'Сейчас она не работает. Загляните позже.');
+      return;
+    }
+    render(r.messages || [], !!r.can_delete_any);
+    timer = setTimeout(poll, POLL_MS);
+  }).catch(function(){
+    timer = setTimeout(poll, POLL_MS * 3);
+  });
+}
+
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest ? ev.target.closest('[data-del]') : null;
+  if(!b) return;
+  var id = b.getAttribute('data-del');
+  api('delete', {id: parseInt(id, 10)}).then(function(){
+    var el = document.querySelector('.msg[data-id="' + id + '"]');
+    if(el) el.parentNode.removeChild(el);
+  }).catch(function(e){ alert(e.message); });
+});
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){ if(timer){ clearTimeout(timer); timer = null; } }
+  else if(me && !timer){ poll(); }
+});
+
+start();
+})();
+</script>
+</body>
+</html>

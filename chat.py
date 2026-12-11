@@ -324,9 +324,12 @@ def chat_feed(inp: FeedIn):
     """Лента. after=0 — последние сообщения, after=N — всё, что новее N."""
     if _chat_is_off():
         return {"enabled": False, "messages": []}
-    _access(inp.token)
+    user_id, can_write = _access(inp.token)
     con = _conn()
     try:
+        me = _persona_by_user(con, user_id)
+        my_id = me["id"] if me else 0
+        i_am_author = bool(me["is_author"]) if me else False
         if inp.after and inp.after > 0:
             rows = con.execute(
                 "SELECT id, nick_snapshot, text, created_at, persona_id"
@@ -345,12 +348,15 @@ def chat_feed(inp: FeedIn):
                 ",".join("?" * len(authors))
             for r in con.execute(q, tuple(authors)):
                 flags[r["id"]] = bool(r["is_author"])
-        return {"enabled": True, "messages": [{
+        return {"enabled": True, "can_write": can_write,
+                "can_delete_any": i_am_author,
+                "messages": [{
             "id": r["id"],
             "nick": r["nick_snapshot"],
             "text": r["text"],
             "at": r["created_at"],
             "is_author": flags.get(r["persona_id"], False),
+            "mine": r["persona_id"] == my_id,
         } for r in rows]}
     finally:
         con.close()
