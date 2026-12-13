@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti.html</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -167,7 +167,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ===== Статьи (34) ===== -->
+  <!-- ===== Статьи (35) ===== -->
   <url>
     <loc>https://investtools.pro/articles/cena-obligacii-ne-glavnoe.html</loc>
     <lastmod>2026-07-24</lastmod>
@@ -379,7 +379,13 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- ===== Новости, обзоры и разборы (147) ===== -->
+  <!-- ===== Новости, обзоры и разборы (148) ===== -->
+  <url>
+    <loc>https://investtools.pro/novosti/obzor-razmeshcheniy-14-25-dekabrya-2026.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://investtools.pro/novosti/stavka-chetyre-scenariya.html</loc>
     <lastmod>2026-12-07</lastmod>
@@ -772,7 +778,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-karta-rosta.html</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -856,7 +862,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-valyutnye-obligacii.html</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -910,7 +916,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-obligacii-aa.html</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1006,7 +1012,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-dividendy-rf.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1036,7 +1042,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-robototehnika.html</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1048,13 +1054,13 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-biotech-5050.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-sekulyarnyh-trendov.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1276,6 +1282,7 @@
   </url>
   <url>
     <loc>https://investtools.pro/novosti/portfeli-floatery.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
