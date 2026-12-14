@@ -38,6 +38,7 @@
         if (!a) return;
         var href = a.getAttribute('href') || '';
         if (typeof window.ym !== 'function') return;
+        if (!window.__analyticsAllowed) return;
         var goal = null;
         if (href.indexOf('t.me/k_invest_channel_bot') !== -1) goal = 'buy_click';
         else if (href.indexOf('oplata.html') !== -1) goal = 'pay_page';
@@ -50,55 +51,125 @@
   } catch (e) {}
 })();
 
-/* investtools.pro — уведомление об использовании cookie и веб-аналитики.
-   Это уведомление, а не блокирующее согласие: счётчик Яндекс.Метрики встроен
-   в сами страницы и запускается раньше этого файла. Плашка показывается один раз
-   и больше не появляется. Если браузер запрещает localStorage, плашка просто
-   покажется снова в следующий раз — ничего не ломается. */
+/* investtools.pro — согласие на веб-аналитику (Яндекс.Метрика 109013741).
+   Счётчик на страницах нейтрализован на уровне nginx: адрес tag.js подменяется
+   на пустой /ym-off.js. Настоящий счётчик подключает только этот файл и только
+   после того, как посетитель нажал «Разрешить аналитику». Отказ и отсутствие
+   выбора равнозначны: аналитика не работает, сайт и оплата работают как обычно.
+   Выбор запоминается и меняется ссылкой «Настройки аналитики» внизу страницы. */
 (function () {
-  var KEY = 'cookie_notice_seen';
-  try {
-    if (localStorage.getItem(KEY) === '1') return;
-  } catch (e) {}
+  var KEY = 'analytics_consent';
+  var VER = '2026-12-14';
+  var YM = 109013741;
 
-  function build() {
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+  function write(value) {
     try {
-      if (document.getElementById('cookie-notice')) return;
-      var css =
-        '#cookie-notice{position:fixed;left:0;right:0;bottom:0;z-index:10000;display:flex;align-items:center;' +
-        'justify-content:center;gap:14px;flex-wrap:wrap;background:#FFFFFF;border-top:1px solid #E5E4DF;' +
-        'box-shadow:0 -1px 6px rgba(0,0,0,.05);padding:11px 16px;' +
-        'font-family:"DM Sans",system-ui,-apple-system,sans-serif;font-size:0.8rem;color:#6B6A65;line-height:1.45}' +
-        '#cookie-notice a{color:#2D5A3D;text-decoration:underline}' +
-        '#cookie-notice button{font-family:inherit;font-size:0.8rem;font-weight:600;color:#fff;background:#2D5A3D;' +
-        'border:none;border-radius:8px;padding:7px 18px;cursor:pointer;flex:0 0 auto}' +
-        '#cookie-notice button:hover{filter:brightness(1.08)}' +
-        '@media(max-width:560px){#cookie-notice{gap:9px;padding:10px 12px;font-size:0.76rem;text-align:center}}';
-      var st = document.createElement('style');
-      st.textContent = css;
-      document.head.appendChild(st);
+      localStorage.setItem(KEY, JSON.stringify({
+        value: value, version: VER, time: new Date().toISOString()
+      }));
+    } catch (e) {}
+  }
+  function dropYmCookies() {
+    try {
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ym') !== 0) return;
+        var past = '=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/';
+        document.cookie = name + past;
+        document.cookie = name + past + '; domain=' + location.hostname;
+        document.cookie = name + past + '; domain=.' + location.hostname;
+      });
+    } catch (e) {}
+  }
 
+  function startMetrika() {
+    if (window.__ymStarted) return;
+    window.__ymStarted = true;
+    window.__analyticsAllowed = true;
+    if (typeof window.ym !== 'function') {
+      window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = 1 * new Date();
+      window.ym(YM, 'init', {
+        ssr: true, webvisor: true, clickmap: true,
+        ecommerce: 'dataLayer', accurateTrackBounce: true, trackLinks: true
+      });
+    }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + YM;
+    document.head.appendChild(s);
+  }
+
+  function addStyle() {
+    if (document.getElementById('ac-style')) return;
+    var st = document.createElement('style');
+    st.id = 'ac-style';
+    st.textContent =
+      '#analytics-consent{position:fixed;left:0;right:0;bottom:0;z-index:10000;' +
+      'display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;' +
+      'background:#FFFFFF;border-top:1px solid #E5E4DF;box-shadow:0 -1px 6px rgba(0,0,0,.05);' +
+      'padding:12px 16px;font-family:"DM Sans",system-ui,-apple-system,sans-serif;' +
+      'font-size:0.8rem;color:#6B6A65;line-height:1.45}' +
+      '#analytics-consent span{max-width:62ch}' +
+      '#analytics-consent a{color:#2D5A3D;text-decoration:underline}' +
+      '#analytics-consent .ac-btns{display:flex;gap:8px;flex:0 0 auto}' +
+      '#analytics-consent button{font-family:inherit;font-size:0.8rem;font-weight:600;' +
+      'border-radius:8px;padding:8px 18px;cursor:pointer;border:1px solid #2D5A3D}' +
+      '#analytics-consent .ac-yes{color:#fff;background:#2D5A3D}' +
+      '#analytics-consent .ac-no{color:#2D5A3D;background:#fff}' +
+      '#analytics-consent button:hover{filter:brightness(1.06)}' +
+      '@media(max-width:560px){#analytics-consent{gap:10px;padding:11px 12px;' +
+      'font-size:0.76rem;text-align:center}#analytics-consent .ac-btns{width:100%;' +
+      'justify-content:center}}';
+    document.head.appendChild(st);
+  }
+
+  function showBanner() {
+    try {
+      if (document.getElementById('analytics-consent')) return;
+      addStyle();
       var box = document.createElement('div');
-      box.id = 'cookie-notice';
+      box.id = 'analytics-consent';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', 'Согласие на веб-аналитику');
       box.innerHTML =
-        '<span>Сайт использует файлы cookie и сервис статистики Яндекс.Метрика. ' +
-        'Подробнее — в <a href="/personal-data.html">политике обработки данных</a>.</span>' +
-        '<button type="button">Понятно</button>';
-      box.querySelector('button').onclick = function () {
-        try { localStorage.setItem(KEY, '1'); } catch (e) {}
-        box.remove();
+        '<span>С вашего согласия мы используем Яндекс.Метрику для анализа посещаемости сайта. ' +
+        'Сервис обрабатывает файлы cookie, IP-адрес, сведения об устройстве и действиях на сайте. ' +
+        'Подробнее — в <a href="/soglasie-analitika.html">согласии на обработку данных</a> и ' +
+        '<a href="/personal-data.html">политике</a>. Без согласия сайт работает полностью.</span>' +
+        '<span class="ac-btns">' +
+        '<button type="button" class="ac-yes">Разрешить аналитику</button>' +
+        '<button type="button" class="ac-no">Без аналитики</button></span>';
+      box.querySelector('.ac-yes').onclick = function () {
+        write('yes'); box.remove(); startMetrika();
+      };
+      box.querySelector('.ac-no').onclick = function () {
+        var had = window.__ymStarted;
+        write('no'); dropYmCookies(); box.remove();
+        if (had) location.reload();
       };
       document.body.appendChild(box);
     } catch (e) {}
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
+  window.analyticsSettings = showBanner;
+
+  var saved = read();
+  if (saved && saved.value === 'yes' && saved.version === VER) {
+    startMetrika();
+  } else if (saved && saved.value === 'no' && saved.version === VER) {
+    /* отказ: ничего не запускаем */
   } else {
-    build();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', showBanner);
+    } else {
+      showBanner();
+    }
   }
 })();
-
 /* investtools.pro — строка с правовыми документами внизу каждой страницы. */
 (function () {
   function build() {
@@ -118,7 +189,13 @@
       box.innerHTML =
         'ИП Кутняк Екатерина Георгиевна · ИНН 503211905008 · ' +
         '<a href="/oferta.html">Оферта</a> · ' +
-        '<a href="/personal-data.html">Обработка данных</a>';
+        '<a href="/personal-data.html">Обработка данных</a>' +
+        ' · <a href="#" id="ac-open">Настройки аналитики</a>';
+      var open = box.querySelector('#ac-open');
+      if (open) open.onclick = function (ev) {
+        ev.preventDefault();
+        if (typeof window.analyticsSettings === 'function') window.analyticsSettings();
+      };
       document.body.appendChild(box);
     } catch (e) {}
   }
