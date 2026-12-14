@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRO-доступ · investtools.pro</title>
-<meta name="description" content="Подписка PRO на investtools.pro: модельные портфели с живыми трекерами и закрытые калькуляторы. Оплата на сайте или через Telegram-бот.">
+<meta name="description" content="Подписка PRO на investtools.pro: модельные портфели с живыми трекерами и закрытые калькуляторы. Оплата картой на сайте.">
 <link rel="canonical" href="https://investtools.pro/oplata.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://investtools.pro/oplata.html">
 <meta property="og:title" content="PRO-доступ · investtools.pro">
-<meta property="og:description" content="Модельные портфели с живыми трекерами и закрытые калькуляторы. Оплата картой на сайте или через Telegram-бот.">
+<meta property="og:description" content="Модельные портфели с живыми трекерами и закрытые калькуляторы. Оплата картой на сайте.">
 <style>
 :root{--plane:#f9f9f7;--card:#fff;--ink:#0b0b0b;--ink2:#4c4b48;--muted:#8a8883;--grid:#e6e5df;--border:rgba(11,11,11,.10);--c25:#2f6fb0;--c26:#2f8f5b;--warn:#e0a01a;--crit:#d03b3b;--hair:#ecebe6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plane:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#8a8883;--grid:#2c2c2a;--border:rgba(255,255,255,.12);--c25:#3f88cf;--c26:#3aa76a;--warn:#d0a028;--crit:#e35a5a;--hair:#242422}}
@@ -53,7 +53,7 @@ h2{font-size:18px;margin:28px 0 10px}
   <a href="portfeli-idei.html" class="back-link">← Портфели-идеи</a>
   <p class="kicker">Подписка</p>
   <h1>PRO-доступ</h1>
-  <p class="intro">Один доступ ко всем закрытым материалам сайта. Оплатить можно прямо здесь или через Telegram-бот — токен и доступ в обоих случаях одинаковые. Регистрация не нужна. Контактные и платёжные данные для оплаты вводятся на стороне ЮKassa.</p>
+  <p class="intro">Один доступ ко всем закрытым материалам сайта. Оплатить можно прямо здесь. Регистрация не нужна. Контактные и платёжные данные для оплаты вводятся на стороне ЮKassa.</p>
 
   <div class="inc">
     <ul>
@@ -80,7 +80,6 @@ h2{font-size:18px;margin:28px 0 10px}
   </div>
 
   <button class="btn" id="payBtn">Оплатить на сайте</button>
-  <a class="btn tg" href="https://t.me/k_invest_channel_bot" target="_blank" rel="noopener">Оплатить через Telegram</a>
   <p class="err" id="err"></p>
   <p class="agree-line">Оплачивая подписку, вы принимаете условия <a href="oferta.html" target="_blank" rel="noopener">оферты</a>. С порядком обработки данных можно ознакомиться в <a href="personal-data.html" target="_blank" rel="noopener">политике обработки персональных данных</a>.</p>
 
@@ -133,7 +132,7 @@ h2{font-size:18px;margin:28px 0 10px}
       location.href = res.body.confirmation_url;
     })
     .catch(function(e){
-      err.textContent = e.message + '. Попробуйте ещё раз или оплатите через Telegram.';
+      err.textContent = e.message + '. Попробуйте ещё раз.';
       btn.disabled = false;
       btn.textContent = 'Оплатить на сайте';
     });
