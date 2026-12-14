@@ -1,0 +1,9 @@
+
+# ===== Журнал согласий на веб-аналитику =====
+# Подключается отдельно и в своём try: если что-то пойдёт не так,
+# упадёт только журнал, а оплата и выдача токенов продолжат работать.
+try:
+    from consent import router as consent_router
+    app.include_router(consent_router)
+except Exception as _consent_err:
+    logger.exception("Журнал согласий не подключился: %s", _consent_err)
