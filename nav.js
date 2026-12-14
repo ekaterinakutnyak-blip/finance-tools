@@ -72,6 +72,33 @@
       }));
     } catch (e) {}
   }
+  var IDKEY = 'analytics_consent_id';
+  function consentId() {
+    var v = null;
+    try { v = localStorage.getItem(IDKEY); } catch (e) {}
+    if (v && /^[A-Za-z0-9_-]{8,64}$/.test(v)) return v;
+    v = '';
+    try {
+      var a = new Uint8Array(16);
+      window.crypto.getRandomValues(a);
+      for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2);
+    } catch (e) {
+      v = String(Date.now()) + Math.random().toString(36).slice(2, 10);
+    }
+    try { localStorage.setItem(IDKEY, v); } catch (e) {}
+    return v;
+  }
+  function logChoice(value) {
+    try {
+      fetch('/api/consent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: consentId(), version: VER, value: value }),
+        keepalive: true
+      })['catch'](function () {});
+    } catch (e) {}
+  }
+
   function dropYmCookies() {
     try {
       document.cookie.split(';').forEach(function (c) {
@@ -144,11 +171,11 @@
         '<button type="button" class="ac-yes">Разрешить аналитику</button>' +
         '<button type="button" class="ac-no">Без аналитики</button></span>';
       box.querySelector('.ac-yes').onclick = function () {
-        write('yes'); box.remove(); startMetrika();
+        write('yes'); logChoice('yes'); box.remove(); startMetrika();
       };
       box.querySelector('.ac-no').onclick = function () {
         var had = window.__ymStarted;
-        write('no'); dropYmCookies(); box.remove();
+        write('no'); logChoice('no'); dropYmCookies(); box.remove();
         if (had) location.reload();
       };
       document.body.appendChild(box);
