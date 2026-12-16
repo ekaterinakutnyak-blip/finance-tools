@@ -379,7 +379,7 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- ===== Новости, обзоры и разборы (149) ===== -->
+  <!-- ===== Новости, обзоры и разборы (152) ===== -->
   <url>
     <loc>https://investtools.pro/novosti/defoltnye-ceny-obligaciy.html</loc>
     <lastmod>2026-12-15</lastmod>
@@ -417,8 +417,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://investtools.pro/novosti/razbor-europlan-2026.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/novosti/razbor-kamchatka-2026.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/novosti/razbor-zoopt-2026.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://investtools.pro/novosti/razbor-bashkortostan-2026.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
