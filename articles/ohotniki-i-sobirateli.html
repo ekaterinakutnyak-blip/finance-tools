@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109013741','ym');
+ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accurateTrackBounce:true,trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109013741" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Охотники и собиратели — InvestTools</title>
+<meta name="description" content="Что важнее для формирования капитала: доходность или регулярные сбережения? Эксперимент на 14 десятилетних периодах российского рынка 2003–2025 годов.">
+<meta name="keywords" content="сколько откладывать в месяц, доходность или сбережения, доходность российского рынка за 10 лет, портфель 20 на 80, реальная доходность с учётом инфляции, как накопить капитал">
+<link rel="canonical" href="https://investtools.pro/articles/ohotniki-i-sobirateli.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://investtools.pro/articles/ohotniki-i-sobirateli.html">
+<meta property="og:title" content="Охотники и собиратели">
+<meta property="og:description" content="Что важнее для капитала: доходность или регулярные сбережения? 14 десятилетних периодов российского рынка 2003–2025.">
+<meta property="og:site_name" content="investtools.pro · Инструменты и расчёты для инвестора">
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#60717b;--line:#dce4e8;--paper:#fff;--bg:#f4f6f7;--navy:#184d6e;--accent:#226589;--hunter:#c36b42;--gather:#258268;--bond:#557b9b;--capital:#bdcbd5;--soft:#f4f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.7px;color:var(--ink);text-decoration:none}
+.header-inner nav a{font-size:13px;font-weight:600}
+main{max-width:900px;margin:32px auto 60px;padding:48px 56px;background:#fff;border:1px solid var(--line);border-radius:16px}
+h1{font-size:clamp(34px,5vw,53px);letter-spacing:-1.9px;line-height:1.13;margin:0 0 16px;font-weight:780}
+h2{font-size:clamp(24px,3vw,29px);line-height:1.25;letter-spacing:-.6px;margin:40px 0 14px}
+h3{font-size:20px;line-height:1.3;margin:20px 0 10px}
+p{margin:0 0 17px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 25px}
+.lead{font-size:20px;line-height:1.6}
+figure{margin:25px 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+figcaption{font-size:18px;font-weight:750;line-height:1.35;margin-bottom:16px}
+.note{font-size:13px;color:var(--muted);line-height:1.55;margin:11px 0 0}
+.callout{border-left:4px solid var(--gather);padding:15px 20px;margin:24px 0;background:#edf6f1;font-size:19px;line-height:1.5}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:20px 0;scrollbar-color:#b9c9d2 #f5f7f8}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:#edf3f6;font-weight:700;font-size:13px;line-height:1.4}
+tbody th{font-weight:550}th:first-child,td:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:#f8fafb}
+table.historical td,table.historical th{white-space:nowrap}table.historical{min-width:465px}
+table.stats{min-width:490px}
+.tablewrap:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #6bafd0;outline-offset:3px}
+.win{background:#edf6f1;font-weight:700;color:#1d6b55}.total{background:#edf3f6;font-weight:700}
+.persons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.person{padding:18px;border:1px solid var(--line);border-top:4px solid var(--hunter);border-radius:11px;background:#fdfaf8}
+.person.m{border-top-color:var(--gather);background:#f5faf7}
+.person h3{margin:0 0 8px;font-size:20px}.person p{font-size:15px;line-height:1.55;margin:0}
+.person .number{font-size:25px;line-height:1.3;letter-spacing:-.7px;font-weight:780;margin:12px 0 3px;color:var(--hunter)}
+.person.m .number{color:var(--gather)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin:10px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+.petya{background:var(--hunter)}.masha{background:var(--gather)}.bond{background:var(--bond)}.deposit{background:var(--capital)}
+.chart-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;line-height:1.45;margin-bottom:7px}
+.chart-label strong{font-weight:650}.chart-label b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart-label>span{font-size:12px;color:var(--muted)}
+.stack-row,.simple-row,.range-row{margin:17px 0}
+.stack-track,.bar-track{height:22px;display:flex;background:#f1f4f5;border-radius:5px;overflow:hidden}
+.stack-track span,.bar-track span{height:100%;display:block}
+.stack-caption{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11.5px;margin-top:5px;line-height:1.35}
+.range-track{position:relative;background:#edf1f3;border-radius:3px;height:10px;margin:15px 0 12px}
+.range-segment{display:block;position:absolute;top:0;height:100%;border-radius:6px;opacity:.72}
+.range-marker{position:absolute;width:15px;height:15px;top:-2.5px;transform:translateX(-50%);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #bcc7cf}
+.range-values{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.range-values b{color:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:10px 0 0;border-top:1px dashed var(--line)}
+.win-grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:18px}
+.win-grid span{border-radius:3px}
+.linechart{width:100%;height:auto;min-height:260px;display:block;overflow:visible}
+.linechart text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.linechart .point{cursor:pointer}.linechart .point:focus{outline:none;stroke:#172a38;stroke-width:2.5px}
+.period-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:8px 0 0}
+.period-info div{border-top:2px solid var(--hunter);padding:9px 5px 0;font-size:12px;color:var(--muted)}
+.period-info div:nth-child(2){border-color:var(--gather)}.period-info div:nth-child(3){border-color:var(--bond)}
+.period-info b{display:block;font-size:17px;line-height:1.4;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.period-control{display:flex;align-items:center;gap:9px;justify-content:space-between;margin-top:7px;font-size:13px;font-weight:650}
+select{max-width:100%;font:inherit;font-size:14px;background:#fff;border:1px solid #c5d5df;border-radius:8px;padding:9px 12px;color:var(--ink)}
+.highlight{background:#f5faf7;border-color:#cfe4d9}
+.difference{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;margin-top:18px;border-top:1px solid #cfdfd5;font-size:13px;color:var(--muted)}
+.difference b{font-size:24px;color:var(--gather);font-variant-numeric:tabular-nums;white-space:nowrap}
+.experiment{margin:28px 0;padding:24px;border:1px solid #cbdce5;background:#f8fbfc;border-radius:14px}
+.experiment h3{margin:0 0 6px;font-size:25px;letter-spacing:-.5px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin:18px 0}.control.full{grid-column:1/-1}.control.hunter input[type=range]{accent-color:var(--hunter)}.control.hunter .slider-head output{color:var(--hunter)}.action-row{display:flex;flex-wrap:wrap;gap:8px}
+.control label{display:block;font-weight:650;font-size:13px;line-height:1.45;margin-bottom:7px}.control select{width:100%}
+.slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.slider-head output{font-size:19px;font-weight:780;white-space:nowrap;color:var(--gather)}
+input[type=range]{width:100%;accent-color:var(--gather);margin:14px 0 1px;cursor:pointer}
+.slider-range{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.metric.wins{grid-column:1/-1}.metric.hunter b{color:var(--hunter)}
+.metric{padding:13px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.metric b{display:block;color:var(--gather);font-size:clamp(23px,3.2vw,31px);letter-spacing:-.7px;line-height:1.25}
+.metric span{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:5px}
+.annual-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.annual-cell{border:1px solid #d5e0e5;color:var(--ink);border-radius:7px;background:#fff;padding:6px 3px;font:inherit;line-height:1.2;font-size:11px;cursor:pointer;text-align:center;min-height:45px}
+.annual-cell b{display:block;font-size:13px;margin-top:2px;}
+.annual-cell.mwin{background:#e8f4ec;border-color:#bedccb;color:#1d654d}.annual-cell.pwin{background:#f9eee8;border-color:#ecd0bf;color:#9a4f30}
+.annual-cell.tie{background:#eef1f3;color:#4f6576}
+.annual-cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy)}
+.live-detail{border-radius:8px;border:1px solid var(--line);background:#fff;padding:13px;margin:12px 0;font-size:13px;line-height:1.55}
+.live-detail b{font-size:16px;font-variant-numeric:tabular-nums}
+.live-detail .detail-numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.live-detail .detail-numbers span{display:block;color:var(--muted)}.live-detail .detail-numbers b{display:block;color:var(--ink);white-space:nowrap}
+.reset{font:inherit;font-size:13px;color:var(--navy);font-weight:650;background:#fff;border:1px solid #c5d5df;border-radius:7px;padding:8px 12px;cursor:pointer}
+.reset:hover{background:#edf3f6}details{margin:16px 0;border:1px solid var(--line);border-radius:9px;padding:13px 15px;font-size:14px}summary{cursor:pointer;font-weight:650}details p,details ul{margin:12px 0 0}details li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:13px;line-height:1.6;color:var(--muted)}
+footer p{margin:0 0 12px}
+@media(max-width:700px){body{font-size:16px;line-height:1.68}header{padding:13px 16px}main{margin:0 auto;padding:29px 19px 42px;border:0;border-radius:0}figure,.experiment{padding:15px; margin:22px 0}h1{letter-spacing:-1.25px}.lead{font-size:18px}.persons{gap:8px}.person{padding:13px}.person .number{font-size:21px}.person p{font-size:13px}.person h3{font-size:18px}h2{margin-top:34px}.chart-label{font-size:13px}.chart-label b{font-size:14px}.range-values{font-size:10px}.controls{grid-template-columns:1fr;gap:12px}.period-info b{font-size:14px}.metric b{font-size:20px}.metric.wins b{font-size:26px}.annual-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.annual-cell{font-size:10px}.annual-cell b{font-size:11px}.linechart{min-height:230px}.callout{font-size:17px;padding:13px 15px}.stack-caption{font-size:10px}}
+@media(max-width:355px){main{padding-left:12px;padding-right:12px}figure,.experiment{padding:12px}.period-info b{font-size:12px}.metric b{font-size:18px}.annual-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chart-label b{font-size:12px}.person .number{font-size:18px}}
+@media print{body{background:#fff;font-size:11pt}main{max-width:none;margin:0;padding:0;border:0}header,.experiment{display:none}figure,.tablewrap{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><a class="brand" href="https://investtools.pro/">InvestTools</a><nav aria-label="Навигация"><a href="https://investtools.pro/savings.html">Калькулятор накоплений</a></nav></div></header>
+<main><article>
+<h1>Охотники и собиратели</h1>
+<p class="meta">Екатерина Кутняк · Исследование на исторических данных 2003–2025</p>
+<p class="lead">Если спросить инвестора, чего он хочет достичь через десять лет, вряд ли он ответит, что хочет получать 12% годовых. Скорее всего, он назовёт сумму — пять, десять, двадцать миллионов рублей. Или скажет, что хочет обеспечить себе пенсию, купить квартиру, оплатить образование детей.</p>
+<p>Но как только человек приходит на фондовый рынок, происходит любопытная подмена. Он перестаёт думать о размере будущего капитала и начинает думать о доходности.</p>
+<p>Хотя доходность сама по себе — всего лишь цифра. На неё нельзя купить квартиру, нельзя оплатить обучение, нельзя жить на пенсии.</p>
+<p>Для всего этого нужны деньги.</p>
+<p>Мне захотелось провести небольшой эксперимент, для которого я придумала двух персонажей. Назовём их охотником и собирателем.</p>
+<h2>Петя и Маша</h2>
+<p>У Пети и Маши по 500 тысяч рублей. Оба пришли на фондовый рынок, оба собираются инвестировать следующие десять лет. Но представления о том, зачем им нужен фондовый рынок, у них совершенно разные.</p>
+<p>Петя — охотник. Он пришёл на рынок зарабатывать деньги. Он изучает компании, ищет недооценённые акции, следит за экономикой, пытается предсказать движение процентных ставок. Его цель — высокая доходность портфеля.</p>
+<p>Маша — собиратель. Она зарабатывает деньги на работе. На фондовый рынок она пришла, чтобы постепенно превращать часть заработанного в капитал, сохранять его покупательную способность и, по возможности, приумножать.</p>
+<p>Петя рассчитывает получать 15% годовых. Маша вполне довольна десятью. Но каждый год она откладывает ещё 50 тысяч рублей — чуть больше четырёх тысяч рублей в месяц.</p>
+<div class="persons"><section class="person"><h3>Петя · охотник</h3><div class="number">15% годовых</div><p>500 000 ₽ на старте<br>Без пополнений</p></section><section class="person m"><h3>Маша · собиратель</h3><div class="number">10% годовых</div><p>500 000 ₽ на старте<br>+50 000 ₽ ежегодно</p></section></div>
+<p>Посмотрим, с чем они придут к концу десятилетия.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Гипотетический пример"><table><thead><tr><th scope="col">Показатель</th><th scope="col">Петя</th><th scope="col">Маша</th></tr></thead><tbody>
+<tr><th scope="row">Начальный капитал</th><td>500 000 ₽</td><td>500 000 ₽</td></tr>
+<tr><th scope="row">Годовая доходность</th><td>15%</td><td>10%</td></tr>
+<tr><th scope="row">Ежегодное пополнение</th><td>0 ₽</td><td>50 000 ₽</td></tr>
+<tr><th scope="row">Всего внесено</th><td>500 000 ₽</td><td>1 000 000 ₽</td></tr>
+<tr><th scope="row">Инвестиционный доход</th><td>1 522 779 ₽</td><td>1 093 742 ₽</td></tr>
+<tr class="total"><th scope="row">Итоговый капитал</th><td>2 022 779 ₽</td><td>2 093 742 ₽</td></tr>
+</tbody></table></div>
+<figure><figcaption>Из чего сложился капитал через десять лет</figcaption><div class="legend"><span><i class="swatch deposit"></i>Собственные деньги</span><span><i class="swatch petya"></i>Доход Пети</span><span><i class="swatch masha"></i>Доход Маши</span></div><div class="stack-row"><div class="chart-label"><strong>Петя · 15%</strong><b>2 022 779 ₽</b></div><div class="stack-track" role="img" aria-label="Петя · 15%: внесено 500 000 ₽; доход 1 522 779 ₽"><span class="deposit" style="width:23.881%"></span><span class="earned petya" style="width:72.730%"></span></div><div class="stack-caption"><span>500 000 ₽ внесено</span><span>1 522 779 ₽ доход</span></div></div><div class="stack-row"><div class="chart-label"><strong>Маша · 10%</strong><b>2 093 742 ₽</b></div><div class="stack-track" role="img" aria-label="Маша · 10%: внесено 1 000 000 ₽; доход 1 093 742 ₽"><span class="deposit" style="width:47.761%"></span><span class="earned masha" style="width:52.239%"></span></div><div class="stack-caption"><span>1 000 000 ₽ внесено</span><span>1 093 742 ₽ доход</span></div></div><p class="note">Гипотетические постоянные годовые доходности. Пополнения в конце года. Общая шкала начинается с нуля.</p></figure>
+<p><strong>Петя заработал на фондовом рынке больше Маши. Но денег у Маши оказалось больше.</strong></p>
+<p>Если бы Маша получала 12% годовых, её капитал составил бы уже 2 430 361 рубль.</p>
+<p>Пока ничего удивительного. Обычная математика сложного процента. Но в этом примере мы подарили Пете весьма солидную доходность — 15% годовых на протяжении десяти лет.</p>
+<p>А насколько реально её получить?</p>
+<h2>Что говорит история</h2>
+<p>Я взяла данные о доходности российского рынка акций и корпоративных облигаций с 2003 по 2025 год и рассмотрела все доступные десятилетние периоды: 2003–2012, 2004–2013 и так далее, вплоть до 2016–2025.</p>
+<p>Всего получилось 14 наблюдений.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Статистика среднегодовой доходности"><table class="stats"><thead><tr><th scope="col">Среднегодовая доходность за 10 лет</th><th scope="col">100% акций</th><th scope="col">20% акций, 80% облигаций</th><th scope="col">100% облигаций</th></tr></thead><tbody><tr><th scope="row">Минимальная</th><td>4,88%</td><td>9,68%</td><td>8,10%</td></tr><tr><th scope="row">Медианная</th><td>12,96%</td><td>10,72%</td><td>9,63%</td></tr><tr><th scope="row">Максимальная</th><td>19,10%</td><td>13,80%</td><td>10,96%</td></tr><tr><th scope="row">Не менее 10% годовых</th><td>11 из 14</td><td>12 из 14</td><td>3 из 14</td></tr><tr><th scope="row">Не менее 12% годовых</th><td>9 из 14</td><td>2 из 14</td><td>0 из 14</td></tr><tr><th scope="row">Не менее 15% годовых</th><td>3 из 14</td><td>0 из 14</td><td>0 из 14</td></tr></tbody></table></div>
+<p>Доходность в 15% годовых действительно была достижима на российском рынке акций. Но только в трёх из четырнадцати десятилетних периодов.</p>
+<figure><figcaption>Когда акции принесли 15% годовых или больше</figcaption><div id="returnWindows" class="win-grid" role="img" aria-label="15% и выше в 3 из 14 периодов"><span class="petya" title="2003–2012 · 18,00%"></span><span class="deposit" title="2004–2013 · 13,51%"></span><span class="deposit" title="2005–2014 · 12,51%"></span><span class="deposit" title="2006–2015 · 8,81%"></span><span class="deposit" title="2007–2016 · 6,17%"></span><span class="deposit" title="2008–2017 · 4,88%"></span><span class="petya" title="2009–2018 · 19,10%"></span><span class="deposit" title="2010–2019 · 13,41%"></span><span class="deposit" title="2011–2020 · 12,42%"></span><span class="petya" title="2012–2021 · 16,47%"></span><span class="deposit" title="2013–2022 · 10,22%"></span><span class="deposit" title="2014–2023 · 14,37%"></span><span class="deposit" title="2015–2024 · 14,76%"></span><span class="deposit" title="2016–2025 · 11,91%"></span></div><div class="legend"><span><i class="swatch petya"></i>15% и выше</span><span><i class="swatch deposit"></i>Ниже 15%</span></div><p class="note">Каждая ячейка — одно десятилетнее окно, по порядку от 2003–2012 до 2016–2025. Условие выполнено в 2003–2012, 2009–2018 и 2012–2021.</p></figure>
+<p>А вот портфель из 20% акций и 80% облигаций приносил не менее 10% годовых в двенадцати периодах из четырнадцати. В оставшихся двух результат был немного ниже 10%. Причём разброс результатов был существенно меньше.</p>
+<p>Петя может рассчитывать на высокую доходность. Но рассчитывать и получить — не одно и то же.</p>
+<h2>Отправим Петю и Машу на реальный рынок</h2>
+<p>Теперь уберём из нашего примера заданную доходность и посмотрим, что произошло бы с нашими инвесторами в реальной рыночной истории.</p>
+<p>Петя инвестирует в акции. Маша формирует портфель из 20% акций и 80% облигаций. Для полноты картины я также посчитала вариант, при котором Маша вообще не покупает акции.</p>
+<p>Начальный капитал и размер пополнений оставим прежними.</p>
+<figure id="historyFigure"><figcaption>Итоговый капитал во всех 14 десятилетних окнах, млн ₽</figcaption><div class="legend"><span><i class="swatch petya"></i>Петя · акции</span><span><i class="swatch masha"></i>Маша · 20/80</span><span><i class="swatch bond"></i>Маша · облигации</span></div><svg id="historyChart" class="linechart" role="img" aria-label="График итоговых капиталов в 14 десятилетних периодах"></svg><div class="period-control"><label for="periodSelect">Посмотреть период</label><select id="periodSelect"></select></div><div class="period-info" id="periodInfo" aria-live="polite"></div><p class="note">Каждая точка — итог отдельного десятилетия, а не стоимость портфеля в течение одного периода.</p><noscript><p class="note">Все значения доступны в таблице ниже.</p></noscript></figure>
+<p>Итоговый капитал через десять лет, млн рублей:</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Исторические результаты по всем периодам"><table class="historical"><thead><tr><th scope="col">Период</th><th scope="col">Петя</th><th scope="col">Маша 20/80</th><th scope="col">Маша, 100% облигаций</th></tr></thead><tbody><tr><th scope="row">2003–2012</th><td class="">2,617</td><td class="win">2,666</td><td class="">2,160</td></tr><tr><th scope="row">2004–2013</th><td class="">1,776</td><td class="win">2,340</td><td class="">2,002</td></tr><tr><th scope="row">2005–2014</th><td class="">1,626</td><td class="win">2,084</td><td class="">1,801</td></tr><tr><th scope="row">2006–2015</th><td class="">1,163</td><td class="win">2,093</td><td class="">1,924</td></tr><tr><th scope="row">2007–2016</th><td class="">0,910</td><td class="win">2,108</td><td class="">2,000</td></tr><tr><th scope="row">2008–2017</th><td class="">0,806</td><td class="win">2,130</td><td class="">2,080</td></tr><tr><th scope="row">2009–2018</th><td class="win">2,873</td><td class="">2,488</td><td class="">2,181</td></tr><tr><th scope="row">2010–2019</th><td class="">1,760</td><td class="win">2,232</td><td class="">2,068</td></tr><tr><th scope="row">2011–2020</th><td class="">1,612</td><td class="win">2,216</td><td class="">2,070</td></tr><tr><th scope="row">2012–2021</th><td class="win">2,297</td><td class="">2,272</td><td class="">2,012</td></tr><tr><th scope="row">2013–2022</th><td class="">1,323</td><td class="win">2,117</td><td class="">2,059</td></tr><tr><th scope="row">2014–2023</th><td class="">1,915</td><td class="win">2,239</td><td class="">2,001</td></tr><tr><th scope="row">2015–2024</th><td class="">1,981</td><td class="win">2,245</td><td class="">2,022</td></tr><tr><th scope="row">2016–2025</th><td class="">1,541</td><td class="win">2,346</td><td class="">2,243</td></tr><tr class="total"><th scope="row">Медиана</th><td>1,693</td><td>2,236</td><td>2,041</td></tr></tbody></table></div>
+<p>Маша с консервативным смешанным портфелем накопила больше Пети в 12 случаях из 14. Маша, инвестировавшая исключительно в облигации, — в 11 случаях из 14.</p>
+<figure><figcaption>В каких периодах Маша накопила больше</figcaption><div class="legend"><span><i class="swatch masha"></i>Маша</span><span><i class="swatch petya"></i>Петя</span></div><div class="simple-row"><div class="chart-label"><strong>Маша · 20/80</strong><b>12 из 14 · 85,7%</b></div><div class="win-grid" role="img" aria-label="Победы Маши в 12 из 14 периодов"><span class="masha" title="2003–2012"></span><span class="masha" title="2004–2013"></span><span class="masha" title="2005–2014"></span><span class="masha" title="2006–2015"></span><span class="masha" title="2007–2016"></span><span class="masha" title="2008–2017"></span><span class="petya" title="2009–2018"></span><span class="masha" title="2010–2019"></span><span class="masha" title="2011–2020"></span><span class="petya" title="2012–2021"></span><span class="masha" title="2013–2022"></span><span class="masha" title="2014–2023"></span><span class="masha" title="2015–2024"></span><span class="masha" title="2016–2025"></span></div></div><div class="simple-row"><div class="chart-label"><strong>Маша · облигации</strong><b>11 из 14 · 78,6%</b></div><div class="win-grid" role="img" aria-label="Победы Маши в 11 из 14 периодов"><span class="petya" title="2003–2012"></span><span class="masha" title="2004–2013"></span><span class="masha" title="2005–2014"></span><span class="masha" title="2006–2015"></span><span class="masha" title="2007–2016"></span><span class="masha" title="2008–2017"></span><span class="petya" title="2009–2018"></span><span class="masha" title="2010–2019"></span><span class="masha" title="2011–2020"></span><span class="petya" title="2012–2021"></span><span class="masha" title="2013–2022"></span><span class="masha" title="2014–2023"></span><span class="masha" title="2015–2024"></span><span class="masha" title="2016–2025"></span></div></div><p class="note">Ячейки расположены в хронологическом порядке. Каждая соответствует одному десятилетнему периоду.</p></figure>
+<figure><figcaption>Медианный итоговый капитал</figcaption><div class="simple-row"><div class="chart-label"><strong>Петя · акции</strong><b>1 692 580 ₽</b></div><div class="bar-track"><span class="petya" style="width:75.706%"></span></div></div><div class="simple-row"><div class="chart-label"><strong>Маша · 20/80</strong><b>2 235 726 ₽</b></div><div class="bar-track"><span class="masha" style="width:100.000%"></span></div></div><div class="simple-row"><div class="chart-label"><strong>Маша · облигации</strong><b>2 040 653 ₽</b></div><div class="bar-track"><span class="bond" style="width:91.275%"></span></div></div><p class="note">Медиана по 14 историческим периодам. Общая шкала начинается с нуля.</p></figure>
+<p>Но есть ещё один результат, который мне особенно понравился.</p>
+<p>Вернёмся к нашему гипотетическому Пете, который стабильно зарабатывает 15% годовых. Через десять лет у него 2 022 779 рублей.</p>
+<p>Худший результат Маши с портфелем 20/80 за все рассмотренные десятилетние периоды — 2 083 846 рублей.</p>
+<figure class="highlight"><figcaption>Реальная Маша против идеального Пети</figcaption><div class="simple-row"><div class="chart-label"><strong>Петя · по 15% каждый год</strong><b>2 022 779 ₽</b></div><div class="bar-track"><span class="petya" style="width:97.069%"></span></div></div><div class="simple-row"><div class="chart-label"><strong>Маша · худшее историческое десятилетие 20/80</strong><b>2 083 846 ₽</b></div><div class="bar-track"><span class="masha" style="width:100.000%"></span></div></div><div class="difference"><span>Даже в худшем историческом окне Маша впереди</span><b>+61 068 ₽</b></div><p class="note">15% для Пети — гипотеза, не историческая гарантированная доходность. Результат Маши — модель по реальной последовательности годовых доходностей.</p></figure>
+<div class="callout"><strong>Даже в самом неудачном для себя историческом десятилетии Маша накопила больше нашего гипотетического Пети, которому мы подарили 15% годовых.</strong></div>
+<h2>Чем на самом деле рискует охотник</h2>
+<p>Обратите внимание не только на размер накопленного капитала, но и на разброс результатов.</p>
+<figure><figcaption>От худшего до лучшего десятилетия</figcaption><div class="legend"><span><i class="swatch" style="background:#b6c8c0"></i>Диапазон результатов</span><span><i class="swatch" style="border-radius:50%;background:#536a78"></i>Медиана</span></div><div class="range-row"><div class="chart-label"><strong>Петя · акции</strong><span>размах 2,07 млн ₽</span></div><div class="range-track"><span class="range-segment petya" style="left:26.852%;width:68.898%"></span><span class="range-marker petya" style="left:56.419%"></span></div><div class="range-values"><span>Мин. 0,806</span><b>Мед. 1,693</b><span>Макс. 2,873</span></div></div><div class="range-row"><div class="chart-label"><strong>Маша · 20/80</strong><span>размах 0,58 млн ₽</span></div><div class="range-track"><span class="range-segment masha" style="left:69.462%;width:19.416%"></span><span class="range-marker masha" style="left:74.524%"></span></div><div class="range-values"><span>Мин. 2,084</span><b>Мед. 2,236</b><span>Макс. 2,666</span></div></div><div class="range-row"><div class="chart-label"><strong>Маша · облигации</strong><span>размах 0,44 млн ₽</span></div><div class="range-track"><span class="range-segment bond" style="left:60.048%;width:14.720%"></span><span class="range-marker bond" style="left:68.022%"></span></div><div class="range-values"><span>Мин. 1,801</span><b>Мед. 2,041</b><span>Макс. 2,243</span></div></div><div class="axis"><span>0</span><span>1 млн</span><span>2 млн</span><span>3 млн ₽</span></div><p class="note">Все значения — в миллионах номинальных рублей, без поправки на инфляцию.</p></figure>
+<p>Машин лучший результат уступает лучшему результату Пети. Зато её финансовое будущее в гораздо меньшей степени зависело от того, в каком именно году она пришла на фондовый рынок.</p>
+<p>И это, пожалуй, не менее существенно, чем размер самого капитала.</p>
+<p>Когда мы планируем свою жизнь, нам важно не только то, сколько денег мы потенциально можем накопить, но и то, насколько сильно реальность может разойтись с нашими планами.</p>
+<h2>А что с покупательной способностью?</h2>
+<p>До сих пор мы говорили о номинальном капитале. Но если цель — будущая квартира, образование или пенсия, одних номинальных рублей недостаточно. Пересчитаем итог каждого десятилетия в цены его первого года с учётом фактической инфляции.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Медианный номинальный и реальный капитал"><table><thead><tr><th scope="col">Медиана за 14 окон</th><th scope="col">Номинально</th><th scope="col">В ценах начала периода</th></tr></thead><tbody><tr><th scope="row">Петя</th><td>1 692 580 ₽</td><td>855 526 ₽</td></tr><tr><th scope="row">Маша 20/80</th><td>2 235 726 ₽</td><td>1 097 285 ₽</td></tr></tbody></table></div><p class="note" style="margin:8px 0 17px">Каждое окно пересчитано в цены своего первого года, поэтому правая колонка — медиана покупательной способности, а не сумма в деньгах одного года.</p>
+<p>В худшем для Маши по покупательной способности десятилетии, 2006–2015, её 2 092 904 номинальных рубля — это всего 845 992 рубля в ценах начала 2006 года.</p>
+<p>Может показаться, что она потеряла часть внесённого миллиона. Но такой вывод был бы ошибкой: она вносила эти деньги в разные годы, и у них была разная покупательная способность. Если пересчитать каждый взнос в цены начала периода, Маша внесла эквивалент 811 157 рублей. Её реальный итог всё-таки выше — на 34 835 рублей.</p>
+<p>Такой пересчёт показывает, что в рассмотренных 14 периодах портфель Маши 20/80 ни разу не завершил десятилетие ниже покупательной способности всех внесённых средств. У Пети итог оказался ниже покупательной способности начальных 500 тысяч рублей в трёх периодах.</p>
+<p>Однако и сбережения, и консервативный портфель не гарантируют сохранения покупательной способности в будущем. Мы можем влиять на сумму взносов, но не управляем инфляцией и доходностью активов.</p>
+<h2>Почему Петя не пополняет портфель</h2>
+<p>Наверняка у кого-то возникнет вопрос: а почему бы Пете тоже не откладывать по 50 тысяч рублей в год?</p>
+<p>Разумеется, он может это делать. И при одинаковых пополнениях — по 50 тысяч рублей в год — его портфель акций показал бы более высокий итоговый результат, чем портфель Маши 20/80, в девяти из четырнадцати периодов.</p>
+<figure><figcaption>А если оба откладывают по 50 000 ₽ в год?</figcaption><div class="legend"><span><i class="swatch petya"></i>Петя · акции</span><span><i class="swatch masha"></i>Маша · 20/80</span></div><div class="chart-label"><strong>Петя — 9 побед</strong><b>Маша — 5 побед</b></div><div class="win-grid" role="img" aria-label="При равных взносах Петя впереди в 9 из 14 периодов, Маша — в 5"><span class="petya" title="2003–2012"></span><span class="petya" title="2004–2013"></span><span class="petya" title="2005–2014"></span><span class="masha" title="2006–2015"></span><span class="masha" title="2007–2016"></span><span class="masha" title="2008–2017"></span><span class="petya" title="2009–2018"></span><span class="petya" title="2010–2019"></span><span class="petya" title="2011–2020"></span><span class="petya" title="2012–2021"></span><span class="masha" title="2013–2022"></span><span class="petya" title="2014–2023"></span><span class="petya" title="2015–2024"></span><span class="masha" title="2016–2025"></span></div><p class="note">Одинаковый начальный капитал и ежегодные взносы. Каждая ячейка соответствует одному из 14 десятилетий.</p></figure>
+<p>Не верьте мне на слово: в <a href="#experimentTitle">калькуляторе ниже</a> нажмите «Уравнять взносы» и посмотрите, как изменятся результаты. Можно выбрать и любые другие суммы пополнений.</p>
+<p>Но я не пытаюсь доказать, что облигации лучше акций. Я даже не сравниваю инвестиционные стратегии в привычном смысле.</p>
+<p>Я сравниваю два разных подхода к формированию капитала. Охотник и собиратель — условные роли, а не характеристика людей, которые их выбрали.</p>
+<p>Пока Петя ищет способы увеличить доходность своего портфеля, Маша ищет способы увеличить собственные сбережения. Причём ничто не мешает одному человеку сочетать оба подхода.</p>
+<p>Вопрос в том, чему он уделяет больше внимания и на что преимущественно рассчитывает.</p>
+<section class="experiment" aria-labelledby="experimentTitle">
+<h3 id="experimentTitle">Сколько нужно откладывать?</h3>
+<p class="note">Оба начинают с 500 000 ₽. Петя инвестирует в акции, Маша — в портфель с преобладанием облигаций. Меняйте их ежегодные сбережения независимо: все 14 исторических периодов будут пересчитаны.</p>
+<div class="controls">
+<div class="control hunter"><div class="slider-head"><label for="petyaSaving">Петя · пополнение в год</label><output id="petyaSavingLabel" for="petyaSaving">0 ₽</output></div><input id="petyaSaving" type="range" min="0" max="150000" step="1000" value="0"><div class="slider-range"><span>0 ₽</span><span>150 000 ₽</span></div></div>
+<div class="control"><div class="slider-head"><label for="saving">Маша · пополнение в год</label><output id="savingLabel" for="saving">50 000 ₽</output></div><input id="saving" type="range" min="0" max="150000" step="1000" value="50000"><div class="slider-range"><span>0 ₽</span><span>150 000 ₽</span></div></div>
+<div class="control full"><label for="allocation">Портфель Маши</label><select id="allocation"><option value="mix" selected>20% акций / 80% облигаций</option><option value="bonds">100% облигаций</option></select></div><div class="control full"><label for="priceMode">В каких деньгах показать результат</label><select id="priceMode"><option value="nominal" selected>Номинальные рубли</option><option value="real">В ценах начала каждого периода</option></select></div></div>
+<div class="action-row"><button class="reset" id="equal" type="button">Уравнять взносы</button><button class="reset" id="reset" type="button">Вернуть исходный пример</button></div>
+<div class="metrics" aria-live="polite"><div class="metric wins"><b id="winCount">12 из 14</b><span id="winCaption">периодов Маша накопила больше Пети</span></div><div class="metric hunter"><b id="pMedian">1 692 580 ₽</b><span>медианный капитал Пети</span></div><div class="metric"><b id="mMedian">2 235 726 ₽</b><span>медианный капитал Маши</span></div></div>
+<div class="legend"><span><i class="swatch masha"></i>Маша впереди</span><span><i class="swatch petya"></i>Петя впереди</span></div>
+<div id="winWindows" class="annual-grid" aria-label="Результаты по периодам"></div>
+<div id="selectedDetail" class="live-detail" aria-live="polite"></div>
+<p class="note">Выберите ячейку, чтобы увидеть суммы за конкретный период. Пополнения моделируются в конце каждого года, фиксированной номинальной суммой. Налоги и комиссии не учтены. В режиме «В ценах начала каждого периода» годовые взносы также дефлируются по дате их внесения.</p>
+<noscript><p class="note">Для работы интерактивного расчёта необходимо включить JavaScript.</p></noscript>
+</section>
+<h2>Что находится в нашей власти</h2>
+<p>Мне постоянно приходится разговаривать с людьми, которые тратят огромное количество времени на попытки увеличить доходность своего портфеля на один-два процентных пункта.</p>
+<p>При этом они гораздо реже задаются вопросом, как увеличить сумму, которую могут ежегодно откладывать.</p>
+<p>Возможно, потому, что найти облигацию с доходностью на два процентных пункта выше психологически гораздо приятнее, чем заработать дополнительные деньги или отказаться от каких-то расходов.</p>
+<p>Но у доходности есть неприятная особенность: мы не можем назначить её своим решением.</p>
+<p>Мы можем выбирать активы, анализировать компании, управлять рисками. Однако рынок всё равно принесёт нам ту доходность, которую принесёт.</p>
+<p>Размер собственных сбережений, напротив, хотя бы в определённой степени находится под нашим контролем.</p>
+<p>Я не предлагаю отказаться от поиска доходности. Я предлагаю не путать её с целью, ради которой мы инвестируем.</p>
+<p>В конце концов, когда через десять лет вам понадобятся накопленные деньги, вам вряд ли будет особенно важно, с какой среднегодовой доходностью вы к этой сумме пришли.</p>
+<p><strong>Важно будет то, хватит ли вам этих денег на то, ради чего вы их копили.</strong></p>
+<details><summary>Методика и исходные данные</summary><ul>
+<li>Использованы опубликованные годовые доходности УК «Доходъ», 2003–2025, округлённые источником до 0,1 п.п. Источник: <a href="https://www.dohod.ru/blog/dohodnosti-portfelei-2003-2025">Доходности портфелей из российских акций и облигаций, 2003–2025</a>.</li>
+<li>Акции: Refinitiv Russia Total Market полной доходности (2003), индекс МосБиржи полной доходности (с 2004). Облигации: IFX-Cbonds (2003–2019), Cbonds CBI RU Middle Market Investable (с 2020). Смешанный портфель 20/80 — соответствующая колонка таблицы источника; предполагается ежегодная ребалансировка.</li>
+<li>Начало каждого окна — начало календарного года, конец — после последнего пополнения десятого года. Расчёт: капитал на конец года = капитал на начало года × (1 + номинальная доходность года) + пополнение. Для CAGR используется геометрическое среднее рыночных доходностей, без взносов.</li>
+<li>Все портфели предполагают реинвестирование дивидендов и купонов. Налоги и комиссии не учтены. Номинальный рост не означает сохранения покупательной способности. В реальном расчёте каждый итоговый капитал делится на произведение (1 + инфляция года) за всё окно. Реальная сумма взносов: стартовый капитал плюс очередные пополнения, каждое из которых делится на накопленную инфляцию к моменту внесения. Медианы реальных сумм вычислены по результатам, выраженным в ценах начала каждого отдельного окна.</li>
+<li>14 окон перекрываются, то есть результаты не независимы. Историческая частота не является прогнозной вероятностью; прошлые результаты не гарантируют будущих.</li>
+</ul><div class="tablewrap" tabindex="0" role="region" aria-label="Годовые данные"><table><thead><tr><th scope="col">Год</th><th scope="col">Акции</th><th scope="col">20/80</th><th scope="col">Облигации</th><th scope="col">Инфляция</th></tr></thead><tbody><tr><th scope="row">2003</th><td>56,6%</td><td>29,3%</td><td>22,5%</td><td>12,0%</td></tr><tr><th scope="row">2004</th><td>7,3%</td><td>12,0%</td><td>13,2%</td><td>11,7%</td></tr><tr><th scope="row">2005</th><td>84,9%</td><td>26,0%</td><td>11,2%</td><td>10,8%</td></tr><tr><th scope="row">2006</th><td>69,8%</td><td>20,5%</td><td>8,2%</td><td>9,1%</td></tr><tr><th scope="row">2007</th><td>12,7%</td><td>8,2%</td><td>7,0%</td><td>11,8%</td></tr><tr><th scope="row">2008</th><td>-66,6%</td><td>-19,0%</td><td>-7,1%</td><td>13,2%</td></tr><tr><th scope="row">2009</th><td>126,1%</td><td>48,3%</td><td>28,8%</td><td>8,9%</td></tr><tr><th scope="row">2010</th><td>25,3%</td><td>14,8%</td><td>12,2%</td><td>8,7%</td></tr><tr><th scope="row">2011</th><td>-14,5%</td><td>1,9%</td><td>6,0%</td><td>6,2%</td></tr><tr><th scope="row">2012</th><td>8,8%</td><td>9,0%</td><td>9,1%</td><td>6,5%</td></tr><tr><th scope="row">2013</th><td>6,3%</td><td>8,4%</td><td>8,9%</td><td>6,5%</td></tr><tr><th scope="row">2014</th><td>-1,8%</td><td>-0,3%</td><td>0,1%</td><td>11,3%</td></tr><tr><th scope="row">2015</th><td>32,3%</td><td>20,5%</td><td>17,6%</td><td>12,9%</td></tr><tr><th scope="row">2016</th><td>32,8%</td><td>16,7%</td><td>12,7%</td><td>5,4%</td></tr><tr><th scope="row">2017</th><td>-0,2%</td><td>9,7%</td><td>12,2%</td><td>2,5%</td></tr><tr><th scope="row">2018</th><td>19,1%</td><td>7,3%</td><td>4,4%</td><td>4,2%</td></tr><tr><th scope="row">2019</th><td>38,5%</td><td>19,7%</td><td>15,0%</td><td>3,1%</td></tr><tr><th scope="row">2020</th><td>14,8%</td><td>11,8%</td><td>11,1%</td><td>4,9%</td></tr><tr><th scope="row">2021</th><td>21,8%</td><td>7,8%</td><td>4,3%</td><td>8,4%</td></tr><tr><th scope="row">2022</th><td>-37,3%</td><td>2,0%</td><td>11,8%</td><td>11,9%</td></tr><tr><th scope="row">2023</th><td>53,8%</td><td>15,6%</td><td>6,0%</td><td>7,4%</td></tr><tr><th scope="row">2024</th><td>1,6%</td><td>4,4%</td><td>5,1%</td><td>9,5%</td></tr><tr><th scope="row">2025</th><td>2,9%</td><td>22,6%</td><td>27,5%</td><td>6,1%</td></tr></tbody></table></div></details>
+<footer><p>Источник исторических данных: <a href="https://www.dohod.ru/blog/dohodnosti-portfelei-2003-2025">УК «Доходъ»</a>. Расчёты: InvestTools.</p><p>Не является индивидуальной инвестиционной рекомендацией.</p><p><a href="https://investtools.pro/savings.html">Рассчитать свои накопления</a> · <a href="https://investtools.pro/">Все калькуляторы InvestTools</a></p></footer>
+</article></main>
+<script type="application/json" id="research-data">{"years":[2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"stocks":[56.6,7.3,84.9,69.8,12.7,-66.6,126.1,25.3,-14.5,8.8,6.3,-1.8,32.3,32.8,-0.2,19.1,38.5,14.8,21.8,-37.3,53.8,1.6,2.9],"mix":[29.3,12,26,20.5,8.2,-19,48.3,14.8,1.9,9,8.4,-0.3,20.5,16.7,9.7,7.3,19.7,11.8,7.8,2,15.6,4.4,22.6],"bonds":[22.5,13.2,11.2,8.2,7,-7.1,28.8,12.2,6,9.1,8.9,0.1,17.6,12.7,12.2,4.4,15,11.1,4.3,11.8,6,5.1,27.5],"infl":[12,11.7,10.8,9.1,11.8,13.2,8.9,8.7,6.2,6.5,6.5,11.3,12.9,5.4,2.5,4.2,3.1,4.9,8.4,11.9,7.4,9.5,6.1],"rows":[{"start":2003,"end":2012,"p":2616695.01703115,"m":2666325.70547242,"b":2160325.0567380134,"padd":3458310.5931847165,"ap":17.998995510229342,"am":13.80386558541451,"ab":10.732559673944731,"infl":2.5624505049974045},{"start":2004,"end":2013,"p":1776211.2408072243,"m":2340003.8253173986,"b":2002189.8576909294,"padd":2543227.4741777424,"ap":13.514792858447034,"am":11.815005568029546,"ab":9.437085423823444,"infl":2.4366158819841384},{"start":2005,"end":2014,"p":1625572.6360416538,"m":2083846.411230529,"b":1801442.2467647106,"padd":2266225.313607336,"ap":12.513241681756115,"am":10.521762828785208,"ab":8.099399960498488,"infl":2.4278903103387157},{"start":2006,"end":2015,"p":1163132.827194758,"m":2092904.314953366,"b":1924242.3364861158,"padd":1944403.0368946802,"ap":8.809278577469271,"am":10.029579571645941,"ab":8.706005306695896,"infl":2.473906281924558},{"start":2007,"end":2016,"p":909682.2111393631,"m":2108315.9033777183,"b":2000210.6626330914,"padd":1906240.828506924,"ap":6.16759263523754,"am":9.677573710313325,"ab":9.149864837482525,"infl":2.390006618834541},{"start":2008,"end":2017,"p":805557.0955786018,"m":2130442.355565552,"b":2080312.1088531993,"padd":1769566.8861535673,"ap":4.884818813569969,"am":9.82868180227381,"ab":9.669057255151525,"infl":2.191195692580863},{"start":2009,"end":2018,"p":2872510.4815392653,"m":2488189.277767204,"b":2180835.452654522,"padd":3783395.093960123,"ap":19.104771914368722,"am":12.960665259006788,"ab":10.956459044964294,"infl":2.0169840209092387},{"start":2010,"end":2019,"p":1759587.358218435,"m":2232452.5449481998,"b":2068058.3405210292,"padd":2895203.81059948,"ap":13.408102192205785,"am":10.566240114254978,"ab":9.706102527310524,"infl":1.9095597112556704},{"start":2011,"end":2020,"p":1612135.9036191253,"m":2216160.637205331,"b":2070055.905914322,"padd":2804610.0005906513,"ap":12.419892219494265,"am":10.273848855727618,"ab":9.598070050078157,"infl":1.8428041739716636},{"start":2012,"end":2021,"p":2296586.585506543,"m":2271647.60000568,"b":2012235.4983425885,"padd":3569361.377067208,"ap":16.469250827945903,"am":10.896283199325719,"ab":9.421017991574665,"infl":1.880979025033224},{"start":2013,"end":2022,"p":1323492.453228495,"m":2117007.33278181,"b":2058895.116044531,"padd":2039173.0022141822,"ap":10.223740890898924,"am":10.16264581008761,"ab":9.688843158448911,"infl":1.976352609401105},{"start":2014,"end":2023,"p":1914893.126119873,"m":2238998.8044204838,"b":2000510.8770619277,"padd":2874120.4978478733,"ap":14.371404298037582,"am":10.873361069990617,"ab":9.393181893992232,"infl":1.9930541807481574},{"start":2015,"end":2024,"p":1981192.8881240233,"m":2244947.686336083,"b":2022411.3860149155,"padd":2807648.608987269,"ap":14.761357175320477,"am":11.385266218305134,"ab":9.927694230023064,"infl":1.9608214985797234},{"start":2016,"end":2025,"p":1540927.8018742402,"m":2346215.6654369454,"b":2243048.9938395047,"padd":2287257.9584550955,"ap":11.913178019477888,"am":11.577875897081679,"ab":10.819810935931251,"infl":1.8427206465837784}]}</script>
+<script>
+(()=>{"use strict";
+const d=JSON.parse(document.getElementById("research-data").textContent), $=id=>document.getElementById(id), rows=d.rows;
+const ru=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
+const money=n=>ru.format(Math.round(n))+" ₽", period=r=>r.start+"–"+r.end, short=r=>String(r.start).slice(2)+"–"+String(r.end).slice(2);
+const colors={p:"#c36b42",m:"#258268",b:"#557b9b"}, ns="http://www.w3.org/2000/svg";
+const el=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);if(text!=null)n.textContent=text;return n;};
+const periodSelect=$("periodSelect");rows.forEach((r,i)=>periodSelect.add(new Option(period(r),String(i))));let active=13;periodSelect.value=String(active);
+
+function showPeriod(i){active=i;periodSelect.value=String(i);const r=rows[i];$("periodInfo").innerHTML=[["Петя",r.p],["Маша 20/80",r.m],["Маша · облигации",r.b]].map(([label,v])=>"<div>"+label+"<b>"+money(v)+"</b></div>").join("");drawChart();}
+function drawChart(){
+ const svg=$("historyChart");const w=Math.max(280,Math.round(svg.getBoundingClientRect().width)||680), h=w<460?250:310;
+ const l=34,r=10,t=14,b=34, pw=w-l-r, ph=h-t-b;const x=i=>l+pw*i/(rows.length-1),y=v=>t+ph*(1-v/3e6);
+ svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.replaceChildren();
+ svg.append(el("title",{}, "Итоговый капитал по 14 десятилетним периодам"));
+ for(let n=0;n<=3;n++){let yy=y(n*1e6);svg.append(el("line",{x1:l,y1:yy,x2:w-r,y2:yy,stroke:"#dce4e8","stroke-dasharray":n===0?"none":"3 4"}),el("text",{x:l-6,y:yy+4,"text-anchor":"end"},n===0?"0":String(n)));}
+ svg.append(el("line",{x1:x(active),x2:x(active),y1:t,y2:h-b,stroke:"#9eb1bf","stroke-dasharray":"4 4","stroke-width":1.1}));
+ for(let i=0;i<rows.length;i++){if(w<460&&i%3!==0&&i!==13)continue;if(w>=460&&w<760&&i%2!==0&&i!==13)continue;if(w<760&&i===12&&i!==13)continue;svg.append(el("text",{x:x(i),y:h-12,"text-anchor":i===0?"start":i===13?"end":"middle"},short(rows[i])));}
+ for(const key of ["p","b","m"]){
+   const pts=rows.map((row,i)=>x(i)+","+y(row[key])).join(" ");
+   svg.append(el("polyline",{points:pts,fill:"none",stroke:colors[key],"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+   rows.forEach((row,i)=>{const c=el("circle",{cx:x(i),cy:y(row[key]),r:i===active?5:3.2,fill:colors[key],stroke:"#fff","stroke-width":1.5,class:"point"});c.append(el("title",{},period(row)+": "+money(row[key])));c.addEventListener("click",()=>showPeriod(i));svg.append(c);});
+ }
+}
+periodSelect.addEventListener("change",()=>showPeriod(Number(periodSelect.value)));
+showPeriod(active);if("ResizeObserver" in window)new ResizeObserver(()=>drawChart()).observe($("historyChart"));else window.addEventListener("resize",drawChart);
+const saving=$("saving"), petyaSaving=$("petyaSaving"), alloc=$("allocation"), priceMode=$("priceMode"), cells=$("winWindows"); let picked=13, modeled=[], pModeled=[];
+function calculate(seq,start,add){let n=500000;for(let i=start;i<start+10;i++)n=n*(1+seq[i]/100)+add;return n;}
+const realMode=()=>priceMode.value==="real";
+const display=(value,i)=>value/(realMode()?rows[i].infl:1);
+function contributed(add,i){
+ if(!realMode())return 500000+10*add;
+ let f=1,v=500000;for(let j=i;j<i+10;j++){f*=1+d.infl[j]/100;v+=add/f;}return v;
+}
+function detail(){
+ const r=rows[picked],m=display(modeled[picked],picked),p=display(pModeled[picked],picked), delta=m-p, plus=delta>0.005?"Маша впереди на "+money(delta):delta<-.005?"Петя впереди на "+money(-delta):"Итог одинаковый";
+ const pPaid=contributed(Number(petyaSaving.value),picked),mPaid=contributed(Number(saving.value),picked);
+ $("selectedDetail").innerHTML="<strong>"+period(r)+" · "+plus+"</strong><div class='detail-numbers'><div><span>Петя</span><b>"+money(p)+"</b></div><div><span>Маша</span><b>"+money(m)+"</b></div></div><p class='note'>Всего внесено"+(realMode()?" в ценах начала периода":"")+": Петя — "+money(pPaid)+", Маша — "+money(mPaid)+"."+(realMode()?"<br>Реальный результат сверх взносов: Петя — "+money(p-pPaid)+", Маша — "+money(m-mPaid)+".":"")+"</p>";
+ Array.from(cells.children).forEach((b,i)=>b.setAttribute("aria-pressed",i===picked?"true":"false"));
+}
+function update(){
+ const add=Number(saving.value),padd=Number(petyaSaving.value),seq=d[alloc.value];modeled=rows.map((_,i)=>calculate(seq,i,add));pModeled=rows.map((_,i)=>calculate(d.stocks,i,padd));
+ const count=modeled.filter((v,i)=>v-pModeled[i]>.005).length, pcount=modeled.filter((v,i)=>pModeled[i]-v>.005).length;
+ const median=values=>{const sort=[...values].sort((a,b)=>a-b);return (sort[6]+sort[7])/2;};
+ $("savingLabel").textContent=money(add);$("petyaSavingLabel").textContent=money(padd);$("winCount").textContent=count+" из 14";
+ $("winCaption").textContent="побед Маши · "+pcount+" побед Пети"+(count+pcount<14?" · ничьих: "+(14-count-pcount):"");
+ $("mMedian").textContent=money(median(modeled.map(display)));$("pMedian").textContent=money(median(pModeled.map(display)));
+ if(!cells.children.length){rows.forEach((r,i)=>{let b=document.createElement("button");b.type="button";b.addEventListener("click",()=>{picked=i;detail();});cells.append(b);});}
+ Array.from(cells.children).forEach((b,i)=>{const r=rows[i],delta=modeled[i]-pModeled[i];const outcome=delta>.005?"Маша":delta<-.005?"Петя":"Равно";b.className="annual-cell "+(delta>.005?"mwin":delta<-.005?"pwin":"tie");b.innerHTML=short(r)+"<b>"+outcome+"</b>";b.setAttribute("aria-label",period(r)+", "+outcome+", разница "+money(display(Math.abs(delta),i)));});
+ detail();
+}
+saving.addEventListener("input",update);petyaSaving.addEventListener("input",update);alloc.addEventListener("change",update);priceMode.addEventListener("change",update);$("equal").addEventListener("click",()=>{petyaSaving.value=saving.value;update();});$("reset").addEventListener("click",()=>{saving.value="50000";petyaSaving.value="0";alloc.value="mix";priceMode.value="nominal";picked=13;update();});update();
+})();
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
