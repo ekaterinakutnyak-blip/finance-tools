@@ -167,7 +167,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ===== Статьи (35) ===== -->
+  <!-- ===== Статьи (36) ===== -->
   <url>
     <loc>https://investtools.pro/articles/cena-obligacii-ne-glavnoe.html</loc>
     <lastmod>2026-07-24</lastmod>
@@ -297,6 +297,12 @@
   <url>
     <loc>https://investtools.pro/articles/ne-veryu-nikomu.html</loc>
     <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/articles/ohotniki-i-sobirateli.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
