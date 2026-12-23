@@ -167,7 +167,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ===== Статьи (36) ===== -->
+  <!-- ===== Статьи (37) ===== -->
   <url>
     <loc>https://investtools.pro/articles/cena-obligacii-ne-glavnoe.html</loc>
     <lastmod>2026-07-24</lastmod>
@@ -369,6 +369,12 @@
   <url>
     <loc>https://investtools.pro/articles/vklad-16-procentov-podvoh.html</loc>
     <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/articles/volatilnost-i-risk.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
