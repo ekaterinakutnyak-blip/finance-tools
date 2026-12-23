@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Волатильность: ж…а или окно возможностей? — InvestTools</title>
+<meta name="description" content="Волатильность и риск — не одно и то же. Интерактивные эксперименты с пополнениями, изъятиями и реальными доходностями российского рынка за 2003–2025 годы.">
+<meta name="keywords" content="волатильность и риск, чем отличается волатильность от риска, риск последовательности доходностей, VaR и Expected Shortfall простыми словами, портфель 20 на 80, доходность российского рынка 2003–2025">
+<link rel="canonical" href="https://investtools.pro/articles/volatilnost-i-risk.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://investtools.pro/articles/volatilnost-i-risk.html">
+<meta property="og:title" content="Волатильность: ж…а или окно возможностей?">
+<meta property="og:description" content="Волатильность описывает поведение доходностей. Риск — возможность не получить нужный результат. Эксперименты на российском рынке 2003–2025.">
+<meta property="og:site_name" content="investtools.pro · Инструменты инвестора">
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#60717b;--line:#dce4e8;--paper:#fff;--bg:#f4f6f7;--navy:#184d6e;--accent:#226589;--rust:#bb6037;--green:#258268;--blue:#47769a;--soft:#f4f7f8;--purple:#765c9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px}.header-inner{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:-.7px;color:var(--ink);text-decoration:none}.header-inner nav a{font-size:13px;font-weight:600}main{max-width:940px;margin:32px auto 60px;padding:48px 56px;background:#fff;border:1px solid var(--line);border-radius:16px}h1{font-size:clamp(34px,5.4vw,55px);letter-spacing:-1.9px;line-height:1.13;margin:0 0 16px;font-weight:780}h2{font-size:clamp(24px,3vw,31px);line-height:1.25;letter-spacing:-.6px;margin:44px 0 14px}h3{font-size:20px;line-height:1.3;margin:20px 0 10px}p{margin:0 0 17px}.meta{color:var(--muted);font-size:13px;margin:0 0 25px}.lead{font-size:20px;line-height:1.6}.callout{border-left:4px solid var(--green);padding:15px 20px;margin:24px 0;background:#edf6f1;font-size:19px;line-height:1.5}.callout p:last-child{margin:0}.note{font-size:13px;color:var(--muted);line-height:1.55;margin:11px 0 0}figure{margin:25px 0;padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff;min-width:0}figcaption{font-size:19px;font-weight:750;line-height:1.35;margin-bottom:8px}.caption{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 18px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;background:var(--soft);border:1px solid #e3eaed;border-radius:10px;padding:14px;margin:15px 0 20px}.controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}.control{display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.4;font-weight:650;min-width:0}.control small{font-weight:400;color:var(--muted)}input,select,button{font:inherit;color:inherit}input[type=number],select{border:1px solid #bfccd4;border-radius:7px;background:white;padding:8px 10px;width:100%;min-width:0;height:40px;font-size:15px}input[type=range]{width:100%;accent-color:var(--accent);min-width:0}button{background:white;border:1px solid #b7c8d2;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:650;cursor:pointer}button:hover{background:#e8f0f4}button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #6bafd0;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 15px}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin:10px 0 13px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.metric{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fbfcfc;min-width:0}.metric .label{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45;margin-bottom:4px}.metric .value{font-size:clamp(19px,3vw,27px);font-weight:780;line-height:1.25;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}.green{color:var(--green)}.rust{color:var(--rust)}.blue{color:var(--blue)}.chartbox{position:relative;width:100%;height:295px;min-width:0}.chartbox.tall{height:320px}canvas{display:block;width:100%;height:100%;touch-action:pan-y}.readout{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:10px 12px;background:#f4f7f8;border-radius:7px;font-size:12px;line-height:1.5;margin:8px 0}.readout b{font-variant-numeric:tabular-nums}.range-row{margin:15px 0}.rowtop,.range-values{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4}.rowtop{margin-bottom:6px}.rowtop strong{font-weight:650}.rowtop span,.range-values{color:var(--muted)}.track{height:13px;position:relative;background:#edf2f4;border-radius:8px}.segment{position:absolute;height:8px;top:2.5px;border-radius:8px;opacity:.65}.dot{position:absolute;width:14px;height:14px;top:-.5px;transform:translateX(-50%);border:2px solid white;box-shadow:0 0 0 1px #8fa0a9;border-radius:50%}.target-marker{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #253844;z-index:2}.range-values{font-size:11px;margin-top:5px}.range-values b{font-size:12px;color:var(--ink)}.axis-end{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:17px 0;scrollbar-color:#b9c9d2 #f5f7f8}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}thead th{background:#edf3f6;font-weight:700;font-size:12px;line-height:1.4}tbody th{font-weight:550}table th:first-child,table td:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}tbody tr:hover{background:#f8fafb}.wide{min-width:550px}.compact{min-width:420px}.warning{background:#fcf4ec;border:1px solid #edd8c7;border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.5;margin:15px 0}.examples{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.example{padding:18px;border:1px solid var(--line);border-top:4px solid var(--rust);border-radius:11px;background:#fdfaf8}.example:nth-child(2){border-top-color:var(--green);background:#f5faf7}.example h3{margin:0 0 7px;font-size:18px}.example p{font-size:15px;line-height:1.55;margin:0}.tail-chart{height:245px}.tails{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tail-metric{border:1px solid var(--line);border-radius:9px;padding:13px}.tail-metric h3{margin:0 0 10px;font-size:15px}.tail-metric dl{margin:0}.tail-metric dt{color:var(--muted);font-size:12px;font-weight:600}.tail-metric dd{margin:0 0 9px;font-size:19px;font-weight:750;line-height:1.3}.tail-metric dd:last-child{margin:0}.tail-metric dd small{display:block;font-size:12px;font-weight:500;color:var(--muted)}details{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:18px 0}summary{cursor:pointer;font-size:14px;font-weight:700}details p,details li{font-size:14px;line-height:1.6}details .tablewrap{margin-bottom:0}footer{margin-top:38px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.55}footer p{margin:0 0 8px}ol,ul{padding-left:23px}li{margin:5px 0}section{scroll-margin:20px}
+@media(max-width:940px){main{margin:0 auto;border-radius:0;border-left:0;border-right:0;padding:36px 32px}}
+@media(max-width:620px){body{font-size:16px}header{padding:12px 16px}.header-inner nav a{font-size:12px}.brand{font-size:19px}main{padding:28px 17px 36px}h1{letter-spacing:-1.15px}.lead{font-size:18px}h2{margin-top:35px}figure{padding:14px;margin:23px 0}.controls{padding:11px;gap:10px}.controls.three{grid-template-columns:repeat(2,minmax(0,1fr))}.chartbox{height:255px}.chartbox.tall{height:270px}.examples{grid-template-columns:1fr}.tails{gap:7px}.tail-metric{padding:10px}.tail-metric dd{font-size:17px}.metric{padding:10px}.metric .value{font-size:19px}.range-values{gap:3px;font-size:10px}.range-values b{font-size:11px}.rowtop{font-size:12px}.tail-chart{height:220px}.callout{font-size:17px;padding:12px 15px}}
+@media(max-width:359px){.controls,.controls.three,.results,.tails{grid-template-columns:1fr}.header-inner{flex-wrap:wrap}}
+@media print{body{background:white}main{margin:0;border:0;padding:20px}header{padding:12px}figure{break-inside:avoid}.buttons{display:none}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<noscript><p class="warning">Для интерактивного расчёта и графиков включите JavaScript. Основные исторические результаты и объяснения приведены в тексте статьи.</p></noscript>
+<p style="margin:0 0 14px"><a href="../articles.html" style="font-size:13px;font-weight:600;text-decoration:none">← Все статьи</a></p>
+<h1>Волатильность: ж…а или окно возможностей?</h1>
+<p class="meta">Екатерина Кутняк · InvestTools</p>
+<p class="lead">Как-то мы с инвесторами опять разговаривали о риске. И опять, кажется, на разных языках.</p>
+<p>Я говорю: представьте, что через десять лет вам понадобятся три миллиона рублей, а у вас будет полтора. Это риск. Мне отвечают: зато у портфеля низкая волатильность.</p>
+<p>Здорово. Но квартиру вполовину дешевле нам по этому случаю никто не продаст.</p>
+<p>Почему мы привыкли измерять риск волатильностью? И почему одна и та же волатильность для одного инвестора может оказаться очень неприятной историей, а для другого — совершенно нормальной частью процесса накопления капитала?</p>
+
+<section>
+<h2>Что именно мы измеряем?</h2>
+<p>Представьте две бумаги. Цена первой почти не меняется. Цена второй постоянно ходит то вверх, то вниз. Мы говорим, что вторая бумага более волатильна.</p>
+<p>Волатильность — это мера разброса доходностей. Чем сильнее фактические доходности отличаются от средней, тем выше волатильность. В расчёте нет графы «хорошие новости» и «плохие новости»: неожиданно сильный рост тоже увеличивает волатильность.</p>
+<p>В чём же тогда риск? В том, что может случиться что-то, чего мы не хотим. Для инвестора это может быть потеря денег, невозможность купить квартиру в нужный срок, необходимость продавать активы в неудачный момент или обесценение накоплений.</p>
+<div class="callout"><strong>Волатильность описывает поведение доходностей. Риск — возможность не получить нужный нам результат.</strong> Они связаны, но это не одно и то же.</div>
+<p>Почему же в финансах эти понятия так часто оказываются рядом? В 1952 году Гарри Марковиц предложил оценивать портфели с помощью ожидаемой доходности и дисперсии доходностей. Это позволило математически учитывать не только то, насколько сильно колеблются отдельные бумаги, но и то, как они ведут себя вместе.</p>
+<p>У подхода было огромное достоинство: риск в таком понимании можно было вычислить, сравнить и оптимизировать. Сам Марковиц позднее отмечал, что мера, учитывающая только нежелательные отклонения, могла бы быть более подходящей, но была сложнее в вычислениях. Волатильность — полезный инструмент. Просто не будем путать инструмент со всем предметом исследования.</p>
+</section>
+<section>
+<h2>Одни и те же доходности в разном порядке</h2>
+<p>Давайте проведём маленький эксперимент. В одном году рынок вырос на 100%, в другом упал на 50%. В обоих случаях итоговая доходность за два года — ноль. Поменяем эти годы местами. И разброс годовых доходностей, и итог без дополнительных операций останутся одинаковыми.</p>
+<p>А теперь добавим инвестора, который в конце первого года захочет либо пополнить портфель, либо взять из него деньги.</p>
+<figure>
+<figcaption>Одинаковые доходности, разный порядок событий</figcaption>
+<p class="caption">В обеих историях тот же рост и то же падение. Измените сумму операции между первым и вторым годом.</p>
+<div class="controls">
+<label class="control">Стартовый капитал, ₽<input id="toyStart" type="number" min="0" max="1000000000" step="10000" value="100000"></label>
+<label class="control">Операция в конце первого года<select id="toyMode"><option value="add">Пополнение</option><option value="none">Ничего</option><option value="take">Изъятие</option></select></label>
+<label class="control">Сумма операции, ₽<input id="toyFlow" type="number" min="0" max="1000000000" step="5000" value="100000"></label>
+</div>
+<div class="legend"><span><i class="swatch" style="background:#bb6037"></i>Сначала рост, потом падение</span><span><i class="swatch" style="background:#258268"></i>Сначала падение, потом рост</span></div>
+<div class="chartbox"><canvas id="toyChart" role="img" aria-label="Динамика капитала в двух сценариях"></canvas></div>
+<label class="control note">Год на графике <input id="toyPoint" type="range" min="0" max="2" step="1" value="2"></label>
+<div class="readout" id="toyRead" aria-live="polite"></div>
+<div class="results" id="toyResults" aria-live="polite"></div>
+<p class="note">Операция совершена один раз, после доходности первого года. При изъятии снять можно не больше имеющегося капитала. Нажмите на точку графика или наведите на неё курсор.</p>
+</figure>
+<p>С пополнением в 100 тысяч рублей после первого года мы получаем 150 тысяч в первом случае и 300 тысяч во втором. Если вместо этого забрать 25 тысяч, получим соответственно 87 500 и 50 тысяч.</p>
+<p>Порядок событий стал иметь значение не потому, что изменилась волатильность, а потому, что изменилась сумма денег, на которую действует следующая доходность.</p>
+<p>Когда мы пополняем портфель после падения, мы покупаем больше активов на ту же сумму. Когда нам приходится изымать деньги после падения, мы, наоборот, продаём больше активов, чтобы получить ту же сумму. Разумеется, покупка подешевевшего актива не гарантирует его восстановления.</p>
+</section>
+<section>
+<h2>А теперь — на реальном рынке</h2>
+<p>Возьмём доходности российских акций в 2007–2016 годах. В это десятилетие попали и очень сильное падение, и очень сильный рост. Ничего придумывать не будем. Сравним реальную последовательность доходностей с той же самой последовательностью, только в обратном порядке.</p>
+<p>В обоих случаях волатильность годовых доходностей составляет 48,3%, а среднегодовая сложная доходность — 6,17%. Если положить 500 тысяч рублей и ничего больше не делать, оба портфеля закончат десятилетие с одинаковой суммой. А если каждый год добавлять или забирать деньги?</p>
+<figure>
+<figcaption>Один рынок, две истории</figcaption>
+<p class="caption">Реальные годовые доходности акций 2007–2016 годов и те же доходности в другом порядке. Все операции — в конце года.</p>
+<div class="controls three">
+<label class="control">Стартовый капитал, ₽<input type="number" id="seqStart" min="0" max="1000000000" step="50000" value="500000"></label>
+<label class="control">Действие каждый год<select id="seqMode"><option value="add">Пополнять</option><option value="take">Изымать</option><option value="none">Ничего</option></select></label>
+<label class="control">Сумма в год, ₽<input type="number" id="seqFlow" min="0" max="1000000000" step="10000" value="50000"></label>
+</div>
+<div class="buttons" aria-label="Порядок доходностей"><button type="button" class="seq-btn" data-order="reverse" aria-pressed="true">В обратном порядке</button><button type="button" class="seq-btn" data-order="up" aria-pressed="false">Падения в начале</button><button type="button" class="seq-btn" data-order="down" aria-pressed="false">Рост в начале</button><button type="button" class="seq-btn" data-order="random" aria-pressed="false">Перемешать</button></div>
+<div id="seqLegend" class="legend"></div>
+<div class="chartbox tall"><canvas id="seqChart" role="img" aria-label="Капитал в реальной и переставленной последовательностях рыночных доходностей"></canvas></div>
+<label class="control note">Год на графике <input id="seqPoint" type="range" min="0" max="10" step="1" value="10"></label>
+<div class="readout" id="seqRead" aria-live="polite"></div>
+<div class="results" id="seqResults" aria-live="polite"></div>
+<p class="note">Пунктир — гипотетическая постоянная доходность 6,17% каждый год. Это не исторический ряд, а контрольный пример с тем же результатом без операций. Нажмите на график, чтобы увидеть капитал и доходности к выбранному году.</p>
+<details><summary>Посмотреть последовательности доходностей и остатки капитала</summary><div class="tablewrap"><table class="compact"><thead><tr><th>Год</th><th>История: доходность</th><th>Капитал</th><th>Другой порядок: доходность</th><th>Капитал</th></tr></thead><tbody id="seqTable"></tbody></table></div></details>
+</figure>
+<p>При ежегодном пополнении на 50 тысяч рублей реальная история дала бы нам около 1,91 млн, а обратная — 1,40 млн. При ежегодном изъятии тех же 50 тысяч реальный портфель оказался бы исчерпан уже на девятом году. В обратной последовательности мы смогли бы сделать все десять запланированных изъятий, и у нас ещё осталось бы около 420 тысяч рублей.</p>
+<p>Для следующего эксперимента мы перебрали все возможные порядки этих десяти годовых доходностей. Получилось 3 628 800 последовательностей. При пополнении на 50 тысяч в год итоговый капитал менялся от 1,15 до 3,17 млн рублей. При таком же ежегодном изъятии в 1 230 709 последовательностях — <strong>33,9% искусственных сценариев</strong> — хотя бы одного из запланированных платежей мы не смогли бы получить полностью.</p>
+<p>Это не прогноз и не вероятность разорения на рынке. Мы просто переставили десять уже известных доходностей, разрушив их историческую последовательность. Эксперимент нужен для того, чтобы увидеть, насколько много информации о судьбе инвестора теряется, когда мы заменяем целую историю одним числом — волатильностью.</p>
+</section>
+<section>
+<h2>Что происходит с портфелями разной волатильности?</h2>
+<p>В предыдущей статье <a href="https://investtools.pro/articles/ohotniki-i-sobirateli.html">«Охотники и собиратели»</a> мы уже исследовали российский рынок. Возьмём те же данные УК «Доходъ»: 23 года доходностей акций и корпоративных облигаций, с 2003 по 2025 год. Составим пять портфелей — от полностью облигационного до полностью акционного — и пройдём все четырнадцать десятилетних периодов.</p>
+<p>Не будем выбирать красивое десятилетие с хорошими результатами. И не будем менять размер взносов в зависимости от состава портфеля. Условия для всех одинаковые.</p>
+<figure>
+<figcaption>Пять портфелей: волатильность, доходность и капитал</figcaption>
+<p class="caption">Выберите сумму, цель и направление денежных потоков. Все 14 десятилетних окон пересчитываются сразу.</p>
+<div class="controls three">
+<label class="control">Стартовый капитал, ₽<input type="number" id="histStart" min="0" max="1000000000" step="50000" value="500000"></label>
+<label class="control">Действие каждый год<select id="histMode"><option value="add">Пополнять</option><option value="take">Изымать</option><option value="none">Ничего</option></select></label>
+<label class="control">Сумма в год, ₽<input type="number" id="histFlow" min="0" max="1000000000" step="10000" value="50000"></label>
+<label class="control">Цель через 10 лет, ₽<input type="number" id="histGoal" min="0" max="10000000000" step="100000" value="2000000"></label>
+<label class="control">Измеряем капитал<select id="histReal"><option value="nominal">В номинальных рублях</option><option value="real">В ценах начала периода</option></select></label>
+<label class="control">Десятилетнее окно<select id="histWindow"></select></label>
+</div>
+<h3 style="margin-top:0" id="rangeHeading">Итоговый капитал за 10 лет</h3>
+<p class="caption" id="rangeCaption">Линия — от худшего до лучшего результата; точка — медиана. Пунктир — ваша цель.</p>
+<div id="histRanges" aria-live="polite"></div>
+<div class="axis-end" id="histAxis"></div>
+<p class="note" id="histNote"></p>
+<div class="tablewrap"><table class="wide"><thead><tr><th>Акции / облигации</th><th>Волатильность за 23 года</th><th>Сложная доходность за 23 года</th><th id="histResultHead">Медиана капитала</th><th id="histHitHead">Достигли цели</th><th id="histPaidHead" hidden>Не хватило на изъятия</th></tr></thead><tbody id="histTable"></tbody></table></div>
+<p class="note">Волатильность — выборочное стандартное отклонение 23 годовых номинальных доходностей; сложная доходность — CAGR без пополнений и изъятий за весь период. Столбцы с капиталом и целью учитывают заданные вами условия.</p>
+<h3>Результаты по всем десятилетиям</h3>
+<div id="histLegend" class="legend"></div>
+<div class="chartbox tall"><canvas id="histChart" role="img" aria-label="Итоговый капитал в четырнадцати десятилетних периодах"></canvas></div>
+<label class="control note">Десятилетнее окно на графике <input id="histPoint" type="range" min="0" max="13" step="1" value="13"></label>
+<div id="histRead" class="readout" aria-live="polite"></div>
+<p class="note">Наведите курсор или нажмите на точку, чтобы сравнить портфели в одном и том же десятилетии. Щелчок также выбирает окно в таблице выше. Вернуться к общей статистике можно через поле «Десятилетнее окно».</p>
+</figure>
+<p>Вот что получилось при наших исходных условиях — 500 тысяч на старте и 50 тысяч рублей пополнения в конце каждого года.</p>
+<div class="tablewrap"><table class="wide"><thead><tr><th>Доля акций</th><th>Волатильность</th><th>Медиана*</th><th>Худший итог*</th><th>Достигли 2 млн</th></tr></thead><tbody>
+<tr><th>0%</th><td>8,1%</td><td>2,04 млн</td><td>1,80 млн</td><td>12 из 14</td></tr>
+<tr><th>20%</th><td>12,8%</td><td>2,24 млн</td><td>2,08 млн</td><td>14 из 14</td></tr>
+<tr><th>50%</th><td>22,5%</td><td>2,47 млн</td><td>2,10 млн</td><td>14 из 14</td></tr>
+<tr><th>80%</th><td>32,9%</td><td>2,70 млн</td><td>1,95 млн</td><td>13 из 14</td></tr>
+<tr><th>100%</th><td>39,9%</td><td>2,67 млн</td><td>1,77 млн</td><td>11 из 14</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:-7px;margin-bottom:18px">* Итог в номинальных рублях, включая внесённые средства; волатильность измерена за 2003–2025 гг.</p>
+<p>Любопытно, правда? Портфель с самыми низкими колебаниями не во всех исторических периодах доводил инвестора до цели. Портфели с 20% и 50% акций проходили заданный порог во всех четырнадцати десятилетиях. В то же время у портфеля с 80% акций медианный капитал был заметно выше. А у полностью акционного портфеля результат сильнее зависел от того, когда именно инвестор начал.</p>
+<p>Теперь переключите калькулятор на ежегодные изъятия. При 50 тысячах рублей в год акционный портфель в двух десятилетиях из четырнадцати не позволил полностью выполнить первоначальный план изъятий. Для остальных четырёх портфелей при тех же начальных условиях такого не произошло.</p>
+<p>А теперь добавим одно маленькое уточнение: мы хотим иметь не просто два миллиона рублей через десять лет, а купить на них столько же, сколько на два миллиона можно было купить в начале периода.</p>
+<div class="callout"><strong>И вот тут картина меняется полностью.</strong> При тех же 500 тысячах на старте и тех же ежегодных пополнениях на 50 тысяч рублей ни один из пяти портфелей не достиг цели в 2 млн рублей в покупательной способности начала периода. Ни в одном из четырнадцати десятилетий. Даже лучший результат — 1 897 608 ₽ (портфель из 100% акций, 2012–2021 годы).</div>
+<p>Вы можете проверить это сами: в калькуляторе выше выберите «В ценах начала периода» и оставьте остальные условия прежними. Пополнения по-прежнему составляют 50 тысяч в номинальных рублях, без индексации. В реальном мире ведь мы собираем не рубли как таковые, а возможность что-то купить на них. И риск недостижения этой цели волатильность напрямую не измеряет.</p>
+<div class="warning">Четырнадцать десятилетий пересекаются: например, два соседних окна имеют девять общих лет. Поэтому 14 из 14 — это результат исторической проверки, а не доказательство стопроцентной вероятности достичь цели в будущем.</div>
+</section>
+<section>
+<h2>А если считать только то, чего мы боимся?</h2>
+<p>Волатильность учитывает и рост, и падение. А можно ли измерить именно потери? Для этого есть, например, два показателя: VaR и Expected Shortfall.</p>
+<p>Если VaR при уровне доверия 95% равен 10%, то в нашей модели как минимум в 95% сценариев потери не превышают 10%. Но в остальных случаях можно потерять и 11%, и 80%. VaR этого не покажет. Expected Shortfall (ES) показывает среднюю потерю в худших 5% сценариев. Посмотрим на две специально построенные модели: первые 95 из 100 равновероятных сценариев совпадают, а худшие пять различаются.</p>
+<figure>
+<figcaption>Одинаковый VaR — совсем разные последствия</figcaption>
+<p class="caption">Учебные, специально построенные распределения, не прогноз рынка. Отрицательная потеря означает прибыль.</p>
+<div class="controls">
+<label class="control">Уровень доверия<select id="varLevel"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></label>
+<label class="control">Размер портфеля, ₽<input type="number" id="varCapital" min="0" max="1000000000" step="100000" value="1000000"></label>
+</div>
+<div class="legend"><span><i class="swatch" style="background:#258268"></i>Портфель А</span><span><i class="swatch" style="background:#bb6037"></i>Портфель Б</span><span><i class="swatch" style="background:#f9e3d4"></i>Худшие сценарии для ES</span></div>
+<div class="chartbox tail-chart"><canvas id="varChart" role="img" aria-label="Распределения возможных потерь двух портфелей, выделен хвост распределения"></canvas></div>
+<label class="control note">Номер сценария на графике <input id="varPoint" type="range" min="86" max="100" step="1" value="96"></label>
+<div class="readout" id="varRead" aria-live="polite"></div>
+<div class="tails" id="varResults" aria-live="polite"></div>
+<p class="note">Показаны сценарии с 86-го по 100-й по возрастанию потерь. Выбирайте уровень доверия и нажимайте на столбцы, чтобы разглядеть хвост. При 95% VaR обоих портфелей равен 10%, но ES составляет 13% и 42,4% соответственно.</p>
+</figure>
+<p>Даже эти два показателя отвечают на разные вопросы и зависят от модели и горизонта. Оценить возможные потери за день и понять, хватит ли нам через десять лет денег на образование ребёнка, — совсем не одно и то же.</p>
+</section>
+<section>
+<h2>Так всё-таки ж…а или окно возможностей?</h2>
+<p>Я бы не стала отвечать на этот вопрос, не зная ничего об инвесторе. Если человек продолжает пополнять портфель, у него есть запас времени и возможность переждать падение, история может оказаться одной. Если человеку в ближайшие месяцы необходимо забрать из портфеля существенную часть капитала — совершенно другой. А если упавший актив больше никогда не восстановится, никакое красивое слово «волатильность» не вернёт потерянные деньги.</p>
+<p>Поэтому, когда мы обсуждаем риск, мне хотелось бы начать не с вопроса «какая волатильность у вашего портфеля?», а с трёх других:</p>
+<ul><li>Сколько денег вам нужно и когда?</li><li>Будете ли вы в это время пополнять портфель или жить за его счёт?</li><li>Что произойдёт с вашими планами, если всё пойдёт не так, как вы рассчитывали?</li></ul>
+<p>А уже после этого можно выбирать инструменты измерения и считать. Волатильность, VaR, Expected Shortfall, вероятность недостижения цели, возможный недостаток денег при изъятиях — каждый из них отвечает на свой вопрос.</p>
+<p>Мы ведь не инвестируем ради красивых статистических показателей. Мы инвестируем ради чего-то вполне конкретного в нашей жизни. Хорошо бы не забывать об этом, даже если у нас есть очень хороший калькулятор.</p>
+</section>
+<section>
+<h2>Данные и методика расчёта</h2>
+<p>Все исторические расчёты можно проверить. Использованы <a href="https://www.dohod.ru/blog/dohodnosti-portfelei-2003-2025">годовые доходности УК «Доходъ» за 2003–2025 годы</a> (округлены источником до 0,1 процентного пункта), включая реинвестирование дохода, и опубликованная там же инфляция.</p>
+<details><summary>Исходные годовые доходности и инфляция, 2003–2025</summary><div class="tablewrap"><table class="compact"><thead><tr><th>Год</th><th>Акции</th><th>20/80</th><th>Корп. облигации</th><th>Инфляция</th></tr></thead><tbody id="annualTable"></tbody></table></div></details>
+<details><summary>Как посчитаны портфели и показатели</summary>
+<ul>
+<li>Волатильность — выборочное стандартное отклонение годовых доходностей (делитель n − 1). Это показатель масштаба разброса именно годовых доходностей, а не пересчёт дневной волатильности.</li>
+<li>Для 20/80 взята опубликованная доходность модельного портфеля. Для остальных смешанных портфелей использована взвешенная сумма опубликованных годовых доходностей классов активов с восстановлением заданных весов раз в год. Из-за округления исходных данных возможны небольшие различия с другими расчётами.</li>
+<li>В каждом из 14 окон (2003–2012, …, 2016–2025) капитал сначала получает доходность за год, затем выполняется пополнение или изъятие. Взносы постоянны в номинальных рублях, без индексации. Изъятия ограничены остатком; отрицательный капитал и заёмные средства не моделируются. Учитывается каждое недовыполненное изъятие.</li>
+<li>Реальный итог — номинальный остаток, делённый на накопленную инфляцию конкретного окна. Цель в реальном режиме выражена в рублях начала каждого окна. Итоги не равны чистой прибыли; для сравнения с реальной себестоимостью вложений необходимо дефлировать каждый собственный взнос по дате.</li>
+<li>Не учтены индивидуальные налоги, комиссии, спреды и ограничения фактической ликвидности. Портфели представлены доходностями классов активов, а не какими-либо отдельными бумагами.</li>
+<li>CAGR без денежных потоков — геометрическая средняя годовых доходностей с учётом сложного процента. Перестановка десяти доходностей не меняет ни CAGR, ни разброс этих доходностей. Перестановки — контрфактические, не независимые рыночные наблюдения.</li>
+<li>Для учебного примера VaR берётся эмпирический квантиль потерь по правилу ближайшего ранга, ES — средняя потеря среди худших (100 − уровень доверия)% из ста равновероятных исходов. Первые 95 потерь распределены равномерно от −15% до +10%; затем у А: 11, 12, 13, 14, 15%; у Б: 12, 25, 40, 55, 80%. На 23 годовых наблюдениях исторические хвостовые меры не оценивались: выборка слишком мала для надёжной оценки таких событий.</li>
+</ul></details>
+<p class="note">Об истории подхода к риску: <a href="https://traders.berkeley.edu/papers/Markowitz.pdf">H. Markowitz, Portfolio Selection (1952)</a>; <a href="https://www.nobelprize.org/uploads/2018/06/markowitz-lecture.pdf">его Нобелевская лекция (1990)</a>. О применении ES: <a href="https://www.bis.org/bcbs/publ/d352.htm">Basel Committee, Minimum capital requirements for market risk (2016)</a>.</p>
+</section>
+</article>
+<footer><p>Исторические данные: УК «Доходъ». Расчёты и интерактивные эксперименты: InvestTools.</p><p><a href="https://investtools.pro/">Все калькуляторы InvestTools</a> · <a href="https://investtools.pro/articles/ohotniki-i-sobirateli.html">Охотники и собиратели</a></p></footer>
+</main>
+<script>
+"use strict";
+const years=Array.from({length:23},(_,i)=>2003+i);
+const stocks=[56.6,7.3,84.9,69.8,12.7,-66.6,126.1,25.3,-14.5,8.8,6.3,-1.8,32.3,32.8,-0.2,19.1,38.5,14.8,21.8,-37.3,53.8,1.6,2.9];
+const bonds=[22.5,13.2,11.2,8.2,7,-7.1,28.8,12.2,6,9.1,8.9,.1,17.6,12.7,12.2,4.4,15,11.1,4.3,11.8,6,5.1,27.5];
+const mix=[29.3,12,26,20.5,8.2,-19,48.3,14.8,1.9,9,8.4,-.3,20.5,16.7,9.7,7.3,19.7,11.8,7.8,2,15.6,4.4,22.6];
+const infl=[12,11.7,10.8,9.1,11.8,13.2,8.9,8.7,6.2,6.5,6.5,11.3,12.9,5.4,2.5,4.2,3.1,4.9,8.4,11.9,7.4,9.5,6.1];
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>fmt(n)+" ₽";
+const percent=(n,d=1)=>fmt(n,d)+"%";
+const cagr=r=>(r.reduce((x,v)=>x*(1+v/100),1)**(1/r.length)-1)*100;
+function sd(r){const avg=r.reduce((a,b)=>a+b,0)/r.length;return Math.sqrt(r.reduce((a,b)=>a+(b-avg)**2,0)/(r.length-1))}
+function median(a){const b=[...a].sort((a,b)=>a-b),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2}
+function val(id){const e=$(id);return Math.max(0,Math.min(Number(e.max)||1e10,Number(e.value)||0))}
+function flow(mode,amt){return mode==="add"?amt:mode==="take"?-amt:0}
+function simulate(r,start,change,once=false){let v=start,paid=0,unmet=0,values=[v],payments=[0];for(let i=0;i<r.length;i++){v=Math.max(0,v*(1+r[i]/100));let f=once&&i>0?0:change;if(f<0){const actual=Math.min(v,-f);paid+=actual;if(actual+1e-7< -f)unmet++;v-=actual;payments.push(actual)}else{v+=f;payments.push(f)}values.push(v)}return {values,end:v,paid,unmet,payments}}
+function scaledMoney(n){return n>=1e9?fmt(n/1e9,1)+" млрд":n>=1e6?fmt(n/1e6,n%1e6?1:0)+" млн":n>=1000?fmt(n/1000,n%1000?1:0)+" тыс.":fmt(n)}
+function metric(label,v,color,small=""){return '<div class="metric"><div class="label">'+label+'</div><div class="value '+color+'">'+money(v)+'</div>'+ (small?'<small>'+small+'</small>':'')+'</div>'}
+function legend(items){return items.map(x=>'<span><i class="swatch" style="background:'+x.color+'"></i>'+x.name+'</span>').join("")}
+const colors={rust:"#bb6037",green:"#258268",blue:"#47769a",gray:"#8798a3",ink:"#263844",purple:"#765c9e"};
+const chartStates={};
+function sizeCanvas(canvas){const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);return {ctx,w,h}}
+function niceMax(value){if(value<=0)return 1;const raw=value/4,p=10**Math.floor(Math.log10(raw));const step=[1,2,2.5,5,10].find(x=>x*p>=raw)*p;return step*4}
+function lineChart(id,labels,series,selection,onSelect,onHover,{goal=null}={}){
+ const canvas=$(id);chartStates[id]={draw:()=>lineChart(id,labels,series,selection,onSelect,onHover,{goal}),labels,series,selection,onSelect,onHover};
+ const {ctx,w,h}=sizeCanvas(canvas);if(!w||!h)return;
+ const left=w<430?60:75,right=14,top=15,bottom=37,pw=Math.max(1,w-left-right),ph=h-top-bottom, max=niceMax(Math.max(1,...series.flatMap(x=>x.values),goal??0));
+ const x=i=>left+pw*i/(Math.max(1,labels.length-1)),y=v=>top+ph*(1-v/max);
+ ctx.font="11px system-ui, sans-serif";ctx.textBaseline="middle";
+ for(let j=0;j<=4;j++){const v=max*j/4,Y=y(v);ctx.strokeStyle="#e0e7eb";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,Y);ctx.lineTo(w-right,Y);ctx.stroke();ctx.fillStyle="#60717b";ctx.textAlign="right";ctx.fillText(scaledMoney(v),left-7,Y)}
+ if(goal!==null&&goal>=0){ctx.setLineDash([5,4]);ctx.strokeStyle="#263844";ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(left,y(goal));ctx.lineTo(w-right,y(goal));ctx.stroke();ctx.setLineDash([])}
+ const step=labels.length<=3?1:w<380?4:w<760?2:1;
+ for(let i=0;i<labels.length;i++){if(i!==labels.length-1&&(i%step!==0||(i>0&&labels.length-1-i<step)))continue;ctx.fillStyle="#60717b";ctx.textAlign=i===0?"left":i===labels.length-1?"right":"center";ctx.fillText(labels[i],x(i),h-bottom+19)}
+ if(selection!=null){ctx.strokeStyle="#c1cdd4";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x(selection),top);ctx.lineTo(x(selection),h-bottom);ctx.stroke()}
+ for(const s of series){ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.dash?1.8:2.5;ctx.setLineDash(s.dash?[6,5]:[]);ctx.beginPath();s.values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();ctx.setLineDash([]);if(selection!=null){ctx.beginPath();ctx.arc(x(selection),y(s.values[selection]),4,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke()}}
+ const index=e=>Math.max(0,Math.min(labels.length-1,Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/pw*(labels.length-1))));
+ canvas.onpointermove=e=>{if(e.pointerType==="mouse"&&onHover)onHover(index(e))};
+ canvas.onclick=e=>onSelect?.(index(e));
+}
+function selectedRead(label,series,i){return '<span><b>'+label+'</b></span>'+series.map(s=>'<span style="color:'+s.color+'">'+s.name+': <b>'+money(s.values[i])+'</b></span>').join("")}
+let toyIndex=2,toySeries=[];
+function renderToy(){const start=val("toyStart"),f=flow($("toyMode").value,val("toyFlow"));$("toyFlow").disabled=$("toyMode").value==="none";const a=simulate([100,-50],start,f,true),b=simulate([-50,100],start,f,true);toySeries=[{name:"Рост → падение",color:colors.rust,values:a.values},{name:"Падение → рост",color:colors.green,values:b.values}];$("toyResults").innerHTML=metric("Сначала рост",a.end,"rust",f<0?"Фактически снято "+money(a.paid):"")+metric("Сначала падение",b.end,"green",f<0?"Фактически снято "+money(b.paid):"");drawToy()}
+function drawToy(){$("toyPoint").value=String(toyIndex);const labs=["Старт","1-й год","2-й год"];lineChart("toyChart",labs,toySeries,toyIndex,i=>{toyIndex=i;drawToy()},i=>{if(i!==toyIndex){toyIndex=i;drawToy()}});$("toyRead").innerHTML=selectedRead(labs[toyIndex],toySeries,toyIndex)}
+const base=stocks.slice(4,14),constant=cagr(base);
+let alternate=[...base].reverse(),altName="Обратный порядок",seqIndex=10,seqSeries=[];
+function renderSeq(){const start=val("seqStart"),mode=$("seqMode").value,f=flow(mode,val("seqFlow"));$("seqFlow").disabled=mode==="none";const a=simulate(base,start,f),b=simulate(alternate,start,f),c=simulate(Array(10).fill(constant),start,f);seqSeries=[{name:"История",color:colors.rust,values:a.values},{name:altName,color:colors.green,values:b.values},{name:"Ровная доходность",color:colors.gray,values:c.values,dash:true}];$("seqLegend").innerHTML=legend(seqSeries);
+const detail=(v)=>mode==="take"?"Изъято "+money(v.paid)+" из "+money(-f*10)+(v.unmet?" · неполных платежей: "+v.unmet:" · все платежи выполнены"):"";
+$("seqResults").innerHTML=metric("Фактический порядок",a.end,"rust",detail(a))+metric(altName,b.end,"green",detail(b));
+$("seqTable").innerHTML=base.map((r,i)=>'<tr><th>'+(i+1)+'</th><td>'+percent(r)+'</td><td>'+money(a.values[i+1])+'</td><td>'+percent(alternate[i])+'</td><td>'+money(b.values[i+1])+'</td></tr>').join("");drawSeq()}
+function drawSeq(){$("seqPoint").value=String(seqIndex);const labs=["Старт",...Array.from({length:10},(_,i)=>String(i+1))];lineChart("seqChart",labs,seqSeries,seqIndex,i=>{seqIndex=i;drawSeq()},i=>{if(seqIndex!==i){seqIndex=i;drawSeq()}});$("seqRead").innerHTML=selectedRead(seqIndex===0?"Старт":seqIndex+"-й год",seqSeries,seqIndex)+(seqIndex?'<span>Доходности: '+percent(base[seqIndex-1])+' / '+percent(alternate[seqIndex-1])+'</span>':"")}
+document.querySelectorAll(".seq-btn").forEach(btn=>btn.addEventListener("click",()=>{const order=btn.dataset.order;alternate=[...base];if(order==="reverse"){alternate.reverse();altName="Обратный порядок"}else if(order==="up"){alternate.sort((a,b)=>a-b);altName="Падения в начале"}else if(order==="down"){alternate.sort((a,b)=>b-a);altName="Рост в начале"}else{for(let i=alternate.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[alternate[i],alternate[j]]=[alternate[j],alternate[i]]}altName="Случайный порядок"}document.querySelectorAll(".seq-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));renderSeq()}));
+const pdefs=[{w:0,color:"#507a9b"},{w:20,color:"#258268"},{w:50,color:"#826aab"},{w:80,color:"#b78c36"},{w:100,color:"#bb6037"}].map(p=>({...p,name:p.w+"/"+(100-p.w),r:p.w===20?mix:stocks.map((s,i)=>s*p.w/100+bonds[i]*(1-p.w/100))}));
+const windowNames=Array.from({length:14},(_,i)=>years[i]+"–"+years[i+9]);
+$("histWindow").innerHTML='<option value="all">Все 14 окон</option>'+windowNames.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join("");
+let histIndex=13,histSeries=[],histGoal=2000000;
+function renderHist(){const start=val("histStart"),mode=$("histMode").value,f=flow(mode,val("histFlow")),real=$("histReal").value==="real",selected=$("histWindow").value,all=selected==="all";histGoal=val("histGoal");$("histFlow").disabled=mode==="none";$("histPaidHead").hidden=mode!=="take";
+const stats=pdefs.map(p=>{const rows=windowNames.map((name,i)=>{const a=simulate(p.r.slice(i,i+10),start,f);const factor=infl.slice(i,i+10).reduce((a,b)=>a*(1+b/100),1);return {...a,value:a.end/(real?factor:1)}});const chosen=all?rows:[rows[Number(selected)]],values=chosen.map(r=>r.value);return {...p,rows,lo:Math.min(...values),med:median(values),hi:Math.max(...values),hit:values.filter(v=>v>=histGoal-1e-7).length,unmet:chosen.filter(r=>r.unmet>0).length,chosen}});
+const max=niceMax(Math.max(1,histGoal,...stats.map(r=>r.hi))),pos=n=>n/max*100;
+$("rangeHeading").textContent=all?"Итоговый капитал за 10 лет":"Итоговый капитал: "+windowNames[Number(selected)];
+$("rangeCaption").textContent=all?"Линия — от худшего до лучшего результата; точка — медиана. Пунктир — ваша цель.":"Точка — итоговый капитал в выбранном десятилетии. Пунктир — ваша цель.";
+$("histRanges").innerHTML=stats.map(p=>'<div class="range-row"><div class="rowtop"><strong>'+p.name+'</strong><span>σ '+percent(sd(p.r))+'</span></div><div class="track" role="img" aria-label="'+p.name+': '+money(p.med)+'"><span class="segment" style="left:'+pos(p.lo)+'%;width:'+pos(p.hi-p.lo)+'%;background:'+p.color+'"></span><span class="target-marker" style="left:'+pos(histGoal)+'%"></span><span class="dot" style="left:'+pos(p.med)+'%;background:'+p.color+'"></span></div><div class="range-values">'+(all?'<span>Мин. '+scaledMoney(p.lo)+'</span><b>Мед. '+scaledMoney(p.med)+'</b><span>Макс. '+scaledMoney(p.hi)+'</span>':'<b>'+money(p.med)+'</b>')+'</div></div>').join("");
+$("histAxis").innerHTML='<span>0 ₽</span><span>'+scaledMoney(max)+' ₽</span>';
+$("histNote").textContent="Цель: "+money(histGoal)+(real?" в ценах начала каждого периода. Взносы и изъятия по-прежнему фиксированы в номинальных рублях.":" в номинальных рублях.")+(mode==="take"?" Цель относится к капиталу, оставшемуся после изъятий.":"");
+$("histResultHead").textContent=all?"Медиана капитала":"Итог капитала";$("histHitHead").textContent=all?"Достигли цели":"Цель";
+$("histTable").innerHTML=stats.map(p=>'<tr><th><span style="color:'+p.color+'">●</span> '+p.name+'</th><td>'+percent(sd(p.r))+'</td><td>'+percent(cagr(p.r))+'</td><td>'+money(p.med)+'</td><td>'+ (all?p.hit+' из 14':p.hit?'Да':'Нет')+'</td>'+(mode==="take"?'<td>'+(all?p.unmet+' из 14':p.unmet?String(p.chosen[0].unmet)+' неполн.':'Все выполнены')+'</td>':'')+'</tr>').join("");
+histSeries=stats.map(p=>({name:p.name,color:p.color,values:p.rows.map(r=>r.value)}));$("histLegend").innerHTML=legend(histSeries)+ '<span><i class="swatch" style="background:#263844"></i>Цель</span>';
+if(!all)histIndex=Number(selected);drawHist()}
+function drawHist(){$("histPoint").value=String(histIndex);const labs=windowNames.map(s=>s.slice(2,4)+"–"+s.slice(7,9));lineChart("histChart",labs,histSeries,histIndex,i=>{histIndex=i;$("histWindow").value=String(i);renderHist()},i=>{if(histIndex!==i){histIndex=i;drawHist()}},{goal:histGoal});$("histRead").innerHTML=selectedRead(windowNames[histIndex],histSeries,histIndex)}
+const common=Array.from({length:95},(_,i)=>-15+25*i/94),lossA=[...common,11,12,13,14,15],lossB=[...common,12,25,40,55,80];
+let tailIndex=95;
+function varCalc(a,level){return {v:a[level-1],es:a.slice(level).reduce((s,x)=>s+x,0)/(100-level)}}
+function renderVaR(){const level=Number($("varLevel").value),capital=val("varCapital"),a=varCalc(lossA,level),b=varCalc(lossB,level);$("varResults").innerHTML=[["Портфель А",a,"green"],["Портфель Б",b,"rust"]].map(([label,v,cls])=>'<div class="tail-metric"><h3 class="'+cls+'">'+label+'</h3><dl><dt>VaR '+level+'%</dt><dd>'+percent(v.v,1)+'<small>'+money(v.v/100*capital)+'</small></dd><dt>Expected Shortfall</dt><dd>'+percent(v.es,1)+'<small>'+money(v.es/100*capital)+'</small></dd></dl></div>').join("");drawVar()}
+function drawVar(){$("varPoint").value=String(tailIndex+1);const canvas=$("varChart"),{ctx,w,h}=sizeCanvas(canvas),level=Number($("varLevel").value),left=39,right=8,top=15,bottom=30,pw=w-left-right,ph=h-top-bottom,bw=pw/15,y=v=>top+ph*(1-v/80);chartStates.varChart={draw:drawVar};if(!w||!h)return;ctx.fillStyle="#f9e3d4";const ti=Math.max(0,level-85);ctx.fillRect(left+bw*ti,top,bw*(15-ti),ph);ctx.font="11px system-ui";ctx.textBaseline="middle";
+for(let v=0;v<=80;v+=20){ctx.strokeStyle="#e0e7eb";ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(w-right,y(v));ctx.stroke();ctx.fillStyle="#60717b";ctx.textAlign="right";ctx.fillText(v+"%",left-6,y(v))}
+for(let i=0;i<15;i++){const idx=i+85,x=left+i*bw;for(const [a,c,k] of [[lossA,colors.green,0],[lossB,colors.rust,1]]){ctx.fillStyle=c;ctx.globalAlpha=idx===tailIndex?1:.82;const width=Math.max(2,bw*.36);const barx=x+bw*.1+k*bw*.4;ctx.fillRect(barx,y(a[idx]),width,y(0)-y(a[idx]));if(idx===tailIndex){ctx.strokeStyle="#263844";ctx.strokeRect(barx,y(a[idx]),width,y(0)-y(a[idx]))}ctx.globalAlpha=1}if(w>500||i%3===0||i===14){ctx.textAlign="center";ctx.fillStyle="#60717b";ctx.fillText(String(idx+1),x+bw/2,h-12)}}
+const ind=e=>85+Math.max(0,Math.min(14,Math.floor((e.clientX-canvas.getBoundingClientRect().left-left)/bw)));canvas.onclick=e=>{tailIndex=ind(e);drawVar()};canvas.onpointermove=e=>{if(e.pointerType==="mouse"&&tailIndex!==ind(e)){tailIndex=ind(e);drawVar()}};
+$("varRead").innerHTML='<span><b>Сценарий '+(tailIndex+1)+' из 100</b></span><span style="color:'+colors.green+'">А: <b>'+percent(lossA[tailIndex])+'</b></span><span style="color:'+colors.rust+'">Б: <b>'+percent(lossB[tailIndex])+'</b></span>'}
+$("annualTable").innerHTML=years.map((year,i)=>'<tr><th>'+year+'</th>'+[stocks,mix,bonds,infl].map(a=>'<td>'+percent(a[i])+'</td>').join("")+'</tr>').join("");
+for(const [ids,fn] of [[["toyStart","toyMode","toyFlow"],renderToy],[["seqStart","seqMode","seqFlow"],renderSeq],[["histStart","histMode","histFlow","histGoal","histReal","histWindow"],renderHist],[["varLevel","varCapital"],renderVaR]])ids.forEach(id=>$(id).addEventListener("input",fn));
+$("toyPoint").addEventListener("input",()=>{toyIndex=Number($("toyPoint").value);drawToy()});
+$("seqPoint").addEventListener("input",()=>{seqIndex=Number($("seqPoint").value);drawSeq()});
+$("histPoint").addEventListener("input",()=>{histIndex=Number($("histPoint").value);drawHist()});
+$("varPoint").addEventListener("input",()=>{tailIndex=Number($("varPoint").value)-1;drawVar()});
+renderToy();renderSeq();renderHist();renderVaR();
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawToy();drawSeq();drawHist();drawVar()},80)});
+</script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
