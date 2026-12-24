@@ -165,10 +165,10 @@ body.printing-bondrisk #bondRiskPrint{display:block!important}
   <div class="btn-row" id="floatBaseBar" style="margin-top:0.5rem;align-items:center;gap:12px;flex-wrap:wrap">
     <span style="font-size:0.74rem;color:var(--text2)">Базовые ставки для флоатеров:</span>
     <label style="font-size:0.74rem;color:var(--text2);display:flex;align-items:center;gap:5px">Ключевая, %
-      <input type="text" id="keyRateFloat" inputmode="decimal" value="20" style="width:62px;font-family:var(--mono);font-size:0.82rem;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);text-align:right">
+      <input type="text" id="keyRateFloat" inputmode="decimal" value="" placeholder="—" style="width:62px;font-family:var(--mono);font-size:0.82rem;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);text-align:right">
     </label>
     <label style="font-size:0.74rem;color:var(--text2);display:flex;align-items:center;gap:5px">RUONIA, %
-      <input type="text" id="ruoniaFloat" inputmode="decimal" value="19.5" style="width:62px;font-family:var(--mono);font-size:0.82rem;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);text-align:right">
+      <input type="text" id="ruoniaFloat" inputmode="decimal" value="" placeholder="—" style="width:62px;font-family:var(--mono);font-size:0.82rem;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);text-align:right">
     </label>
     <span style="font-size:0.68rem;color:var(--text3);max-width:360px;line-height:1.35">Нужны только при наличии флоатеров. В строке флоатера выберите базу (КС/RUONIA) и впишите надбавку из условий выпуска (ΣКС + 6% → база КС, надбавка 6).</span>
   </div>
@@ -511,11 +511,11 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
 // ===== Базовые ставки для флоатеров =====
 function getKeyRate(){
   var v=parseFloat((document.getElementById('keyRateFloat')?.value||'').replace(',','.'));
-  return (isFinite(v)&&v>0)?v:14.5;
+  return (isFinite(v)&&v>0)?v:NaN;
 }
 function getRuonia(){
   var v=parseFloat((document.getElementById('ruoniaFloat')?.value||'').replace(',','.'));
-  return (isFinite(v)&&v>0)?v:14.17;
+  return (isFinite(v)&&v>0)?v:NaN;
 }
 
 // Метрики флоатера: спред = надбавка(margin) + дисконтная маржа(DM из грязной цены).
@@ -1373,6 +1373,7 @@ async function run(){
 
     // Пересчёт купона флоатеров ДО итогов: купон = (база КС/RUONIA + надбавка)% от номинала.
     // COUPONPERCENT у флоатера = 0, поэтому берём ставку из контрола базы/надбавки в строке.
+    window._floatNoBase=[];
     bonds.forEach(b=>{
       if(b.isRub && b.couponType==='float'){
         const row=b.qtyRow||b.row;
@@ -1382,7 +1383,8 @@ async function run(){
         let baseRate=getKeyRate();
         if(baseSel && baseSel.value==='ruonia')baseRate=getRuonia();
         const m=marginInp?parseFloat((marginInp.value||'').replace(',','.')):NaN;
-        if(isFinite(m)){
+        if(isFinite(m)&&!isFinite(baseRate)){window._floatNoBase.push(b.shortname);}
+        if(isFinite(m)&&isFinite(baseRate)){
           const floatRate=baseRate+m;
           b.couponRate=floatRate;
           b.annualCoupon=b.faceValue*floatRate/100;
@@ -1539,7 +1541,7 @@ async function run(){
         if(baseSel && baseSel.value==='ruonia')baseRate=getRuonia();
         if(marginInp){const m=parseFloat((marginInp.value||'').replace(',','.'));if(isFinite(m))marginPct=m;}
         const dirty=b.price/100*b.faceValue+b.nkd;
-        try{ b.credit=computeFloaterMetrics(b,dirty,baseRate,marginPct); }catch(e){ b.credit=null; }
+        try{ b.credit=(isFinite(baseRate)&&isFinite(marginPct))?computeFloaterMetrics(b,dirty,baseRate,marginPct):null; }catch(e){ b.credit=null; }
       }
     });
 
@@ -1856,6 +1858,10 @@ async function run(){
     let statusMsg='Загружено '+bonds.length+' облигаций · стоимость '+Math.round(totalValue).toLocaleString('ru-RU')+' ₽ · YTM '+wYTM.toFixed(2)+'% · дюрация '+wDuration.toFixed(2)+' лет';
     if(window._maturedBonds && window._maturedBonds.length>0){
       statusMsg+=' · Исключены (погашены): '+window._maturedBonds.map(m=>m.name).join(', ');
+    }
+    if(window._floatNoBase && window._floatNoBase.length>0){
+      st.className='status';
+      statusMsg+=' · не задана базовая ставка — купон не посчитан: '+window._floatNoBase.join(', ');
     }
     st.textContent=statusMsg;
 
