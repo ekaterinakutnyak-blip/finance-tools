@@ -272,7 +272,13 @@
   </url>
   <url>
     <loc>https://investtools.pro/articles/krivaya-dohodnosti-ofz.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://investtools.pro/articles/chto-takoe-ofz.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
