@@ -58,7 +58,7 @@ ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   <p class="kicker">Портфель-идея · публичное наблюдение</p>
   <h1>Карта роста: портфель стран</h1>
   <p class="sub">Не список самых быстрых экономик, а 13 доступных биржевых фондов: крупные рынки + страновые ставки, 50/50.</p>
-  <p class="meta">Дата фиксации состава и цен: 14 октября 2026 года · обновлено 20.12.2026 по ценам закрытия 18 декабря 2026 года. Бенчмарк живого наблюдения — ACWI.</p>
+  <p class="meta">Дата фиксации состава и цен: 14 октября 2026 года · обновлено 26.12.2026 по ценам закрытия 24 декабря 2026 года. Бенчмарк живого наблюдения — ACWI.</p>
   <div class="disc">Это исследовательский модельный портфель, а не индивидуальная инвестиционная рекомендация. Рост ВВП не равен доходности ETF: между экономикой и инвестором стоят цена входа, валюта, секторный состав фонда, государство и права акционера.</div>
 
   <h2>Идея</h2>
@@ -114,17 +114,17 @@ ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   </div>
 
   <h2>Живой портфель</h2>
-  <p style="color:var(--ink2);font-size:13.5px">Условный капитал <b>$100 000</b>, вложенный 14 октября 2026 года. Все цены в таблицах ниже — <b>закрытие 18 декабря 2026 года</b>, прошло шестьдесят пять дней. Колонка «Выплата» — деньги, которые фонды распределили держателям 18 декабря: они ушли из цены пая, но не из результата, поэтому доходность считается по цене вместе с выплатой. Это ещё не результат портфеля — но уже видно, кто двигает его в разные стороны.</p>
+  <p style="color:var(--ink2);font-size:13.5px">Условный капитал <b>$100 000</b>, вложенный 14 октября 2026 года. Все цены в таблицах ниже — <b>закрытие 24 декабря 2026 года</b>, прошёл семьдесят один день. Колонка «Выплата» — деньги, которые фонды распределили держателям с 15 декабря: они ушли из цены пая, но не из результата, поэтому доходность считается по цене вместе с выплатой. Это ещё не результат портфеля — но уже видно, кто двигает его в разные стороны.</p>
   <div class="card">
     <p class="sect">Крупные рынки · 50%</p>
-    <div class="tblwrap"><table class="trk"><thead><tr><th>Тикер · фонд</th><th>Роль</th><th class="r">Доля</th><th class="r">Старт<br>14.10</th><th class="r">Цена<br>18.12</th><th class="r">Выплата<br>15.12</th><th class="r">Доходн.</th></tr></thead><tbody id="coreRows"></tbody></table></div>
+    <div class="tblwrap"><table class="trk"><thead><tr><th>Тикер · фонд</th><th>Роль</th><th class="r">Доля</th><th class="r">Старт<br>14.10</th><th class="r">Цена<br>24.12</th><th class="r">Выплата<br>с 15.12</th><th class="r">Доходн.</th></tr></thead><tbody id="coreRows"></tbody></table></div>
   </div>
   <div class="card">
     <p class="sect">Страновые ставки · 50%</p>
-    <div class="tblwrap"><table class="trk"><thead><tr><th>Тикер · фонд</th><th>Роль</th><th class="r">Доля</th><th class="r">Старт<br>14.10</th><th class="r">Цена<br>18.12</th><th class="r">Выплата<br>15.12</th><th class="r">Доходн.</th></tr></thead><tbody id="betRows"></tbody></table></div>
+    <div class="tblwrap"><table class="trk"><thead><tr><th>Тикер · фонд</th><th>Роль</th><th class="r">Доля</th><th class="r">Старт<br>14.10</th><th class="r">Цена<br>24.12</th><th class="r">Выплата<br>с 15.12</th><th class="r">Доходн.</th></tr></thead><tbody id="betRows"></tbody></table></div>
   </div>
   <div class="card">
-    <p class="sect">Итог с фиксации 14.10.2026 &mdash; по ценам 18 декабря 2026, с выплатами фондов</p>
+    <p class="sect">Итог с фиксации 14.10.2026 &mdash; по ценам 24 декабря 2026, с выплатами фондов</p>
     <div class="metrics">
       <div class="metric"><div class="v" id="totalValue">$100 000</div><div class="l">стоимость портфеля</div></div>
       <div class="metric"><div class="v" id="totalReturn">0,0%</div><div class="l">общая доходность</div></div>
@@ -134,7 +134,30 @@ ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     <p class="note"><b>Против мирового рынка.</b> С 14 октября портфель потерял <b>6,51%</b>, мировой фонд ACWI &mdash; <b>5,65%</b> ($158,98 &rarr; $149,01 плюс выплата $0,99). Отставание &mdash; 0,86 п.п. За эти две недели портфель потерял <b>1,54%</b>, ACWI &mdash; <b>0,91%</b>. Обе цифры считаются одинаково: цена пая плюс выплата 15 декабря. До фиксации портфель сравнивался с S&amp;P 500; теперь ориентир &mdash; глобальный рынок.</p>
   </div>
 
-  <h2 id="movers">Что двигало &middot; почему падение цены пая &mdash; не весь результат</h2>
+  <h2 id="movers">Что двигало &middot; мир вырос сильнее портфеля</h2>
+  <p style="color:var(--ink2);font-size:13.5px;margin:.2em 0 10px"><b>Портфель стоит $93 988: +0,53% за неделю против +1,96% у ACWI.</b> Выросли восемь фондов из тринадцати, но важнее то, сколько весили победители и проигравшие. С фиксации &minus;6,01% против &minus;3,80% у ACWI; отставание выросло до <b>2,21 п.п.</b></p>
+
+  <p class="sect" style="margin-top:22px">Что происходило на рынке</p>
+
+  <div class="disc">На рождественской неделе мировой рынок вырос почти на 2%, но общего подъёма по странам не было. Во вторник инвесторы продавали полупроводники: Конгресс США одобрил законопроект об ужесточении экспортного контроля, который затрагивает и передовые чипы, и оборудование для их производства. Индекс SOX потерял <b>4,57%</b> за день и <b>4,43%</b> за неделю. В среду пришла другая новость: США и Китай продлили торговое перемирие на полгода, до 10 июля. Это поддержало широкий рынок, но не сняло вопрос об ограничениях на чипы. S&amp;P 500 закончил неделю ростом на <b>1,78%</b>, глобальный фонд ACWI — на <b>1,96%</b>. <a href="https://live.euronext.com/en/financial-news/stocks-get-christmas-lift-us-china-trade-truce-dollar-firm" target="_blank" rel="noopener">Reuters о мировых рынках</a> &middot; <a href="https://www.investing.com/indices/phlx-semiconductor-historical-data" target="_blank" rel="noopener">Котировки SOX</a> &middot; <a href="https://stockanalysis.com/etf/acwi/history/" target="_blank" rel="noopener">Котировки ACWI</a></div>
+
+  <p class="sect" style="margin-top:22px">Тайвань и Вьетнам забрали неделю</p>
+
+  <div class="disc" style="border-left-color:var(--warn)">Тайвань хорошо показывает, как сработали обе новости. После двух дней распродажи местный TAIEX отскочил в четверг на 2,06%, но закончил неделю в минусе. Наш долларовый фонд <b>EWT потерял 3,98%</b> — худший результат из тринадцати. Это тот же риск, который на этой неделе проявился в ASML и Teradyne: бумаги находятся в разных портфелях, но зависят от одной полупроводниковой цепочки. <a href="https://focustaiwan.tw/business/202612220015" target="_blank" rel="noopener">Focus Taiwan о распродаже</a> &middot; <a href="https://www.taiwannews.com.tw/news/6493114" target="_blank" rel="noopener">Taiwan News об отскоке</a></div>
+
+  <div class="disc" style="border-left-color:var(--warn)">Во Вьетнаме причина была местной. В четверг VN-Index упал на <b>2,15%</b> и закрылся на минимуме с августа 2025 года. Снижались банки и девелоперы; Vingroup и Vinhomes дали почти 28% дневного падения индекса. Обе компании — крупные позиции VNM. По цене пая фонд потерял 4,77%, но с выплатой — <b>3,37%</b>. Это меньше, чем у Тайваня, но из-за большего веса именно Вьетнам сильнее всего потянул портфель вниз: <b>&minus;0,28 п.п.</b> <a href="https://bizhub.vietnamnews.vn/vn-index-hits-lowest-close-in-more-than-one-year-post421457.html" target="_blank" rel="noopener">Vietnam News о сессии 24 декабря</a> &middot; <a href="https://www.vaneck.com/us/en/investments/vietnam-etf-vnm/overview/" target="_blank" rel="noopener">Состав и выплаты VNM</a></div>
+
+  <p class="sect" style="margin-top:22px">Что держало портфель</p>
+
+  <div class="disc" style="border-left-color:var(--green)">На другом полюсе — <b>Польша +3,65%</b> и <b>Мексика +3,40%</b>. Росли и местные индексы: польский WIG20 прибавил 1,86% за три предпраздничные сессии, мексиканский IPC — больше 1% за неделю. Два фонда вместе принесли портфелю <b>0,52 п.п.</b>, но почти весь этот вклад забрали Вьетнам и Тайвань. Индия добавила к потерям ещё 0,18 п.п. <a href="https://bossa.pl/analizy/komentarze/adam-stanczak/komentarz-po-sesji-swiateczne-wyciszenie-0" target="_blank" rel="noopener">Обзор торгов в Варшаве</a> &middot; <a href="https://www.eleconomista.com.mx/mercados/bmv-cierra-marginal-avance-jornada-navidena-reducida-semana-gano-20261224-850660.html" target="_blank" rel="noopener">Обзор торгов в Мексике</a></div>
+
+  <div class="disc" style="border-left-color:var(--blue)">Итог: <b>$93 988</b>, +0,53% за неделю против +1,96% у ACWI. Американский VTI дал <b>+1,68%</b> с выплатой, однако его стартовая доля в «Карте роста» — 12%, тогда как в ACWI на США приходится около двух третей. Это не значит, что весь рост мирового фонда сделали США. Это значит, что наш портфель гораздо сильнее зависит от того, что происходит за их пределами, и на этой неделе эта разница сыграла против нас. С фиксации <b>&minus;6,01%</b> против &minus;3,80% у ACWI; отставание выросло до <b>2,21 п.п.</b> ОАЭ остаются лидером с +19,6%, но Индия тоже сохраняет двузначный плюс: +10,8%. <a href="https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf" target="_blank" rel="noopener">Состав ACWI</a></div>
+
+  <div class="disc">Две новые выплаты за неделю: <b>VNM</b> — отсечка 21 декабря, выплата 23-го, $0,224 на пай, или $109,47 на портфель; <b>VTI</b> — отсечка 22 декабря, выплата 24-го, $1,1246 на пай, или $35,76. Накопленные выплаты фондов — <b>$2 178,38</b>, стоимость паёв — <b>$91 809,34</b>. KSA заплатил 21 декабря, но отсечка была 15-го, и эта сумма уже учтена в прошлой точке. <a href="https://www.vaneck.com/us/en/investments/vietnam-etf-vnm/overview/" target="_blank" rel="noopener">VanEck</a> &middot; <a href="https://stockanalysis.com/etf/vti/dividend/" target="_blank" rel="noopener">История выплат VTI</a> &middot; <a href="https://www.ishares.com/us/products/271542/ishares-msci-saudi-arabia-etf-ksa" target="_blank" rel="noopener">iShares KSA</a></div>
+
+
+<details class="tbl"><summary>Архив наблюдения &mdash; предыдущие недели</summary>
+<h3>Неделя 4 &rarr; 18 декабря &middot; почему падение цены пая &mdash; не весь результат</h3>
   <p style="color:var(--ink2);font-size:13.5px;margin:.2em 0 10px"><b>За две недели «Карта роста» потеряла 1,54% и закончила период на $93 494.</b> Из них <b>$91 460</b> &mdash; стоимость паёв, ещё <b>$2 033</b> &mdash; денежные выплаты фондов. Мировой фонд ACWI снизился на <b>0,91%</b>, тоже с учётом выплаты. Разница &mdash; 0,63 п.п. не в нашу пользу. Главный минус дали Корея и Тайвань, но если смотреть только на котировки их ETF, падение кажется в несколько раз больше, чем было для держателя паёв. <a href="https://stockanalysis.com/etf/acwi/history/" target="_blank" rel="noopener">Котировки ACWI</a> &middot; <a href="https://stockanalysis.com/etf/acwi/dividend/" target="_blank" rel="noopener">Выплата ACWI</a></p>
 
   <p class="sect" style="margin-top:22px">Сначала ставка и доллар, затем отскок чипов</p>
@@ -164,9 +187,9 @@ ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 
   <div class="disc" style="border-left-color:var(--blue)"><b>С фиксации 14 октября портфель потерял 6,51% против 5,65% у ACWI &mdash; отставание около 0,86 п.п.</b> Два разных страновых фонда &mdash; не обязательно два независимых риска: когда рынок переоценивает перспективы полупроводников, Корея и Тайвань могут падать одновременно. А крупные выплаты меняют то, как это падение выглядит на графике, но не устраняют сам риск. <a href="https://stockanalysis.com/etf/acwi/history/" target="_blank" rel="noopener">Закрытия ACWI</a></div>
 
-  <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Обновлено 20.12.2026; цены &mdash; закрытие 18 декабря, период с фиксации 14.10.2026. Это research-наблюдение, а не инвестиционная рекомендация.</p>
+  <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Обновлено 26.12.2026; цены &mdash; закрытие 24 декабря, период с фиксации 14.10.2026. Это research-наблюдение, а не инвестиционная рекомендация.</p>
 
-<details class="tbl"><summary>Архив наблюдения &mdash; предыдущие недели</summary>
+
 <h3>Неделя 27 ноября &rarr; 4 декабря &middot; Корея и Тайвань вытянули неделю, Бразилия и Китай забрали плюс</h3>
   <p style="color:var(--ink2);font-size:13.5px;margin:.2em 0 10px">Корея и Тайвань вытянули неделю, Бразилия и Китай забрали большую часть этого плюса. Портфель вырос на <b>0,41%</b>, до <b>$94 958</b>. Крупные рынки прибавили <b>1,36%</b>, страновые ставки потеряли <b>0,51%</b>. Мировой фонд ACWI вырос на <b>0,53%</b>, хотя в пятницу отдал 1,28% на фоне новой распродажи американских акций, связанных с ИИ. Индекс S&amp;P 500 закончил неделю почти без изменений, и американская позиция в нашем портфеле тоже почти не сдвинулась: <b>VTI +0,14%</b>. На этот раз результат сделали рынки за пределами США. <a href="https://finance.yahoo.com/quote/ACWI/history/" target="_blank" rel="noopener">Котировки ACWI</a> &middot; <a href="https://finance.yahoo.com/quote/%5EGSPC/history/" target="_blank" rel="noopener">Итоги торгов в США</a></p>
   <p class="sect" style="margin-top:22px">🟢 Корея: фонд поддержки запустил отскок, экспорт чипов дал ему опору</p>
@@ -359,19 +382,19 @@ ym(109013741,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 
 <script>
 const holdings=[
- {s:'VTI',n:'Vanguard Total Stock Market',role:'США · базовый мировой двигатель',w:12,start:377.43,price:359.80,div:0,g:'core'},
- {s:'EWJ',n:'iShares MSCI Japan',role:'Япония · роботы, станки, реформа',w:8,start:96.11,price:88.63,div:0.34876,g:'core'},
- {s:'INDA',n:'iShares MSCI India',role:'Индия · масштаб и внутренний спрос',w:8,start:46.89,price:52.92,div:0,g:'core'},
- {s:'MCHI',n:'iShares MSCI China',role:'Китай · технологии и переоценка',w:8,start:51.39,price:46.41,div:0.61620,g:'core'},
- {s:'EWT',n:'iShares MSCI Taiwan',role:'Тайвань · передовые чипы',w:7,start:111.41,price:78.58,div:7.45200,g:'core'},
- {s:'EWY',n:'iShares MSCI South Korea',role:'Корея · память, батареи, экспорт',w:7,start:160.78,price:125.38,div:16.08168,g:'core'},
- {s:'VNM',n:'VanEck Vietnam',role:'Вьетнам · China Plus One',w:8,start:16.37,price:15.92,div:0,g:'bet'},
- {s:'EIDO',n:'iShares MSCI Indonesia',role:'Индонезия · потребитель и никель',w:7,start:11.63,price:10.11,div:0.22549,g:'bet'},
- {s:'KSA',n:'iShares MSCI Saudi Arabia',role:'Саудовская Аравия · Vision 2030',w:7,start:35.15,price:34.13,div:0.54730,g:'bet'},
- {s:'UAE',n:'iShares MSCI UAE',role:'ОАЭ · международный хаб',w:5,start:19.50,price:23.14,div:0.21721,g:'bet'},
- {s:'EWW',n:'iShares MSCI Mexico',role:'Мексика · nearshoring',w:7,start:72.53,price:68.88,div:1.15089,g:'bet'},
- {s:'EWZ',n:'iShares MSCI Brazil',role:'Бразилия · сырьё, банки, ставки',w:8,start:42.25,price:29.68,div:1.14217,g:'bet'},
- {s:'EPOL',n:'iShares MSCI Poland',role:'Польша · промышленность и ЕС',w:8,start:43.91,price:39.14,div:0.61512,g:'bet'}
+ {s:'VTI',n:'Vanguard Total Stock Market',role:'США · базовый мировой двигатель',w:12,start:377.43,price:364.72,div:1.12460,g:'core'},
+ {s:'EWJ',n:'iShares MSCI Japan',role:'Япония · роботы, станки, реформа',w:8,start:96.11,price:89.87,div:0.34876,g:'core'},
+ {s:'INDA',n:'iShares MSCI India',role:'Индия · масштаб и внутренний спрос',w:8,start:46.89,price:51.94,div:0.00000,g:'core'},
+ {s:'MCHI',n:'iShares MSCI China',role:'Китай · технологии и переоценка',w:8,start:51.39,price:47.6,div:0.61620,g:'core'},
+ {s:'EWT',n:'iShares MSCI Taiwan',role:'Тайвань · передовые чипы',w:7,start:111.41,price:75.45,div:7.45200,g:'core'},
+ {s:'EWY',n:'iShares MSCI South Korea',role:'Корея · память, батареи, экспорт',w:7,start:160.78,price:126.69,div:16.08168,g:'core'},
+ {s:'VNM',n:'VanEck Vietnam',role:'Вьетнам · China Plus One',w:8,start:16.37,price:15.16,div:0.22400,g:'bet'},
+ {s:'EIDO',n:'iShares MSCI Indonesia',role:'Индонезия · потребитель и никель',w:7,start:11.63,price:10.19,div:0.22549,g:'bet'},
+ {s:'KSA',n:'iShares MSCI Saudi Arabia',role:'Саудовская Аравия · Vision 2030',w:7,start:35.15,price:33.8,div:0.54730,g:'bet'},
+ {s:'UAE',n:'iShares MSCI UAE',role:'ОАЭ · международный хаб',w:5,start:19.50,price:23.11,div:0.21721,g:'bet'},
+ {s:'EWW',n:'iShares MSCI Mexico',role:'Мексика · nearshoring',w:7,start:72.53,price:71.22,div:1.15089,g:'bet'},
+ {s:'EWZ',n:'iShares MSCI Brazil',role:'Бразилия · сырьё, банки, ставки',w:8,start:42.25,price:30.32,div:1.14217,g:'bet'},
+ {s:'EPOL',n:'iShares MSCI Poland',role:'Польша · промышленность и ЕС',w:8,start:43.91,price:40.57,div:0.61512,g:'bet'}
 ];
 function fmtMoney(x){return '$'+x.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtPct(x){return (x>=0?'+':'')+x.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
