@@ -240,12 +240,12 @@ body.printing-bondrisk #bondRiskPrint{display:block!important}
   <div id="creditPerBondLabel" style="font-size:0.72rem;color:var(--text2);font-weight:500;margin-bottom:0.5rem">По каждой бумаге</div>
   <div class="matrix-wrap"><table class="weights" id="creditTable"></table></div>
   <div id="noteCreditMethod" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--surface2);font-size:0.7rem;color:var(--text3)">
-    Z-spread — параллельный сдвиг кривой КБД ОФЗ, при котором приведённая стоимость денежных потоков равна грязной цене. Для бумаг с офертой и для бумаг со скрытой офертой (фиксированы только ближайшие купоны) расчёт идёт к дате оферты/последнего фикс. купона. PD — risk-neutral вероятность дефолта из Z-spread при Recovery Rate 20%. Флоатеры с указанной надбавкой включены в анализ: их спред = надбавка + дисконт-маржа из цены. Валютные облигации и флоатеры без указанной надбавки в анализ не входят.
+    Z-spread — параллельный сдвиг кривой КБД ОФЗ, при котором приведённая стоимость денежных потоков равна грязной цене. Для бумаг с офертой и для бумаг со скрытой офертой (фиксированы только ближайшие купоны) расчёт идёт к дате оферты/последнего фикс. купона. PD — risk-neutral вероятность дефолта из Z-spread при Recovery Rate 20%. Флоатеры с указанной надбавкой включены в анализ: их спред = надбавка + дисконт-маржа из цены. Валютные облигации и флоатеры без указанной надбавки в анализ не входят. У флоатера фиксированной доходности к погашению нет, поэтому G-spread к ОФЗ для него не считается — в этой колонке стоит прочерк, а в колонке спреда помечена буквой «ф» другая величина: надбавка к базовой ставке плюс дисконт-маржа из цены. Сравнивать её со Z-spread фиксов можно, но это не одно и то же. Если спред не положительный, вероятность дефолта не оценивается: бумага торгуется не дороже сопоставимого госдолга, и модель в этой области не работает. «Не оценивается» здесь означает, что модель молчит, а не что риска нет.
   </div>
 </div>
 
 <div class="card hidden" id="stressCard">
-  <div class="card-title">Стресс-тест: изменение стоимости портфеля при сдвиге КС</div>
+  <div class="card-title">Стресс-тест: изменение стоимости портфеля при сдвиге рыночной доходности</div>
   <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap">
     <div class="field" style="width:180px">
       <label style="font-size:0.72rem;color:var(--text2)">Свой сдвиг ставки, бп</label>
@@ -502,9 +502,13 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
   // 7. PD из Z-spread (risk-neutral, RR=20%)
   const RR=0.20;
   const lambda=(zSpread/100)/(1-RR); // hazard rate (1/год)
-  const pdAnnual=1-Math.exp(-lambda);
-  const pdCum=1-Math.exp(-lambda*T_eff);
-  const expectedLoss=pdCum*(1-RR);
+  // Модель переводит спред в вероятность дефолта. При нулевом или отрицательном
+  // спреде она не работает: бумага торгуется не дороже госдолга, и «нулевой риск»
+  // из этого не следует — следует только то, что сравнение перестало быть осмысленным.
+  const _ok = zSpread>0;
+  const pdAnnual = _ok ? 1-Math.exp(-lambda) : null;
+  const pdCum    = _ok ? 1-Math.exp(-lambda*T_eff) : null;
+  const expectedLoss = _ok ? pdCum*(1-RR) : null;
 
   return {gSpread,zSpread,zSpreadBps:Math.round(zSpread*100),T_eff,horizonDate,hidden,pdAnnual,pdCum,lambda,expectedLoss,ofzRate,cfSum:cashFlows.reduce((s,cf)=>s+cf.total,0),numCF:cashFlows.length};
 }
@@ -667,11 +671,16 @@ function computeFloaterMetrics(b, dirtyPriceAbs, baseRatePct, marginPct){
   const fullSpread = marginPct + dm;   // в п.п.
   const RR=0.20;
   const lambda=(fullSpread/100)/(1-RR);
-  const pdAnnual=lambda>0?(1-Math.exp(-lambda)):0;
-  const pdCum=lambda>0?(1-Math.exp(-lambda*T)):0;
-  const expectedLoss=pdCum*(1-RR);
-  return {zSpread:fullSpread, zSpreadBps:Math.round(fullSpread*100), gSpread:fullSpread,
-    pdAnnual:(pdAnnual>0?pdAnnual:0), pdCum:(pdCum>0?pdCum:0), lambda, expectedLoss,
+  const _ok = fullSpread>0;
+  const pdAnnual = _ok ? 1-Math.exp(-lambda) : null;
+  const pdCum    = _ok ? 1-Math.exp(-lambda*T) : null;
+  const expectedLoss = _ok ? pdCum*(1-RR) : null;
+  // gSpread у флоатера НЕ считается: G-spread — это YTM минус доходность
+  // сопоставимой ОФЗ, а у флоатера фиксированной YTM нет. Здесь другая метрика —
+  // надбавка к базовой ставке плюс дисконт-маржа из цены. Ставить её в колонку
+  // G-spread нельзя: читатель решит, что это сравнение с госдолгом.
+  return {zSpread:fullSpread, zSpreadBps:Math.round(fullSpread*100), gSpread:null,
+    pdAnnual, pdCum, lambda, expectedLoss,
     dm, margin:marginPct, T_eff:T, horizonDate:horizon, couponPctFlat, isFloater:true};
 }
 
@@ -1297,9 +1306,16 @@ async function computePortfolioStats(items, progressCb){
     const valid=rubFix.filter(b=>b.credit&&b.credit.zSpread!==null);
     const vv=valid.reduce((s,b)=>s+b.marketValue,0);
     if(vv>0){
-      wZ=valid.reduce((s,b)=>s+b.marketValue*b.credit.zSpread,0)/vv;
-      wG=valid.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/vv;
-      wPDann=valid.reduce((s,b)=>s+b.marketValue*b.credit.pdAnnual,0)/vv;
+    wZ=valid.reduce((s,b)=>s+b.marketValue*b.credit.zSpread,0)/vv;
+      // G-spread есть только у бумаг с фиксированной доходностью — по ним и среднее.
+      const _gB=valid.filter(b=>b.credit.gSpread!=null);
+      const _gV=_gB.reduce((s,b)=>s+b.marketValue,0);
+      wG=_gV>0 ? _gB.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/_gV : null;
+      // PD усредняем только там, где модель его оценила.
+      const _pB=valid.filter(b=>b.credit.pdAnnual!=null);
+      const _pV=_pB.reduce((s,b)=>s+b.marketValue,0);
+      wPDann=_pV>0 ? _pB.reduce((s,b)=>s+b.marketValue*b.credit.pdAnnual,0)/_pV : null;
+      window._credCover={gV:_gV, pV:_pV, allV:vv, gN:_gB.length, pN:_pB.length, allN:valid.length};
     }
     valid.forEach(b=>{const bps=b.credit.zSpreadBps;
       if(bps<100)zones.premium+=b.marketValue;else if(bps<300)zones.quality+=b.marketValue;
@@ -1629,7 +1645,7 @@ async function run(){
         {l:'Доходность (YTM)',v:wYTM.toFixed(2)+'%',s:(_deadList.length?'без '+_deadList.length+' бум. с нерабочей доходностью':'средневзвешенная'),c:'hl'},
         {l:'Купонный доход/год',v:Math.round(totalAnnualCoupon).toLocaleString('ru-RU')+' ₽',s:'до вычета налогов',c:'hl'},
         {l:'Дюрация',v:wDuration.toFixed(2)+' лет',s:'средневзвешенная',c:'hl2'},
-        {l:'Мод. дюрация',v:wModDuration.toFixed(2),s:'чувствительность к ставке',c:'hl2'},
+        {l:'Мод. дюрация',v:wModDuration.toFixed(2),s:'чувствительность к доходности',c:'hl2'},
         {l:'Выпуклость',v:wConvexity.toFixed(1),s:'асимметрия к движению ставки',c:'hl2'},
         {l:'Текущая доходность',v:wCurrentYield.toFixed(2)+'%',s:'купон / цена',c:''}
       ];
@@ -1733,9 +1749,18 @@ async function run(){
       const valid=rubFix.filter(b=>b.credit&&b.credit.zSpread!==null);
       const validValue=valid.reduce((s,b)=>s+b.marketValue,0);
       const wZ=validValue>0?valid.reduce((s,b)=>s+b.marketValue*b.credit.zSpread,0)/validValue:0;
-      const wG=validValue>0?valid.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/validValue:0;
-      const wPDann=validValue>0?valid.reduce((s,b)=>s+b.marketValue*b.credit.pdAnnual,0)/validValue:0;
-      const wPDcum=validValue>0?valid.reduce((s,b)=>s+b.marketValue*b.credit.pdCum,0)/validValue:0;
+      // G-spread есть только у бумаг с фиксированной доходностью: у флоатера
+      // фиксированной YTM нет, сравнивать с кривой ОФЗ нечего. Среднее — по ним.
+      const _gB=valid.filter(b=>b.credit.gSpread!=null);
+      const _gV=_gB.reduce((s,b)=>s+b.marketValue,0);
+      const wG=_gV>0 ? _gB.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/_gV : null;
+      // PD усредняем только там, где модель его оценила: бумаги с неположительным
+      // спредом в среднее не идут, иначе нули занизят риск по всему портфелю.
+      const _pB=valid.filter(b=>b.credit.pdAnnual!=null);
+      const _pV=_pB.reduce((s,b)=>s+b.marketValue,0);
+      const wPDann=_pV>0 ? _pB.reduce((s,b)=>s+b.marketValue*b.credit.pdAnnual,0)/_pV : null;
+      const wPDcum =_pV>0 ? _pB.reduce((s,b)=>s+b.marketValue*b.credit.pdCum,0)/_pV : null;
+      window._credCover={gN:_gB.length, pN:_pB.length, allN:valid.length};
 
       // Распределение по зонам Z-spread (на основе рыночной стоимости в рубл. фикс-части)
       const zones={premium:0,quality:0,medium:0,vdo:0};
@@ -1754,9 +1779,15 @@ async function run(){
       // Summary metrics
       const csg=document.getElementById('creditSummary');csg.innerHTML='';
       const credCards=[
-        {label:'Средневзвеш. G-spread',val:(wG*100).toFixed(0)+' бп',sub:'YTM − КБД ОФЗ'},
+        {label:'Средневзвеш. G-spread',val:(wG!=null?(wG*100).toFixed(0)+' бп':'\u2014'),
+         sub:(window._credCover&&window._credCover.gN<window._credCover.allN
+              ? 'YTM − КБД ОФЗ · по '+window._credCover.gN+' из '+window._credCover.allN+' бум.'
+              : 'YTM − КБД ОФЗ')},
         {label:'Средневзвеш. Z-spread',val:(wZ*100).toFixed(0)+' бп',sub:'параллельный сдвиг КБД'},
-        {label:'Средневзвеш. PD (год)',val:(wPDann*100).toFixed(2)+'%',sub:'risk-neutral, RR 20%'}
+        {label:'Средневзвеш. PD (год)',val:(wPDann!=null?(wPDann*100).toFixed(2)+'%':'\u2014'),
+         sub:(window._credCover&&window._credCover.pN<window._credCover.allN
+              ? 'risk-neutral, RR 20% · по '+window._credCover.pN+' из '+window._credCover.allN+' бум.'
+              : 'risk-neutral, RR 20%')}
       ];
       credCards.forEach(c=>{
         csg.insertAdjacentHTML('beforeend',
@@ -1874,6 +1905,11 @@ async function run(){
         xc.innerHTML=xh;
       }
 
+      // Вероятность дефолта: при неположительном спреде модель молчит.
+      // Писать 0% нельзя — читатель прочтёт это как «риска нет».
+      const _pd=v=> v!=null ? (v*100).toFixed(2)+'%'
+        : '<span title="Спред не положительный: бумага торгуется не дороже сопоставимого госдолга, и модель вероятности дефолта в этой области не работает. Это не признак нулевого риска." style="color:var(--text3)">не оценивается</span>';
+
       // Per-bond table
       const ct=document.getElementById('creditTable');
       let chtml='<thead><tr><th>Бумага</th><th>YTM</th><th>G-spread</th><th>Z-spread</th><th>Горизонт</th><th>PD (год)</th><th>PD кум.</th><th>EL</th><th>Зона</th></tr></thead><tbody>';
@@ -1896,12 +1932,14 @@ async function run(){
             :c.horizonDate.toLocaleDateString('ru-RU');
         chtml+='<tr><td>'+b.shortname+'</td>'+
           '<td>'+b.ytm.toFixed(2)+'%</td>'+
-          '<td style="font-family:var(--mono)">'+Math.round(c.gSpread*100)+' бп</td>'+
-          '<td style="font-family:var(--mono)">'+c.zSpreadBps+' бп</td>'+
+          '<td style="font-family:var(--mono)">'+(c.gSpread!=null?Math.round(c.gSpread*100)+' бп'
+             :'<span title="У флоатера нет фиксированной доходности, поэтому G-spread к ОФЗ не считается" style="color:var(--text3)">\u2014</span>')+'</td>'+
+          '<td style="font-family:var(--mono)">'+c.zSpreadBps+' бп'
+             +(c.isFloater?'<span title="Для флоатера это надбавка к базовой ставке плюс дисконт-маржа из цены, а не Z-spread к ОФЗ" style="color:var(--text3);font-size:0.6rem"> ф</span>':'')+'</td>'+
           '<td style="font-size:0.72rem">'+horizonText+'</td>'+
-          '<td>'+(c.pdAnnual*100).toFixed(2)+'%</td>'+
-          '<td>'+(c.pdCum*100).toFixed(2)+'%</td>'+
-          '<td>'+(c.expectedLoss*100).toFixed(2)+'%</td>'+
+          '<td>'+_pd(c.pdAnnual)+'</td>'+
+          '<td>'+_pd(c.pdCum)+'</td>'+
+          '<td>'+_pd(c.expectedLoss)+'</td>'+
           '<td>'+zoneTag+'</td></tr>';
       });
       ct.innerHTML=chtml+'</tbody>';
@@ -2126,10 +2164,13 @@ async function run(){
       const _vv=_valid.reduce((s,b)=>s+b.marketValue,0);
       const _wZ=_valid.reduce((s,b)=>s+b.marketValue*b.credit.zSpread,0)/_vv;
       const _wG=_valid.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/_vv;
-      const _wPD=_valid.reduce((s,b)=>s+b.marketValue*(b.credit.pdAnnual||0),0)/_vv;
+      const _gB2=_valid.filter(b=>b.credit.gSpread!=null), _gV2=_gB2.reduce((s,b)=>s+b.marketValue,0);
+      const _pB2=_valid.filter(b=>b.credit.pdAnnual!=null), _pV2=_pB2.reduce((s,b)=>s+b.marketValue,0);
+      const _wPD=_pV2>0?_pB2.reduce((s,b)=>s+b.marketValue*b.credit.pdAnnual,0)/_pV2:null;
       credit_summary={
-        g_spread:Math.round(_wG*100)+' бп', z_spread:Math.round(_wZ*100)+' бп',
-        pd_year:(_wPD*100).toFixed(2)+'%',
+        g_spread:(_gV2>0?Math.round(_gB2.reduce((s,b)=>s+b.marketValue*b.credit.gSpread,0)/_gV2*100)+' бп':'\u2014'),
+        z_spread:Math.round(_wZ*100)+' бп',
+        pd_year:(_wPD!=null?(_wPD*100).toFixed(2)+'%':'не оценивается'),
         note:'Анализ по '+_valid.length+' рублёвым бумагам со спредом ('+_fmt(_vv)+' \u20bd = '+(_vv/totalValue*100).toFixed(1)+'% портфеля). Фиксы \u2014 Z-spread к ОФЗ; флоатеры \u2014 надбавка + дисконт-маржа из цены.'
       };
       const _zones={premium:0,quality:0,medium:0,vdo:0};
@@ -2145,8 +2186,9 @@ async function run(){
         let hor=_date(cr.horizonDate||b.matDate||'');
         if(cr.hidden) hor+=' (оферта)';
         return {name:b.shortname||b.secid, ytm:+b.ytm.toFixed(2),
-          g_spread:Math.round(cr.gSpread*100)+' бп', z_spread:Math.round(cr.zSpread*100)+' бп',
-          horizon:hor, pd_year:cr.pdAnnual!=null?(cr.pdAnnual*100).toFixed(2)+'%':'\u2014',
+          g_spread:(cr.gSpread!=null?Math.round(cr.gSpread*100)+' бп':'\u2014'),
+          z_spread:Math.round(cr.zSpread*100)+' бп'+(cr.isFloater?' ф':''),
+          horizon:hor, pd_year:cr.pdAnnual!=null?(cr.pdAnnual*100).toFixed(2)+'%':'не оценивается',
           pd_cum:cr.pdCum!=null?(cr.pdCum*100).toFixed(2)+'%':'\u2014',
           el:cr.expectedLoss!=null?(cr.expectedLoss*100).toFixed(2)+'%':'\u2014', zone};
       });
