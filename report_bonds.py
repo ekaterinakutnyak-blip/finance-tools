@@ -15,7 +15,7 @@ from reportlab.lib.units import mm
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
-                                TableStyle, Image, PageBreak)
+                                TableStyle, Image, PageBreak, KeepTogether)
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -57,6 +57,21 @@ class Position(BaseModel):
     value: str; ytm: Optional[float]=None; coupon_year: str=""
     duration: Optional[float]=None; convexity: Optional[float]=None
     price: Optional[float]=None; maturity: str=""
+    # рейтинги
+    rating: Optional[str]=None          # итоговая буква (худшая из агентств)
+    rating_n: Optional[int]=None        # сколько агентств оценивают
+    rating_move: Optional[str]=None     # up | down | None
+    rating_flag: Optional[str]=None     # pir | default | None
+    dead: Optional[bool]=False          # исключена из средней доходности
+
+class DeadRow(BaseModel):
+    name: str; weight: str=""; ytm: str=""; reason: str=""
+
+class CrossRow(BaseModel):
+    rating: str; cells: List[str]=[]; flags: List[str]=[]; total: str=""
+
+class MoveRow(BaseModel):
+    name: str; move: str=""; detail: str=""; dir: Optional[str]=None
 
 class StressCell(BaseModel):
     shift: int; pct: float; rub: str
@@ -87,6 +102,20 @@ class BondReport(BaseModel):
     credit_rows: List[CreditRow]=[]
     chart_coupons: Optional[str]=None
     coupons_note: Optional[str]=""
+    # ---- рейтинги и «неживая» доходность ----
+    ytm_all: Optional[str]=None
+    dead_note: Optional[str]=""
+    dead_warn: Optional[str]=""
+    dead_rows: List[DeadRow]=[]
+    cross_head: List[str]=[]
+    cross_rows: List[CrossRow]=[]
+    cross_note: Optional[str]=""
+    cross_flags: List[str]=[]
+    moves: List[MoveRow]=[]
+    moves_note: Optional[str]=""
+    ratings_note: Optional[str]=""
+    note_coupon_type: Optional[str]=""      # как определяется тип купона
+    note_credit_method: Optional[str]=""
 
 
 import re as _re
@@ -220,14 +249,76 @@ def build_pdf(p: BondReport) -> io.BytesIO:
         wrap.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP")]))
         story.append(wrap)
 
+    # ---- КАК ОПРЕДЕЛЯЕТСЯ ТИП КУПОНА ----
+    if p.note_coupon_type:
+        story.append(Spacer(1,3*mm))
+        story.append(Paragraph(p.note_coupon_type, st["small"]))
+
+    # ---- ДОХОДНОСТЬ: ЧТО НЕ ВОШЛО В СРЕДНЮЮ ----
+    if p.dead_rows:
+        blk=[Spacer(1,5*mm), Paragraph("Доходность портфеля: что не вошло в среднюю", st["h2"])]
+        if p.dead_note:
+            blk.append(Paragraph(p.dead_note, st["small"]))
+        if p.dead_warn:
+            blk.append(Paragraph('<font color="#B03030">'+p.dead_warn+'</font>', st["small"]))
+        blk.append(Spacer(1,2.5*mm))
+        rows=[["Бумага","Доля","YTM","Почему исключена"]]
+        for d in p.dead_rows:
+            rows.append([d.name, d.weight, d.ytm, d.reason])
+        dt_=Table(rows,colWidths=[CW*w*mm for w in [0.17,0.07,0.09,0.44]],repeatRows=1,hAlign="LEFT")
+        dt_.setStyle(TableStyle([
+            ("BACKGROUND",(0,0),(-1,0),GREEN),("TEXTCOLOR",(0,0),(-1,0),colors.white),
+            ("FONTNAME",(0,0),(-1,0),FONT_B),("FONTNAME",(0,1),(-1,-1),FONT),
+            ("FONTSIZE",(0,0),(-1,-1),7.3),
+            ("ALIGN",(1,0),(2,-1),"RIGHT"),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+            ("TEXTCOLOR",(2,1),(2,-1),RED),
+            ("TOPPADDING",(0,0),(-1,-1),3.5),("BOTTOMPADDING",(0,0),(-1,-1),3.5),
+            ("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,RED_LT]),
+        ]))
+        blk.append(dt_)
+        # короткую таблицу не разрывать между страницами, длинную пустить как есть
+        story.append(KeepTogether(blk) if len(p.dead_rows)<=12 else blk)
+
+    # ---- ЧТО ИЗМЕНИЛОСЬ В РЕЙТИНГАХ ----
+    if p.moves:
+        blk=[Spacer(1,5*mm), Paragraph("Что изменилось в рейтингах", st["h2"])]
+        if p.moves_note:
+            blk.append(Paragraph(p.moves_note, st["small"]))
+        blk.append(Spacer(1,2.5*mm))
+        rows=[["Бумага","Было \u2192 стало","Подробно"]]
+        for m in p.moves:
+            rows.append([m.name, m.move, m.detail])
+        mt_=Table(rows,colWidths=[CW*w*mm for w in [0.17,0.17,0.43]],repeatRows=1,hAlign="LEFT")
+        mstyle=[
+            ("BACKGROUND",(0,0),(-1,0),GREEN),("TEXTCOLOR",(0,0),(-1,0),colors.white),
+            ("FONTNAME",(0,0),(-1,0),FONT_B),("FONTNAME",(0,1),(-1,-1),FONT),
+            ("FONTSIZE",(0,0),(-1,-1),7.3),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+            ("TEXTCOLOR",(2,1),(2,-1),TEXT2),
+            ("TOPPADDING",(0,0),(-1,-1),3.5),("BOTTOMPADDING",(0,0),(-1,-1),3.5),
+            ("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,SURF2]),
+        ]
+        for i,m in enumerate(p.moves, start=1):
+            if m.dir=="down": mstyle.append(("TEXTCOLOR",(1,i),(1,i),RED))
+            elif m.dir=="up": mstyle.append(("TEXTCOLOR",(1,i),(1,i),GREEN2))
+            if m.dir in ("up","down"): mstyle.append(("FONTNAME",(1,i),(1,i),FONT_B))
+        mt_.setStyle(TableStyle(mstyle))
+        blk.append(mt_)
+        story.append(KeepTogether(blk) if len(p.moves)<=12 else blk)
+
     # ---- ПОЗИЦИИ ----
     if p.positions:
         story.append(Paragraph("Позиции", st["h2"]))
-        head=["Бумага","Вал","Купон","Кол-во","Доля","Стоимость","YTM","Купон/год","Дюр.","Выпукл.","Цена","Погашение"]
+        head=["Бумага","Вал","Купон","Рейтинг","Кол-во","Доля","Стоимость","YTM","Купон/год","Дюр.","Выпукл.","Цена","Погашение"]
         rows=[head]
         for x in p.positions:
+            rt = x.rating or "\u2014"
+            if x.rating:
+                if x.rating_move=="up":     rt += " \u2191"
+                elif x.rating_move=="down": rt += " \u2193"
+                if x.rating_n and x.rating_n>1: rt += f" x{x.rating_n}"
+                if x.rating_flag in ("pir","default"): rt += " !"
             rows.append([
-                x.name, x.ccy, x.ctype,
+                x.name, x.ccy, x.ctype, rt,
                 f"{x.qty:g}", f"{x.weight:.1f}%", x.value,
                 f"{x.ytm:.2f}%" if x.ytm is not None else "—",
                 x.coupon_year,
@@ -238,22 +329,24 @@ def build_pdf(p: BondReport) -> io.BytesIO:
             ])
         if p.positions_total:
             t=p.positions_total
-            rows.append(["ИТОГО","","","",t.get("weight","100%"),t.get("value",""),
+            rows.append(["ИТОГО","","","","",t.get("weight","100%"),t.get("value",""),
                          t.get("ytm",""),t.get("coupon_year",""),t.get("duration",""),
                          t.get("convexity",""),"",""])
-        cw=[CW*w*mm for w in [0.13,0.045,0.06,0.06,0.05,0.10,0.06,0.09,0.05,0.06,0.07,0.10]]
+        cw=[CW*w*mm for w in [0.12,0.045,0.05,0.055,0.055,0.05,0.095,0.06,0.085,0.05,0.055,0.065,0.09]]
         pt=Table(rows,colWidths=cw,repeatRows=1)
         pstyle=[
             ("BACKGROUND",(0,0),(-1,0),GREEN),("TEXTCOLOR",(0,0),(-1,0),colors.white),
             ("FONTNAME",(0,0),(-1,0),FONT_B),("FONTNAME",(0,1),(-1,-1),FONT),
             ("FONTSIZE",(0,0),(-1,-1),7.3),
-            ("ALIGN",(3,0),(-1,-1),"RIGHT"),("ALIGN",(0,0),(0,-1),"LEFT"),
-            ("ALIGN",(1,0),(2,-1),"CENTER"),
+            ("ALIGN",(4,0),(-1,-1),"RIGHT"),("ALIGN",(0,0),(0,-1),"LEFT"),
+            ("ALIGN",(1,0),(3,-1),"CENTER"),
             ("VALIGN",(0,0),(-1,-1),"MIDDLE"),
             ("TOPPADDING",(0,0),(-1,-1),3.5),("BOTTOMPADDING",(0,0),(-1,-1),3.5),
             ("ROWBACKGROUNDS",(0,1),(-1,-2 if p.positions_total else -1),[colors.white,SURF2]),
             ("LINEBELOW",(0,0),(-1,0),1,GREEN),
         ]
+        for i,x in enumerate(p.positions, start=1):
+            if x.dead: pstyle.append(("BACKGROUND",(0,i),(-1,i),RED_LT))
         if p.positions_total:
             n=len(rows)-1
             pstyle+=[("BACKGROUND",(0,n),(-1,n),GREEN_LT),("FONTNAME",(0,n),(-1,n),FONT_B),
@@ -293,6 +386,38 @@ def build_pdf(p: BondReport) -> io.BytesIO:
                 ("TEXTCOLOR",(2,0),(2,-1),TEXT2),
                 ("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)]))
             story.append(zt); story.append(Spacer(1,4*mm))
+        # ---- РЕЙТИНГ ПРОТИВ СПРЕДА ----
+        if p.cross_rows:
+            blk=[Paragraph("Рейтинг против спреда", st["body"])]
+            if p.cross_note:
+                blk.append(Paragraph(p.cross_note, st["small"]))
+            blk.append(Spacer(1,2.5*mm))
+            rows=[["Рейтинг"]+list(p.cross_head)+["всего"]]
+            for r in p.cross_rows:
+                rows.append([r.rating]+list(r.cells)+[r.total])
+            ncol=len(rows[0])
+            xt_=Table(rows,colWidths=[CW*0.14*mm]+[CW*0.10*mm]*(ncol-1),repeatRows=1,hAlign="LEFT")
+            xstyle=[
+                ("BACKGROUND",(0,0),(-1,0),GREEN),("TEXTCOLOR",(0,0),(-1,0),colors.white),
+                ("FONTNAME",(0,0),(-1,0),FONT_B),("FONTNAME",(0,1),(-1,-1),FONT),
+                ("FONTNAME",(0,1),(0,-1),FONT_B),
+                ("FONTSIZE",(0,0),(-1,-1),7.3),
+                ("ALIGN",(1,0),(-1,-1),"RIGHT"),("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+                ("TOPPADDING",(0,0),(-1,-1),3.5),("BOTTOMPADDING",(0,0),(-1,-1),3.5),
+                ("GRID",(0,0),(-1,-1),0.4,BORDER),
+            ]
+            for ri,r in enumerate(p.cross_rows, start=1):
+                for ci,fl in enumerate(r.flags, start=1):
+                    if fl=="worse":   xstyle.append(("BACKGROUND",(ci,ri),(ci,ri),RED_LT))
+                    elif fl=="tight": xstyle.append(("BACKGROUND",(ci,ri),(ci,ri),GOLD_LT))
+            xt_.setStyle(TableStyle(xstyle))
+            blk.append(xt_)
+            for fl in p.cross_flags:
+                blk.append(Spacer(1,1.5*mm))
+                blk.append(Paragraph(fl, st["small"]))
+            story.append(KeepTogether(blk))
+            story.append(Spacer(1,4*mm))
+
         # таблица по бумагам
         if p.credit_rows:
             story.append(Paragraph("По каждой бумаге", st["body"]))
@@ -314,6 +439,9 @@ def build_pdf(p: BondReport) -> io.BytesIO:
                 ("LINEBELOW",(0,0),(-1,0),1,GREEN)]
             ct.setStyle(TableStyle(cstyle))
             story.append(ct)
+            if p.note_credit_method:
+                story.append(Spacer(1,3*mm))
+                story.append(Paragraph(p.note_credit_method, st["small"]))
 
     # ---- СТРЕСС-ТЕСТ (плашки) ----
     if p.stress:
@@ -354,6 +482,9 @@ def build_pdf(p: BondReport) -> io.BytesIO:
         if p.coupons_note:
             story.append(Spacer(1,2*mm))
             story.append(Paragraph(p.coupons_note, st["small"]))
+    if p.ratings_note:
+        story.append(Spacer(1,3*mm))
+        story.append(Paragraph(p.ratings_note, st["small"]))
 
     doc.build(story, onFirstPage=_watermark, onLaterPages=_watermark)
     buf.seek(0); return buf
