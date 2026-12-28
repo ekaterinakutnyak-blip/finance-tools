@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Пост · ОФЗ или вклад 28.12.2026</title>
+<style>
+ body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:700px;margin:24px auto;padding:0 18px;color:#1a1a1a}
+ #btn{display:block;width:100%;padding:16px;font-size:17px;font-weight:600;color:#fff;background:#2d7a4f;
+      border:0;border-radius:10px;cursor:pointer;margin-bottom:10px}
+ #btn:hover{background:#246340}
+ #msg{min-height:22px;font-size:14px;color:#2d7a4f;margin-bottom:18px;text-align:center}
+ .hint{background:#fff6e0;border-left:4px solid #e0a800;padding:10px 14px;margin:0 0 20px;font-size:14px;line-height:1.5}
+ a{color:#1a6dd6}
+ #post{border-top:1px solid #e3e3e0;padding-top:18px}
+ .meta{margin-top:26px;padding-top:14px;border-top:1px solid #e3e3e0;font-size:13px;color:#777}
+</style>
+<button id="btn">Скопировать пост</button>
+<div id="msg"></div>
+<div class="hint">Сначала залей статью, витрину и карту сайта, проверь, что ссылка открывается, — и только потом публикуй. Иначе читатели упрутся в 404. Название статьи в конце вставится живой ссылкой, к ней прицепится превью.</div>
+<div id="post">🏛️ ОФЗ или вклад: что выгоднее?<br>
+<br><br>
+Два человека вложили по 100 тысяч рублей в длинные государственные облигации. Оба на пять лет. Оба реинвестировали полученный доход. Первый получил 212 627 рублей, второй — 91 720.<br>
+<br><br>
+Разница между ними одна: первый начал в декабре 2014 года, второй — в декабре 2019-го.<br>
+<br><br>
+Новая статья о том, что стоит за этим разбросом, и о вопросе, который мне задают чаще остальных: держать деньги на вкладе или купить ОФЗ.<br>
+<br><br>
+Что внутри<br>
+<br><br>
+Четыре депозитные стратегии против четырёх сегментов ОФЗ и инфляции, вся история с 2014 года. Интерактивный расчёт: выбираете дату начала, срок и сумму — и видите, что стало бы с вашими деньгами в каждой из восьми стратегий.<br>
+<br><br>
+Отдельно то, чего обычно не считают. Индекс длинных ОФЗ и облигация, купленная до погашения, — разные вещи. В одном и том же периоде инвестор в конкретную бумагу получил 247 тысяч рублей, а вложившийся в индекс длинных ОФЗ — 165. Я разобрала двенадцать выпусков, которые уже погасились.<br>
+<br><br>
+И проверка: были ли признаки, заметные до покупки. Два спреда с кривой доходности дали 17 из 17 и 9 из 9 — результат, из которого очень хочется сделать правило. Почему я этого не делаю, в статье тоже написано.<br>
+<br><br>
+<a href="https://investtools.pro/articles/ofz-ili-vklad.html">ОФЗ или вклад: что выгоднее?</a><br>
+<br><br>
+Не верьте мне. Посчитайте сами.</div>
+<div class="meta">Длина поста: <span id="len"></span> знаков из 4096.</div>
+<script>
+document.getElementById('btn').onclick=function(){
+  var el=document.getElementById('post');
+  var r=document.createRange(); r.selectNodeContents(el);
+  var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  s.removeAllRanges();
+  var m=document.getElementById('msg');
+  if(ok){ m.textContent='Скопировано. Открывай «Телеграм» и вставляй Ctrl+V.'; m.style.color='#2d7a4f'; }
+  else { m.textContent='Не вышло скопировать кнопкой — выдели текст ниже мышью и нажми Ctrl+C.'; m.style.color='#b44040'; }
+};
+document.getElementById('len').textContent=document.getElementById('post').innerText.length;
+</script>
