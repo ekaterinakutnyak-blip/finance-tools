@@ -509,6 +509,94 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
 }
 
 // ===== Базовые ставки для флоатеров =====
+// ===== Рейтинги из недельной выгрузки (pro/ratings.json) =====
+// Формат записи: [худший рейтинг, ранг 1..21, "АКРА:AA;НКР:AA-", флаги]
+// флаги: 1 — сектор повышенного инвестиционного риска, 2 — сектор дефолта
+let _rt=null, _rtMeta=null;
+async function loadRatings(){
+  if(_rt && Object.keys(_rt).length) return _rt;   // пустой результат не кешируем: сеть могла моргнуть
+  try{
+    const r=await fetch('ratings.json',{cache:'no-cache'});
+    const d=await r.json();
+    _rt=d.b||{};
+    const byIsin={};
+    (d.chg||[]).forEach(c=>{ (byIsin[c.isin]=byIsin[c.isin]||[]).push(c); });
+    _rtMeta={asof:d.asof||null, prev:d.prev||null, chg:d.chg||[], chgByIsin:byIsin};
+  }catch(e){ _rt={}; _rtMeta=null; }
+  return _rt;
+}
+function ratingOf(b){
+  if(!_rt) return null;
+  const v=_rt[b.isin]||_rt[b.secid]||null;
+  if(!v || v[0]==null) return null;   // запись есть, но рейтинга нет (ипотечные агенты, фонды)
+  const fl=v[3]||0;
+  return {grade:v[0], rank:v[1], ag:v[2]||'', pir:!!(fl&1), defaulted:!!(fl&2),
+          agList:(v[2]||'').split(';').filter(Boolean)};
+}
+// Укрупнённые группы: по 21 отдельной ступени таблица рассыпается и ничего не показывает
+const RT_BUCKETS=[
+  {k:'AAA',       lo:21, hi:21, zone:0},
+  {k:'AA',        lo:18, hi:20, zone:1},
+  {k:'A',         lo:15, hi:17, zone:1},
+  {k:'BBB',       lo:12, hi:14, zone:2},
+  {k:'BB и ниже', lo:1,  hi:11, zone:3}
+];
+function ratingBucket(r){
+  if(!r || r.rank==null) return null;
+  return RT_BUCKETS.find(x=>r.rank>=x.lo && r.rank<=x.hi) || null;
+}
+// Шкала уровней. Та же, что в выгрузке: C=1 … AAA=21
+const RT_SCALE={'D':0,'SD':0,'RD':0,'C':1,'CC':2,'CCC-':3,'CCC':4,'CCC+':5,
+  'B-':6,'B':7,'B+':8,'BB-':9,'BB':10,'BB+':11,'BBB-':12,'BBB':13,'BBB+':14,
+  'A-':15,'A':16,'A+':17,'AA-':18,'AA':19,'AA+':20,'AAA':21};
+// В файле лежат только текущие рейтинги и журнал изменений по агентствам.
+// Прошлую итоговую букву восстанавливаем, откатывая журнал назад.
+function ratingBefore(b){
+  const r=b.rating, ch=ratingChanges(b);
+  if(!r || !ch.length) return null;
+  const was={};
+  r.agList.forEach(t=>{ const p=t.split(':'); if(p.length===2) was[p[0]]=p[1]; });
+  ch.forEach(c=>{
+    if(c.t==='chg' && c.from) was[c.ag]=c.from;
+    else if(c.t==='gone' && c.from) was[c.ag]=c.from;
+    else if(c.t==='new') delete was[c.ag];
+  });
+  const ranks=Object.values(was).map(g=>RT_SCALE[g]).filter(v=>v!=null);
+  if(!ranks.length) return null;
+  const mn=Math.min.apply(null,ranks);
+  const grade=Object.keys(RT_SCALE).find(k=>RT_SCALE[k]===mn) || null;
+  return {rank:mn, grade:grade, ag:was};
+}
+function ratingChanges(b){
+  if(!_rtMeta || !_rtMeta.chgByIsin) return [];
+  return _rtMeta.chgByIsin[b.isin] || _rtMeta.chgByIsin[b.secid] || [];
+}
+function ratingAgeDays(){
+  if(!_rtMeta||!_rtMeta.asof) return null;
+  const d=new Date(_rtMeta.asof+'T00:00:00');
+  if(isNaN(d)) return null;
+  return Math.floor((new Date()-d)/86400000);
+}
+// ===== «Неживая» доходность =====
+// YTM считается из допущения, что номинал заплатят в срок. Когда рынок в это
+// не верит, число остаётся арифметически верным и теряет смысл: короткий
+// глубокий дисконт даёт сотни процентов годовых и тянет вверх среднюю по портфелю.
+// Такие бумаги убираем ИЗ СРЕДНЕЙ ДОХОДНОСТИ, но не из портфеля.
+const DEAD_YTM_ABS   = 50;   // выше этого — уже не доходность, а цена риска дефолта
+const DEAD_YTM_FLAG  = 35;   // для бумаг в секторе ПИР или дефолта порог ниже
+const DEAD_PRICE_PCT = 70;   // глубокий дисконт…
+const DEAD_TERM_YRS  = 1;    // …на коротком сроке
+function deadYtmReason(b){
+  const y=b.ytm;
+  if(y==null || !(y>0)) return null;
+  const r=b.rating;
+  if(y>DEAD_YTM_ABS) return 'доходность '+Math.round(y)+'% годовых';
+  if(r && (r.pir||r.defaulted) && y>DEAD_YTM_FLAG)
+    return (r.defaulted?'сектор дефолта':'сектор повышенного риска')+', доходность '+Math.round(y)+'%';
+  if(b.price!=null && b.price<DEAD_PRICE_PCT && b.duration!=null && b.duration<DEAD_TERM_YRS)
+    return 'цена '+b.price.toFixed(0)+'% номинала при погашении меньше чем через год';
+  return null;
+}
 function getKeyRate(){
   var v=parseFloat((document.getElementById('keyRateFloat')?.value||'').replace(',','.'));
   return (isFinite(v)&&v>0)?v:NaN;
@@ -952,9 +1040,13 @@ function parseImportedRows(rows){
     alert('В файле не нашлось ни одной корректной строки.\nНужны две колонки: ISIN (например RU000A105VU7) и Количество.\nСкачайте шаблон, чтобы увидеть формат.');
     return;
   }
-  if(items.length>100){
-    alert('В файле больше 100 бумаг — загружаю первые 100.');
-    items.length=100;
+  if(items.length>400){
+    alert('В файле '+items.length+' бумаг — загружаю первые 400.');
+    items.length=400;
+  }
+  if(items.length>60){
+    const _st=document.getElementById('status');
+    if(_st){ _st.className='status'; _st.innerHTML='<span class="loader"></span>Загружаю '+items.length+' бумаг с Московской биржи — это займёт около '+Math.ceil(items.length*0.3)+' с. Не закрывайте страницу.'; }
   }
   // замена с подтверждением, если уже есть заполненные строки
   const hasData=Array.from(rowsContainer.querySelectorAll('.bond-row .isin')).some(i=>i.value.trim());
@@ -1137,7 +1229,15 @@ async function computePortfolioStats(items, progressCb){
   if(bonds.length===0)return null;
   const totalValue=bonds.reduce((s,b)=>s+b.marketValue,0);
   bonds.forEach(b=>{b.weight=b.marketValue/totalValue});
-  const wYTM=bonds.reduce((s,b)=>s+b.weight*b.ytm,0);
+  // Те же правила, что в основном расчёте: бумаги с нерабочей доходностью
+  // не участвуют в средней, иначе сравнение двух портфелей сравнивает шум.
+  await loadRatings();
+  bonds.forEach(b=>{ b.rating=ratingOf(b); b._dead=deadYtmReason(b); });
+  const _cpDead=bonds.filter(b=>b._dead);
+  const _cpLive=bonds.filter(b=>!b._dead);
+  const _cpLiveVal=_cpLive.reduce((s,b)=>s+b.marketValue,0);
+  const wYTM=_cpLiveVal>0 ? _cpLive.reduce((s,b)=>s+(b.marketValue/_cpLiveVal)*b.ytm,0)
+                          : bonds.reduce((s,b)=>s+b.weight*b.ytm,0);
   const wDuration=bonds.reduce((s,b)=>s+b.weight*b.duration,0);
   const wModDuration=bonds.reduce((s,b)=>s+b.weight*b.modDuration,0);
   const wConvexity=bonds.reduce((s,b)=>s+b.weight*(b.convexity||0),0);
@@ -1165,7 +1265,7 @@ async function computePortfolioStats(items, progressCb){
   }
   const stress={};
   [-200,-100,100,200].forEach(bp=>{const dy=bp/10000;stress[bp]=(-wModDuration*dy+0.5*wConvexity*dy*dy)*100;});
-  return {count:bonds.length,totalValue,wYTM,wDuration,wModDuration,wConvexity,
+  return {count:bonds.length,totalValue,wYTM,deadCount:_cpDead.length,wDuration,wModDuration,wConvexity,
     totalAnnualCoupon,currentYield,wZ:wZ*100,wG:wG*100,wPD:wPDann*100,zones,stress};
 }
 
@@ -1404,8 +1504,15 @@ async function run(){
     document.getElementById('weightTotal').textContent='Портфель: '+Math.round(totalValue).toLocaleString('ru-RU')+' ₽';
     document.getElementById('weightTotal').style.color='var(--green)';
 
+    // Рейтинги: присоединяем по ISIN и помечаем бумаги с нерабочей доходностью
+    await loadRatings();
+    bonds.forEach(b=>{ b.rating=ratingOf(b); b._dead=deadYtmReason(b); });
+    const _deadList=bonds.filter(b=>b._dead);
+    const _liveB=bonds.filter(b=>!b._dead);
+    const _liveVal=_liveB.reduce((s,b)=>s+b.marketValue,0);
     // Weighted averages (общие — по стоимости, для стоимости/купона/структуры)
-    const wYTM=bonds.reduce((s,b)=>s+b.weight*b.ytm,0);
+    const wYTMall=bonds.reduce((s,b)=>s+b.weight*b.ytm,0);
+    const wYTM=_liveVal>0 ? _liveB.reduce((s,b)=>s+(b.marketValue/_liveVal)*b.ytm,0) : wYTMall;
     const wDuration=bonds.reduce((s,b)=>s+b.weight*b.duration,0);
     const wModDuration=bonds.reduce((s,b)=>s+b.weight*b.modDuration,0);
     const wConvexity=bonds.reduce((s,b)=>s+b.weight*(b.convexity||0),0);
@@ -1459,7 +1566,7 @@ async function run(){
       // Чисто рублёвый портфель — как раньше
       cards=[
         {l:'Стоимость портфеля',v:Math.round(totalValue).toLocaleString('ru-RU')+' ₽',s:'по рыночным ценам',c:'hl'},
-        {l:'Доходность (YTM)',v:wYTM.toFixed(2)+'%',s:'средневзвешенная',c:'hl'},
+        {l:'Доходность (YTM)',v:wYTM.toFixed(2)+'%',s:(_deadList.length?'без '+_deadList.length+' бум. с нерабочей доходностью':'средневзвешенная'),c:'hl'},
         {l:'Купонный доход/год',v:Math.round(totalAnnualCoupon).toLocaleString('ru-RU')+' ₽',s:'до вычета налогов',c:'hl'},
         {l:'Дюрация',v:wDuration.toFixed(2)+' лет',s:'средневзвешенная',c:'hl2'},
         {l:'Мод. дюрация',v:wModDuration.toFixed(2),s:'чувствительность к ставке',c:'hl2'},
@@ -1619,6 +1726,67 @@ async function run(){
           '</div>');
       });
 
+      // ===== Перекрёстная таблица: рейтинг против зоны спреда =====
+      // Рейтинг — мнение агентства, спред — мнение рынка. Расхождение интереснее совпадения.
+      {
+        const zoneDef=[{k:'премиум',c:'#2D5A3D'},{k:'качество',c:'#1B6B9A'},{k:'средний',c:'#A67A2E'},{k:'ВДО',c:'#B44040'}];
+        const zoneIdx=bps=>bps<100?0:(bps<300?1:(bps<700?2:3));
+        const rows=RT_BUCKETS.map(x=>x.k).concat(['без рейтинга']);
+        const cell={}, cellB={};
+        rows.forEach(r=>zoneDef.forEach((z,zi)=>{cell[r+'|'+zi]=0;cellB[r+'|'+zi]=[];}));
+        let xVal=0;
+        valid.forEach(b=>{
+          const bk=ratingBucket(b.rating);
+          const rk=bk?bk.k:'без рейтинга';
+          const zi=zoneIdx(b.credit.zSpreadBps);
+          cell[rk+'|'+zi]+=b.marketValue; cellB[rk+'|'+zi].push(b); xVal+=b.marketValue;
+        });
+        const flagged=[];
+        let xh='<div class="card-title" style="margin-top:1.4rem">Рейтинг против спреда</div>'
+          + '<div style="font-size:0.78rem;color:var(--text2);margin-bottom:0.6rem">'
+          + 'По строкам — буква агентства, по столбцам — как ту же бумагу оценивает рынок. '
+          + 'Доля считается от '+Math.round(xVal).toLocaleString('ru-RU')+' ₽, по которым удалось посчитать спред; в скобках — число бумаг. '
+          + 'Подсвечены клетки, где агентство и рынок расходятся на две зоны и больше.</div>'
+          + '<div style="overflow-x:auto"><table style="width:100%;font-size:0.76rem;border-collapse:collapse"><thead><tr>'
+          + '<th style="text-align:left;padding:4px 6px">Рейтинг</th>';
+        zoneDef.forEach(z=>{ xh+='<th style="text-align:right;padding:4px 6px;color:'+z.c+'">'+z.k+'</th>'; });
+        xh+='<th style="text-align:right;padding:4px 6px">всего</th></tr></thead><tbody>';
+        rows.forEach(rk=>{
+          const bk=RT_BUCKETS.find(x=>x.k===rk);
+          let rowTot=0; zoneDef.forEach((z,zi)=>rowTot+=cell[rk+'|'+zi]);
+          if(rowTot<=0) return;
+          xh+='<tr><td style="padding:4px 6px;font-weight:600">'+rk+'</td>';
+          zoneDef.forEach((z,zi)=>{
+            const v=cell[rk+'|'+zi];
+            if(v<=0){ xh+='<td style="text-align:right;padding:4px 6px;color:var(--text3)">—</td>'; return; }
+            let bg='', ttl='';
+            if(bk){
+              const dz=zi-bk.zone;
+              if(dz>=2){ bg='background:#FDECEC;'; ttl='рынок оценивает бумагу хуже, чем агентство'; flagged.push({rk:rk,z:z.k,worse:true,list:cellB[rk+'|'+zi]}); }
+              else if(dz<=-2){ bg='background:#FDF7ED;'; ttl='спред уже, чем предполагает рейтинг'; flagged.push({rk:rk,z:z.k,worse:false,list:cellB[rk+'|'+zi]}); }
+            }
+            xh+='<td title="'+ttl+'" style="text-align:right;padding:4px 6px;font-family:var(--mono);'+bg+'">'
+              + (v/xVal*100).toFixed(1)+'%<span style="color:var(--text3);font-size:0.65rem"> ('+cellB[rk+'|'+zi].length+')</span></td>';
+          });
+          xh+='<td style="text-align:right;padding:4px 6px;font-family:var(--mono);font-weight:600">'+(rowTot/xVal*100).toFixed(1)+'%</td></tr>';
+        });
+        xh+='</tbody></table></div>';
+        if(flagged.length){
+          xh+='<div style="font-size:0.76rem;color:var(--text2);margin-top:0.6rem">';
+          flagged.forEach(fl=>{
+            xh+='<div style="margin-bottom:0.25rem">'
+              + (fl.worse?'<b style="color:var(--red)">Рынок осторожнее агентства</b>':'<b style="color:#A67A2E">Спред уже рейтинга</b>')
+              + ' — '+fl.rk+' в зоне «'+fl.z+'»: '
+              + fl.list.map(b=>b.shortname+' ('+b.credit.zSpreadBps+' бп)').join(', ')+'</div>';
+          });
+          xh+='</div>';
+        }
+        const xt=document.getElementById('creditTable');
+        let xc=document.getElementById('rtCross');
+        if(!xc){ xc=document.createElement('div'); xc.id='rtCross'; xt.parentNode.insertBefore(xc,xt); }
+        xc.innerHTML=xh;
+      }
+
       // Per-bond table
       const ct=document.getElementById('creditTable');
       let chtml='<thead><tr><th>Бумага</th><th>YTM</th><th>G-spread</th><th>Z-spread</th><th>Горизонт</th><th>PD (год)</th><th>PD кум.</th><th>EL</th><th>Зона</th></tr></thead><tbody>';
@@ -1652,20 +1820,102 @@ async function run(){
       ct.innerHTML=chtml+'</tbody>';
     }
 
+    // Пояснение к доходности: кого убрали из средней и почему
+    {
+      const hc=document.getElementById('holdingsCard');
+      let note=document.getElementById('ytmNote');
+      if(!note){ note=document.createElement('div'); note.id='ytmNote'; note.className='card';
+        hc.parentNode.insertBefore(note, hc); }
+      let h='';
+      if(_deadList.length){
+        h+='<div class="card-title">Доходность портфеля: '+wYTM.toFixed(2)+'%</div>'
+         + '<div style="font-size:0.78rem;color:var(--text2);margin-bottom:0.5rem">'
+         + 'Со всеми бумагами вышло бы <b>'+wYTMall.toFixed(2)+'%</b>. Разницу делают '
+         + _deadList.length+' бум., у которых доходность к погашению перестала что-либо значить: '
+         + 'она считается из допущения, что номинал заплатят в срок, а рынок в это не верит. '
+         + '<b>Из стоимости портфеля, долей и дюрации эти бумаги не убраны</b> — только из средней доходности.</div>'
+         + '<table style="width:100%;font-size:0.76rem"><thead><tr><th style="text-align:left">Бумага</th>'
+         + '<th style="text-align:right">Доля</th><th style="text-align:right">YTM</th><th style="text-align:left">Почему исключена</th></tr></thead><tbody>';
+        _deadList.sort((a,b)=>b.ytm-a.ytm).forEach(b=>{
+          h+='<tr><td>'+b.shortname+'</td><td style="text-align:right">'+(b.weight*100).toFixed(1)+'%</td>'
+           + '<td style="text-align:right;font-family:var(--mono);color:var(--red)">'+Math.round(b.ytm).toLocaleString('ru-RU')+'%</td>'
+           + '<td style="color:var(--text2)">'+b._dead+'</td></tr>';
+        });
+        h+='</tbody></table>';
+      }
+      // Что изменилось с прошлой выгрузки
+      const _moved=bonds.map(b=>({b:b, ch:ratingChanges(b), bf:ratingBefore(b)})).filter(x=>x.ch.length && x.b.rating);
+      if(_moved.length && _rtMeta){
+        const up=_moved.filter(x=>x.bf && x.bf.rank<x.b.rating.rank).length;
+        const dn=_moved.filter(x=>x.bf && x.bf.rank>x.b.rating.rank).length;
+        h+='<div class="card-title" style="margin-top:1.2rem">Что изменилось в рейтингах</div>'
+         + '<div style="font-size:0.78rem;color:var(--text2);margin-bottom:0.5rem">'
+         + 'Сравнение с выгрузкой на '+(_rtMeta.prev?_rtMeta.prev.split('-').reverse().join('.'):'прошлую дату')+'. '
+         + 'Затронуто бумаг: '+_moved.length
+         + (dn?' · понижений по итоговой букве: <b style="color:var(--red)">'+dn+'</b>':'')
+         + (up?' · повышений: <b style="color:var(--green)">'+up+'</b>':'')
+         + '. Агентство может снять рейтинг или присвоить новый — итоговая буква при этом не меняется, но мнений о бумаге становится больше или меньше.</div>'
+         + '<table style="width:100%;font-size:0.76rem"><thead><tr><th style="text-align:left">Бумага</th>'
+         + '<th style="text-align:left">Было → стало</th><th style="text-align:left">Подробно</th></tr></thead><tbody>';
+        _moved.sort((x,y)=>{
+          const dx=x.bf?x.b.rating.rank-x.bf.rank:99, dy=y.bf?y.b.rating.rank-y.bf.rank:99;
+          return dx-dy;
+        }).forEach(x=>{
+          let mv='<span style="color:var(--text3)">буква не изменилась</span>';
+          if(x.bf && x.bf.rank!==x.b.rating.rank){
+            const grew=x.b.rating.rank>x.bf.rank;
+            mv='<b style="color:'+(grew?'var(--green)':'var(--red)')+'">'+x.bf.grade+' \u2192 '+x.b.rating.grade+'</b>';
+          }
+          const det=x.ch.map(c=>{
+            if(c.t==='chg')  return c.ag+': '+c.from+' \u2192 '+c.to;
+            if(c.t==='new')  return c.ag+': присвоил '+c.to;
+            return c.ag+': снял рейтинг ('+(c.from||'')+')';
+          }).join('; ');
+          h+='<tr><td>'+x.b.shortname+'</td><td>'+mv+'</td><td style="color:var(--text2)">'+det+'</td></tr>';
+        });
+        h+='</tbody></table>';
+      }
+      const age=ratingAgeDays();
+      if(_rtMeta && _rtMeta.asof){
+        const stale=(age!=null && age>30);
+        h+='<div style="font-size:0.7rem;color:'+(stale?'var(--red)':'var(--text3)')+';margin-top:'+(_deadList.length?'0.6rem':'0')+'">'
+         + 'Рейтинги — из выгрузки на '+_rtMeta.asof.split('-').reverse().join('.')
+         + (stale?'. База не обновлялась '+age+' дн. — рейтинг мог измениться.':'')+'</div>';
+      } else if(!_rt || !Object.keys(_rt).length){
+        h+='<div style="font-size:0.7rem;color:var(--text3)">База рейтингов не загрузилась — колонка «Рейтинг» пуста.</div>';
+      }
+      note.innerHTML=h; note.style.display = h ? '' : 'none';
+    }
     // Holdings table
     document.getElementById('holdingsCard').classList.remove('hidden');
     const ht=document.getElementById('holdingsTable');
-    let html='<thead><tr><th>Бумага</th><th>Вал.</th><th>Купон</th><th>Кол-во</th><th>Доля</th><th>Стоимость</th><th>YTM</th><th>Купон/год</th><th>Дюрация</th><th>Выпукл.</th><th>Цена</th><th>Погашение</th></tr></thead><tbody>';
+    let html='<thead><tr><th>Бумага</th><th>Вал.</th><th>Купон</th><th>Рейтинг</th><th>Кол-во</th><th>Доля</th><th>Стоимость</th><th>YTM</th><th>Купон/год</th><th>Дюрация</th><th>Выпукл.</th><th>Цена</th><th>Погашение</th></tr></thead><tbody>';
     bonds.forEach(b=>{
       const curTag=b.isRub?'<span class="tag-rub">'+b.currencyLabel+'</span>':'<span class="tag-fx">'+b.currencyLabel+'</span>';
       const cTag=b.isDiscount?'<span class="tag-fix">дисконт</span>':(b.couponType==='structural'?'<span class="tag-float" title="Структурная облигация: выплата зависит от базового актива, обычный расчёт доходности неприменим">структурная</span>':(b.couponType==='fix'?'<span class="tag-fix">фикс</span>':'<span class="tag-float">флоат</span>'));
       const valueCell=b.isRub
         ? Math.round(b.marketValue).toLocaleString('ru-RU')
         : Math.round(b.marketValue).toLocaleString('ru-RU')+'<br><span style="font-size:0.65rem;color:var(--text3)">'+Math.round(b.marketValueLocal).toLocaleString('ru-RU')+' '+b.currencyLabel+'</span>';
-      html+='<tr><td>'+b.shortname+'</td><td>'+curTag+'</td><td>'+cTag+'</td><td style="font-family:var(--mono)">'+b.qty+'</td><td>'+(b.weight*100).toFixed(1)+'%</td><td style="font-family:var(--mono)">'+valueCell+'</td><td>'+b.ytm.toFixed(2)+'%</td><td style="font-family:var(--mono)">'+Math.round(b.annualCouponRub).toLocaleString('ru-RU')+'</td><td>'+b.duration.toFixed(2)+'</td><td>'+(b.convexity>0?b.convexity.toFixed(1):'—')+'</td><td>'+b.price.toFixed(2)+'%</td><td>'+b.matDate+'</td></tr>';
+      const _r=b.rating;
+    let rTag='<span style="color:var(--text3)">—</span>';
+    if(_r){
+      const tip=(_r.agList.join(' · ')||'рейтинг')+(_r.pir?' · сектор повышенного риска':'')+(_r.defaulted?' · сектор дефолта':'');
+      const col=_r.rank>=18?'var(--green)':(_r.rank>=12?'var(--text)':'var(--red)');
+      const _bf=ratingBefore(b);
+      let arr='';
+      if(_bf && _bf.rank!==_r.rank){
+        arr = _r.rank>_bf.rank
+          ? ' <span title="был '+_bf.grade+'" style="color:var(--green)">\u2191</span>'
+          : ' <span title="был '+_bf.grade+'" style="color:var(--red)">\u2193</span>';
+      }
+      rTag='<span title="'+tip.replace(/"/g,'&quot;')+'" style="font-weight:600;color:'+col+'">'+_r.grade+'</span>'+arr
+          +(_r.agList.length>1?'<span style="font-size:0.6rem;color:var(--text3)"> ×'+_r.agList.length+'</span>':'')
+          +((_r.pir||_r.defaulted)?' <span title="'+(_r.defaulted?'сектор дефолта':'сектор повышенного инвестиционного риска')+'" style="color:var(--red)">\u26a0</span>':'');
+    }
+    html+='<tr'+(b._dead?' style="background:#FDF6F6"':'')+'><td>'+b.shortname+'</td><td>'+curTag+'</td><td>'+cTag+'</td><td>'+rTag+'</td><td style="font-family:var(--mono)">'+b.qty+'</td><td>'+(b.weight*100).toFixed(1)+'%</td><td style="font-family:var(--mono)">'+valueCell+'</td><td>'+b.ytm.toFixed(2)+'%</td><td style="font-family:var(--mono)">'+Math.round(b.annualCouponRub).toLocaleString('ru-RU')+'</td><td>'+b.duration.toFixed(2)+'</td><td>'+(b.convexity>0?b.convexity.toFixed(1):'—')+'</td><td>'+b.price.toFixed(2)+'%</td><td>'+b.matDate+'</td></tr>';
     });
     // Total row
-    html+='<tr style="font-weight:600;border-top:2px solid var(--border)"><td>ИТОГО</td><td></td><td></td><td></td><td>100%</td><td style="font-family:var(--mono)">'+Math.round(totalValue).toLocaleString('ru-RU')+'</td><td>'+wYTM.toFixed(2)+'%</td><td style="font-family:var(--mono)">'+Math.round(totalAnnualCoupon).toLocaleString('ru-RU')+'</td><td>'+wDuration.toFixed(2)+'</td><td>'+wConvexity.toFixed(1)+'</td><td></td><td></td></tr>';
+    html+='<tr style="font-weight:600;border-top:2px solid var(--border)"><td>ИТОГО</td><td></td><td></td><td></td><td></td><td>100%</td><td style="font-family:var(--mono)">'+Math.round(totalValue).toLocaleString('ru-RU')+'</td><td>'+wYTM.toFixed(2)+'%</td><td style="font-family:var(--mono)">'+Math.round(totalAnnualCoupon).toLocaleString('ru-RU')+'</td><td>'+wDuration.toFixed(2)+'</td><td>'+wConvexity.toFixed(1)+'</td><td></td><td></td></tr>';
     html+='</tbody>';ht.innerHTML=html;
 
     // Stress test
