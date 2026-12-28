@@ -5,6 +5,7 @@
   var TYPE_KEY = 'pro_access_type';
   var CHECK_KEY = 'pro_access_lastcheck';
   var API_URL = 'https://investtools.pro/api/check';
+  var AUTHOR_API = 'https://investtools.pro/api/chat/author-login';
   var RECHECK_MS = 60 * 60 * 1000; // токен перепроверяется на сервере не чаще раза в час
 
   function sha256(str) {
@@ -111,16 +112,43 @@
     // Try as password first (legacy)
     sha256(input).then(function(hash) {
       if (hash === PASS_HASH) {
-        localStorage.setItem(KEY, hash);
-        localStorage.setItem(TYPE_KEY, 'password');
-        var exp = new Date();
-        exp.setDate(exp.getDate() + 35);
-        localStorage.setItem(EXPIRY_KEY, exp.toISOString());
-        unlock();
+        // Пароль верный. Но хранить в браузере его отпечаток нельзя:
+        // отпечаток напечатан в этом же файле, и курилка по нему никого
+        // не узнаёт. Меняем пароль на собственный токен — для этого отдаём
+        // серверу сам пароль, которого в открытом виде нигде нет.
+        fetch(AUTHOR_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input })
+        })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .catch(function() { return null; })
+        .then(function(res) {
+          if (res && res.token) {
+            localStorage.setItem(KEY, res.token);
+            localStorage.setItem(TYPE_KEY, 'token');
+            localStorage.setItem(EXPIRY_KEY, res.expires_at);
+            localStorage.setItem(CHECK_KEY, String(Date.now()));
+          } else {
+            // Сервер не ответил — пускаем как раньше, по отпечатку.
+            // Доступ к расчётам важнее, чем курилка: без неё можно жить.
+            localStorage.setItem(KEY, hash);
+            localStorage.setItem(TYPE_KEY, 'password');
+            var exp = new Date();
+            exp.setDate(exp.getDate() + 35);
+            localStorage.setItem(EXPIRY_KEY, exp.toISOString());
+          }
+          unlock();
+        });
         return;
       }
       // Try as token via API
-      var token = input.toUpperCase();
+      // Токены, купленные подписчиками, выдаются заглавными с дефисами (ABCD-EFGH-IJKL),
+      // и люди вводят их как придётся — поэтому для них приводим к верхнему регистру.
+      // Авторский токен выписывается скриптом в виде pro_ и строчных шестнадцатеричных
+      // знаков. Верхний регистр делал из него PRO_…, чего в базе нет: сравнение
+      // в SQLite регистр учитывает, и войти таким токеном было невозможно.
+      var token = /^pro_/i.test(input) ? input.toLowerCase() : input.toUpperCase();
       verifyToken(token).then(function(res) {
         if (res.valid) {
           localStorage.setItem(KEY, token);

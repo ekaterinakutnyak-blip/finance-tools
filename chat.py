@@ -228,6 +228,50 @@ class IdIn(TokenIn):
     id: int = 0
 
 
+# ---------------------------------------------------------- вход хозяйки
+
+# Отпечаток мастер-пароля. Он же напечатан в gate.js на сайте — и это не секрет:
+# обратно пароль из отпечатка не достать. Ручка ниже требует САМ пароль, поэтому
+# тот, кто прочитал gate.js, хозяйкой войти не сможет.
+AUTHOR_PASS_HASH = os.environ.get(
+    "AUTHOR_PASS_HASH",
+    "cadfe76d8624764d43fde9e741030aedb945ed221a928854dc4babda1c6eea89")
+AUTHOR_USER_ID = 900001
+
+
+class AuthorIn(BaseModel):
+    password: str = ""
+
+
+@router.post("/api/chat/author-login")
+def chat_author_login(body: AuthorIn):
+    """
+    Хозяйка входит своим паролем, а браузер получает её токен.
+
+    Зачем так. Курилка узнаёт человека по токену (см. _access). При входе
+    по паролю браузер хранил отпечаток пароля, а он лежит открытым текстом
+    в gate.js — принимать его как удостоверение нельзя, им воспользуется любой,
+    кто открыл исходник. Здесь проверяется сам пароль, которого в открытом
+    виде нигде нет, и в обмен отдаётся уже выписанный авторский токен.
+    Нового токена не создаём: если его нет, пусть это будет видно.
+    """
+    pwd = (body.password or "").strip()
+    if not pwd or len(pwd) > 200:
+        raise HTTPException(status_code=403, detail="Неверный пароль")
+    if hashlib.sha256(pwd.encode("utf-8")).hexdigest() != AUTHOR_PASS_HASH:
+        raise HTTPException(status_code=403, detail="Неверный пароль")
+    con = _conn()
+    try:
+        row = con.execute(
+            "SELECT token, expires_at FROM tokens WHERE user_id = ?"
+            " ORDER BY created_at DESC LIMIT 1", (AUTHOR_USER_ID,)).fetchone()
+    finally:
+        con.close()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Авторский токен не выписан")
+    return {"token": row["token"], "expires_at": row["expires_at"]}
+
+
 @router.post("/api/chat/whoami")
 def chat_whoami(inp: TokenIn):
     """Кто я и что мне можно. Страница спрашивает это первой."""
