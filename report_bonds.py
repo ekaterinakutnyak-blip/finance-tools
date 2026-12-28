@@ -249,11 +249,6 @@ def build_pdf(p: BondReport) -> io.BytesIO:
         wrap.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP")]))
         story.append(wrap)
 
-    # ---- КАК ОПРЕДЕЛЯЕТСЯ ТИП КУПОНА ----
-    if p.note_coupon_type:
-        story.append(Spacer(1,3*mm))
-        story.append(Paragraph(p.note_coupon_type, st["small"]))
-
     # ---- ДОХОДНОСТЬ: ЧТО НЕ ВОШЛО В СРЕДНЮЮ ----
     if p.dead_rows:
         blk=[Spacer(1,5*mm), Paragraph("Доходность портфеля: что не вошло в среднюю", st["h2"])]
@@ -439,9 +434,6 @@ def build_pdf(p: BondReport) -> io.BytesIO:
                 ("LINEBELOW",(0,0),(-1,0),1,GREEN)]
             ct.setStyle(TableStyle(cstyle))
             story.append(ct)
-            if p.note_credit_method:
-                story.append(Spacer(1,3*mm))
-                story.append(Paragraph(p.note_credit_method, st["small"]))
 
     # ---- СТРЕСС-ТЕСТ (плашки) ----
     if p.stress:
@@ -482,9 +474,16 @@ def build_pdf(p: BondReport) -> io.BytesIO:
         if p.coupons_note:
             story.append(Spacer(1,2*mm))
             story.append(Paragraph(p.coupons_note, st["small"]))
-    if p.ratings_note:
-        story.append(Spacer(1,3*mm))
-        story.append(Paragraph(p.ratings_note, st["small"]))
+    # ---- КАК МЫ СЧИТАЕМ ----
+    # Методические пояснения собраны в конце: под таблицами они обрывались
+    # на границе страницы и оставляли почти пустой лист.
+    meth=[x for x in (p.note_coupon_type, p.note_credit_method, p.ratings_note) if x]
+    if meth:
+        blk=[Spacer(1,6*mm), Paragraph("Как мы считаем", st["h2"])]
+        for i,x in enumerate(meth):
+            if i: blk.append(Spacer(1,2*mm))
+            blk.append(Paragraph(x, st["small"]))
+        story.append(KeepTogether(blk))
 
     doc.build(story, onFirstPage=_watermark, onLaterPages=_watermark)
     buf.seek(0); return buf
