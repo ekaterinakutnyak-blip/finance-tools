@@ -124,7 +124,7 @@ body.printing-bondrisk #bondRiskPrint{display:block!important}
 
 <p class="subtitle">Дюрация · доходность · купонный поток · стресс-тест · MOEX ISS API</p>
 <p style="font-size:0.86rem;color:var(--text2);line-height:1.6;margin:0.6rem 0 0;max-width:70ch">
-Загрузите портфель по ISIN — инструмент подтянет данные с Мосбиржи и посчитает дюрацию, доходность к погашению и купонный поток по каждой бумаге и по портфелю в целом. <strong>Стресс-тест портфеля облигаций</strong> покажет, как изменится стоимость при сдвиге ключевой ставки. <strong>Оптимизация портфеля облигаций по дюрации</strong> подберёт доли бумаг так, чтобы попасть в целевую дюрацию с максимальной доходностью — с учётом лимитов на бумагу, эмитента и кредитный спред.
+Загрузите портфель по ISIN — инструмент подтянет данные с Мосбиржи и посчитает дюрацию, доходность к погашению и купонный поток по каждой бумаге и по портфелю в целом. <strong>Стресс-тест портфеля облигаций</strong> покажет, как изменится стоимость при сдвиге рыночной доходности. <strong>Оптимизация портфеля облигаций по дюрации</strong> подберёт доли бумаг так, чтобы попасть в целевую дюрацию с максимальной доходностью — с учётом лимитов на бумагу, эмитента и кредитный спред.
 </p>
 
 <div class="card">
@@ -221,7 +221,7 @@ body.printing-bondrisk #bondRiskPrint{display:block!important}
   </div>
   <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--surface2);font-size:0.72rem;color:var(--text3)">
     <div id="fxRatesInfo" style="margin-bottom:0.4rem"></div>
-    <span id="noteCouponType">Тип купона определяется каскадом: сначала признак Мосбиржи (BOND_TYPE), затем перепроверка по купонному графику — потому что биржевая метка иногда ошибается в обе стороны. Флоатер распознаётся по тому, что ставка купона не зафиксирована (считается по формуле «ключевая + надбавка»), фикс — по стабильной ставке между офертами. Структурные облигации помечены отдельно: выплата у них зависит от базового актива. Дисконтные (бескупонные) показаны отдельно — доход от разницы цены и номинала; для анализа считаются как фикс. Анализ кредитного риска по спредам охватывает рублёвые фиксы (Z-spread к ОФЗ) и флоатеры с указанной надбавкой (надбавка + дисконт-маржа из цены).
+    <span id="noteCouponType">Тип купона определяется каскадом: сначала признак Мосбиржи (BOND_TYPE), затем перепроверка по купонному графику — потому что биржевая метка иногда ошибается в обе стороны. Флоатер распознаётся по тому, что ставка купона не зафиксирована (считается по формуле «ключевая + надбавка»), фикс — по стабильной ставке между офертами. Структурные облигации помечены отдельно: выплата у них зависит от базового актива. Дисконтные (бескупонные) показаны отдельно — доход от разницы цены и номинала; для анализа считаются как фикс. Анализ кредитного риска по спредам охватывает рублёвые фиксы (Z-spread к ОФЗ) и флоатеры с указанной надбавкой (надбавка + дисконт-маржа из цены). Цена и доходность берутся одной парой с одного момента: цена последней сделки и доходность к ней, а если биржа доходность к последней сделке не отдаёт — закрытие предыдущего дня и доходность к нему. Смешивать сегодняшнюю цену со вчерашней доходностью нельзя: это два разных дня.
   </span>
   </div>
 </div>
@@ -599,17 +599,32 @@ const DEAD_YTM_ABS   = 50;   // выше этого — уже не доходн
 const DEAD_YTM_FLAG  = 35;   // для бумаг в секторе ПИР или дефолта порог ниже
 const DEAD_PRICE_PCT = 70;   // глубокий дисконт…
 const DEAD_TERM_YRS  = 1;    // …на коротком сроке
+function hasRealMat(b){
+  return !!(b.matDate && /^\d{4}-\d{2}-\d{2}$/.test(b.matDate) && b.matDate!=='0000-00-00');
+}
+function hasMatShort(b){
+  if(!hasRealMat(b)) return false;
+  const d=(new Date(b.matDate)-new Date())/86400000;
+  return d>0 && d<=30;
+}
 function deadYtmReason(b){
   const y=b.ytm;
   if(y==null || !(y>0)) return null;
   const r=b.rating;
+  // До погашения считанные дни: годовая ставка из такого остатка — артефакт
+  // пересчёта, а не недоверие рынка. Бумага может быть совершенно здоровой.
+  if(hasMatShort(b)){
+    const d=Math.max(1,Math.round((new Date(b.matDate)-new Date())/86400000));
+    if(y>DEAD_YTM_ABS)
+      return 'до погашения '+d+' дн. — годовая ставка из такого остатка ничего не значит';
+  }
   if(y>DEAD_YTM_ABS) return 'доходность '+Math.round(y)+'% годовых';
   if(r && (r.pir||r.defaulted) && y>DEAD_YTM_FLAG)
     return (r.defaulted?'сектор дефолта':'сектор повышенного риска')+', доходность '+Math.round(y)+'%';
   // Правило глубокого дисконта применимо только к бумаге с настоящей датой погашения.
   // У вечных (субординированных, замещающих) дата пустая и дюрация равна нулю —
   // цена 60% номинала для них обычное дело, выкидывать их нельзя.
-  const hasMat = b.matDate && /^\d{4}-\d{2}-\d{2}$/.test(b.matDate) && b.matDate!=='0000-00-00';
+  const hasMat = hasRealMat(b);
   if(hasMat && b.price!=null && b.price<DEAD_PRICE_PCT
      && b.duration!=null && b.duration>0 && b.duration<DEAD_TERM_YRS)
     return 'цена '+b.price.toFixed(0)+'% номинала при погашении меньше чем через год';
@@ -723,13 +738,22 @@ async function loadBond(isin){
   }
   if(!sec)throw new Error(isin+': не найдена на Мосбирже');
 
-  const ytm=parseFloat(sec.YIELDATPREVWAPRICE||sec.YIELD||md.YIELD||'0');
+  // Цена и доходность обязаны приходить из одного момента времени.
+  // md.LAST — цена последней сделки, ей соответствует md.YIELD.
+  // sec.YIELDATPREVWAPRICE — доходность ко ВЧЕРАШНЕЙ средневзвешенной цене,
+  // и ставить её рядом с сегодняшней ценой нельзя: это два разных дня.
+  // Если парной доходности нет, откатываемся к вчерашнему закрытию целиком.
+  const _pLast=parseFloat(md.LAST||'0'), _yLast=parseFloat(md.YIELD||'0');
+  const _paired = _pLast>0 && _yLast>0;
+  const ytm = _paired ? _yLast
+            : parseFloat(sec.YIELDATPREVWAPRICE||sec.YIELD||'0');
   const durationRaw=parseFloat(sec.DURATION||md.DURATION||'0');
   const couponVal=parseFloat(sec.COUPONVALUE||'0');
   const couponPeriod=parseInt(sec.COUPONPERIOD||'182');
   const couponRate=parseFloat(sec.COUPONPERCENT||'0');
   const faceValue=parseFloat(sec.FACEVALUE||'1000');
-  const price=parseFloat(md.LAST||sec.PREVLEGALCLOSEPRICE||sec.PREVWAPRICE||'100');
+  const price = _paired ? _pLast
+              : parseFloat(sec.PREVLEGALCLOSEPRICE||sec.PREVWAPRICE||'100');
   const nkd=parseFloat(sec.ACCRUEDINT||'0');
   const matDate=sec.MATDATE||'';
   // MOEX отдаёт "0000-00-00" для отсутствующих дат — считаем их пустыми
@@ -1335,7 +1359,7 @@ function renderCompare(nameA,A,nameB,B){
     }
     html+='<div class="cmp-row"><div class="cmp-lbl">'+label+'</div><div class="cmp-val">'+a+'</div><div class="cmp-val">'+b+'</div><div class="cmp-val '+dCls+'">'+dStr+'</div></div>';
   });
-  html+='<div class="cmp-section">Стресс-тест · изменение стоимости при сдвиге ключевой ставки</div>';
+  html+='<div class="cmp-section">Стресс-тест · изменение стоимости при сдвиге рыночной доходности</div>';
   [-200,-100,100,200].forEach(bp=>{
     const a=A.stress[bp], b=B.stress[bp], d=b-a;
     html+='<div class="cmp-row"><div class="cmp-lbl">'+(bp>0?'+':'')+bp+' бп</div><div class="cmp-val">'+(a>0?'+':'')+a.toFixed(2)+'%</div><div class="cmp-val">'+(b>0?'+':'')+b.toFixed(2)+'%</div><div class="cmp-val">'+(Math.abs(d)>1e-9?(d>0?'+':'')+d.toFixed(2):'—')+'</div></div>';
@@ -2556,7 +2580,7 @@ function buildBondSnapshot(){
     R.struct_ccy.forEach(x=>{ s+='- '+x.label+': '+x.pct+'% ('+x.amount+')\n'; });
   }
   if(Array.isArray(R.stress)&&R.stress.length){
-    s+='\nСтресс-тест: изменение стоимости портфеля при сдвиге ключевой ставки (по дюрации и выпуклости):\n';
+    s+='\nСтресс-тест: изменение стоимости портфеля при сдвиге рыночной доходности (по дюрации и выпуклости):\n';
     R.stress.forEach(x=>{ s+='- сдвиг '+(x.shift>0?'+':'')+x.shift+' бп: '+(x.pct>0?'+':'')+x.pct+'% ('+x.rub+')\n'; });
   }
   if(R.credit_summary){
