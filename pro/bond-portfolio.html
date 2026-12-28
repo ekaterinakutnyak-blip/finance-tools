@@ -512,7 +512,7 @@ async function computeCreditMetrics(b, dirtyPriceAbs){
 // ===== Рейтинги из недельной выгрузки (pro/ratings.json) =====
 // Формат записи: [худший рейтинг, ранг 1..21, "АКРА:AA;НКР:AA-", флаги]
 // флаги: 1 — сектор повышенного инвестиционного риска, 2 — сектор дефолта
-let _rt=null, _rtMeta=null;
+let _rt=null, _rtMeta=null, _rtAlias=null;
 async function loadRatings(){
   if(_rt && Object.keys(_rt).length) return _rt;   // пустой результат не кешируем: сеть могла моргнуть
   try{
@@ -523,11 +523,22 @@ async function loadRatings(){
     (d.chg||[]).forEach(c=>{ (byIsin[c.isin]=byIsin[c.isin]||[]).push(c); });
     _rtMeta={asof:d.asof||null, prev:d.prev||null, chg:d.chg||[], chgByIsin:byIsin};
   }catch(e){ _rt={}; _rtMeta=null; }
+  // ОФЗ торгуются под биржевым кодом (SU26238RMFS4), а в базе рейтингов лежат по ISIN.
+  // Берём таблицу соответствий у самой биржи — тогда новые выпуски подхватятся сами.
+  if(!_rtAlias){
+    _rtAlias={};
+    try{
+      const u='/api/moex/iss/engines/stock/markets/bonds/boards/TQOB/securities.json?iss.meta=off&securities.columns=SECID,ISIN';
+      const a=await (await fetch(u)).json();
+      (a.securities.data||[]).forEach(r=>{ if(r[0]&&r[1]&&r[0]!==r[1]) _rtAlias[r[0]]=r[1]; });
+    }catch(e){}
+  }
   return _rt;
 }
 function ratingOf(b){
   if(!_rt) return null;
-  const v=_rt[b.isin]||_rt[b.secid]||null;
+  const al=_rtAlias ? _rtAlias[b.secid] : null;
+  const v=_rt[b.isin]||_rt[b.secid]||(al?_rt[al]:null)||null;
   if(!v || v[0]==null) return null;   // запись есть, но рейтинга нет (ипотечные агенты, фонды)
   const fl=v[3]||0;
   return {grade:v[0], rank:v[1], ag:v[2]||'', pir:!!(fl&1), defaulted:!!(fl&2),
@@ -569,7 +580,8 @@ function ratingBefore(b){
 }
 function ratingChanges(b){
   if(!_rtMeta || !_rtMeta.chgByIsin) return [];
-  return _rtMeta.chgByIsin[b.isin] || _rtMeta.chgByIsin[b.secid] || [];
+  const al=_rtAlias ? _rtAlias[b.secid] : null;
+  return _rtMeta.chgByIsin[b.isin] || _rtMeta.chgByIsin[b.secid] || (al?_rtMeta.chgByIsin[al]:null) || [];
 }
 function ratingAgeDays(){
   if(!_rtMeta||!_rtMeta.asof) return null;
@@ -593,7 +605,12 @@ function deadYtmReason(b){
   if(y>DEAD_YTM_ABS) return 'доходность '+Math.round(y)+'% годовых';
   if(r && (r.pir||r.defaulted) && y>DEAD_YTM_FLAG)
     return (r.defaulted?'сектор дефолта':'сектор повышенного риска')+', доходность '+Math.round(y)+'%';
-  if(b.price!=null && b.price<DEAD_PRICE_PCT && b.duration!=null && b.duration<DEAD_TERM_YRS)
+  // Правило глубокого дисконта применимо только к бумаге с настоящей датой погашения.
+  // У вечных (субординированных, замещающих) дата пустая и дюрация равна нулю —
+  // цена 60% номинала для них обычное дело, выкидывать их нельзя.
+  const hasMat = b.matDate && /^\d{4}-\d{2}-\d{2}$/.test(b.matDate) && b.matDate!=='0000-00-00';
+  if(hasMat && b.price!=null && b.price<DEAD_PRICE_PCT
+     && b.duration!=null && b.duration>0 && b.duration<DEAD_TERM_YRS)
     return 'цена '+b.price.toFixed(0)+'% номинала при погашении меньше чем через год';
   return null;
 }
@@ -1833,7 +1850,15 @@ async function run(){
          + 'Со всеми бумагами вышло бы <b>'+wYTMall.toFixed(2)+'%</b>. Разницу делают '
          + _deadList.length+' бум., у которых доходность к погашению перестала что-либо значить: '
          + 'она считается из допущения, что номинал заплатят в срок, а рынок в это не верит. '
-         + '<b>Из стоимости портфеля, долей и дюрации эти бумаги не убраны</b> — только из средней доходности.</div>'
+         + '<b>Из стоимости портфеля, долей и дюрации эти бумаги не убраны</b> — только из средней доходности.</div>';
+        const _dShare=_deadList.reduce((s,b)=>s+b.weight,0);
+        if(_dShare>0.25){
+          h+='<div style="font-size:0.78rem;color:var(--red);margin-bottom:0.5rem">'
+           + 'Исключённые бумаги — это '+(_dShare*100).toFixed(0)+'% портфеля. '
+           + 'Средняя доходность посчитана по оставшимся '+(100-_dShare*100).toFixed(0)+'%, '
+           + 'и одна она портфель уже не описывает — смотрите на список ниже.</div>';
+        }
+        h+=''
          + '<table style="width:100%;font-size:0.76rem"><thead><tr><th style="text-align:left">Бумага</th>'
          + '<th style="text-align:right">Доля</th><th style="text-align:right">YTM</th><th style="text-align:left">Почему исключена</th></tr></thead><tbody>';
         _deadList.sort((a,b)=>b.ytm-a.ytm).forEach(b=>{
