@@ -676,7 +676,7 @@ $('selNone').onclick=()=>{ LAST.forEach(b=>excluded.add(b.isin)); render(); };
 // Капитал и цель только пересчитывают доход по текущему набору, список не трогают
 ['capital','target'].forEach(id=>$(id).addEventListener('input',()=>renderPortfolio(LAST.filter(b=>!excluded.has(b.isin)))));
 
-fetch('bonds.json').then(function(r){
+fetch('bonds.json',{cache:'no-cache'}).then(function(r){
   var lm=r.headers.get('last-modified');
   if(lm){ var t=new Date(lm); if(!isNaN(t)) BASE=t; }
   return r.json();
